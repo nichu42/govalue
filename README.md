@@ -30,7 +30,7 @@ node scripts/build_methodology.js  # METHODOLOGY.md -> methodology.html
 node scripts/serve.js              # http://localhost:4173
 ```
 
-Checks (also run `node --test scripts/` for the parser unit tests):
+Checks (also run `node --test scripts/*.test.js` for the parser unit tests):
 
 ```bash
 node scripts/validate_config.js    # config schema, no network
