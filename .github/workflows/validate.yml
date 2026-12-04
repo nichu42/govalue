@@ -1,0 +1,125 @@
+name: Validate
+
+# Fast, hermetic PR checks: no network. Catches config typos, parser
+# regressions and out-of-sync generated files before merge.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'theme.js'
+      - 'config/**'
+      - 'scripts/**'
+      - 'METHODOLOGY.md'
+      - '.github/workflows/validate.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Validate JSON
+        run: |
+          for f in config/*.json; do
+            echo "validating $f"
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
+          done
+
+      - name: Syntax check
+        run: |
+          node --check app.js
+          node --check theme.js
+          node --check scripts/update_data.js
+          node --check scripts/update_data.test.js
+          node --check scripts/catalog.js
+          node --check scripts/check_updates.js
+          node --check scripts/check_invariants.js
+          node --check scripts/check_freshness.js
+          node --check scripts/check_links.js
+          node --check scripts/validate_config.js
+          node --check scripts/build_methodology.js
+          node --check scripts/build_license.js
+          node --check scripts/serve.js
+
+      - name: Config schema
+        run: node scripts/validate_config.js
+
+      - name: Unit tests
+        run: node --test scripts/
+
+      - name: Snapshot invariants (committed data.json)
+        run: node scripts/check_invariants.js
+
+      - name: Generated files in sync
+        run: |
+          node scripts/build_methodology.js
+          node scripts/build_license.js
+          git diff --exit-code -- methodology.html license.html \
+            || (echo "::error::methodology.html/license.html out of sync — run node scripts/build_methodology.js && node scripts/build_license.js"; exit 1)
+
+      - name: data.js matches data.json
+        run: |
+          node -e "
+            const fs = require('fs');
+            const snapshot = JSON.parse(fs.readFileSync('data.json', 'utf8'));
+            const js = fs.readFileSync('data.js', 'utf8');
+            const m = js.match(/const GV_DATA = (\{[\s\S]*\});\s*$/);
+            if (!m) { console.error('data.js: GV_DATA assignment not found'); process.exit(1); }
+            const assert = require('node:assert/strict');
+            assert.deepEqual(JSON.parse(m[1]), snapshot);
+            console.log('data.js matches data.json');
+          "
+
+      - name: No secrets
+        run: |
+          # Value patterns only (workflow *references* to secrets are fine).
+          # The check itself names the patterns, so it is excluded from the scan.
+          if grep -rEni '(ghp_|gho_|github_pat_|sk-live-|sk-ant-|xox[bpas]-)' \
+            --exclude-dir=.git --exclude='*.test.js' \
+            --exclude='validate.yml' .; then
+            echo "::error::possible secret value committed"; exit 1;
+          fi
+          if grep -rEn 'auth_token.{0,20}[:=].{0,5}["'\''][A-Za-z0-9]' \
+            --include='*.js' --include='*.json' app.js scripts/ config/ data.js; then
+            echo "::error::possible secret value committed"; exit 1;
+          fi
+          echo "no secrets found"
+
+      - name: Serve smoke test
+        run: |
+          PORT=4179 node scripts/serve.js & SRV=$!
+          trap 'kill $SRV' EXIT
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:4179/ >/dev/null && break
+            sleep 0.5
+          done
+          curl -sf http://localhost:4179/ | grep -q 'id="model-rows"' || (echo "::error::board markup missing"; exit 1)
+          curl -sf http://localhost:4179/data.json | node -e "
+            let s = ''; process.stdin.on('data', c => s += c).on('end', () => {
+              const d = JSON.parse(s);
+              if (!d.catalogHash || !Array.isArray(d.rows) || !d.rows.length) process.exit(1);
+              console.log('smoke: data.json ok (' + d.rows.length + ' rows)');
+            });"
+          if curl -sf http://localhost:4179/methodology.html | grep -q '{{'; then echo "::error::unfilled placeholder in methodology.html"; exit 1; fi
+          curl -sf -o /dev/null http://localhost:4179/app.js
+          echo "smoke: ok"

@@ -175,6 +175,8 @@
     if (params.has('odir')) next.otherDir = params.get('odir') === 'desc' ? 'desc' : 'asc';
     if (params.has('unrated')) next.unrated = params.get('unrated') === '1';
     Object.assign(state, next);
+    // Bookmarks can outlive plans/regions: fall back instead of rendering empty.
+    if (!PLAN_BY_ID.has(state.plan)) state.plan = PLAN_BY_ID.has(DEFAULTS.plan) ? DEFAULTS.plan : PLANS[0].id;
   }
 
   function writeHash() {
@@ -194,6 +196,43 @@
     if (state.unrated) params.set('unrated', '1');
     const hash = params.toString();
     history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search);
+  }
+
+  // Plans and regions render from DATA so config-only additions
+  // (new plan, new region gate) appear without an HTML change.
+  function priceLabel(plan) {
+    return plan.priceLabel || (plan.price != null ? '$' + plan.price : '');
+  }
+
+  function renderPlanSwitch() {
+    const host = document.getElementById('plan-switch');
+    if (!host) return;
+    host.innerHTML = PLANS.map(plan =>
+      `<button type="button" data-plan="${escapeHtml(plan.id)}">${escapeHtml(plan.name)} <span>${escapeHtml(priceLabel(plan))}</span></button>`
+    ).join('');
+  }
+
+  function renderRegionFilter() {
+    if (!els.region) return;
+    const seen = new Map();
+    for (const row of DATA.rows) {
+      if (!row.region || !row.region.code) continue;
+      if (!seen.has(row.region.code)) seen.set(row.region.code, row.region);
+    }
+    const current = state.region;
+    els.region.innerHTML = '<option value="">Any</option>' + [...seen.values()]
+      .sort((a, b) => a.label.localeCompare(b.label))
+      .map(region => `<option value="${escapeHtml(region.code)}">${escapeHtml(region.flags + ' ' + region.label)}</option>`)
+      .join('');
+    // Drop bookmarked regions that no longer exist in data.
+    els.region.value = seen.has(current) ? current : '';
+    state.region = els.region.value;
+  }
+
+  function barClass(planId) {
+    if (planId === 'go') return 'allow-go';
+    if (planId === 'go-plus') return 'allow-plus';
+    return 'allow-other';
   }
 
   function syncControls() {
@@ -342,10 +381,11 @@
     }
 
     const width = Math.max(2, Math.round((plan.est5h / max) * 100));
+    const staleNote = plan.stale ? ' (last good snapshot)' : '';
 
     return `<div class="allow-cell">
-      <span class="allow-num" title="${escapeHtml(planName(state.plan))}: ${formatInt(plan.est5h)} estimated requests per 5 hours">${formatInt(plan.est5h)}</span>
-      <span class="allow-bar allow-${state.plan === 'go' ? 'go' : 'plus'}" aria-hidden="true"><i style="width:${width}%"></i></span>
+      <span class="allow-num" title="${escapeHtml(planName(state.plan))}: ${formatInt(plan.est5h)} estimated requests per 5 hours${staleNote}">${formatInt(plan.est5h)}</span>
+      <span class="allow-bar ${barClass(state.plan)}" aria-hidden="true"><i style="width:${width}%"></i></span>
     </div>`;
   }
 
@@ -504,15 +544,25 @@
 
   function planNoteText(plan) {
     if (!plan) return '';
+    const price = priceLabel(plan);
+    const shares = DATA.rules
+      ? `the 5-hour window is ${Math.round(DATA.rules.rollingShare * 100)}% of it, the weekly cap ${Math.round(DATA.rules.weeklyShare * 100)}%`
+      : 'the 5-hour window is 20% of it, the weekly cap 50%';
     if (plan.id === 'go-teams') {
-      return `${plan.name}: $${plan.price} per member/month, 2-seat minimum. Each member gets their own allowance; the 5-hour window is 20% of it, the weekly cap 50%.`;
+      return `${plan.name}: ${price} per member/month, 2-seat minimum. Each member gets their own allowance; ${shares}.`;
     }
-    return `${plan.name}: $${plan.price}/month. The 5-hour window is 20% of the monthly allowance; the weekly cap is 50%. All paid models share one allowance.`;
+    return `${plan.name}: ${price}/month. ${shares.charAt(0).toUpperCase() + shares.slice(1)}. All paid models share one allowance.`;
   }
 
   function renderBanner() {
     const missing = [];
-    if (!DATA.sources.limits) missing.push('<strong>Estimated requests</strong> could not be refreshed — the allowance columns show the last good snapshot. The value score is unaffected.');
+    const staleCount = Array.isArray(DATA.limitsStaleIds) ? DATA.limitsStaleIds.length : 0;
+    if (!DATA.sources.catalog) missing.push('<strong>OpenCode catalog</strong> could not be refreshed — everything below is the last good snapshot.');
+    if (!DATA.sources.limits) {
+      missing.push(staleCount
+        ? `<strong>Estimated requests</strong> could not be refreshed — the allowance columns show the last good snapshot for ${staleCount} model(s). The value score is unaffected.`
+        : '<strong>Estimated requests</strong> could not be refreshed — allowance estimates are unavailable for this build. The value score is unaffected.');
+    }
     if (!DATA.sources.deggo) missing.push('<strong>deggo</strong> was unreachable at build time — every model is unrated until the next refresh.');
     if (!DATA.sources.docs) missing.push('<strong>Retention days</strong> could not be refreshed — only the ZDR flag is current.');
     if (!missing.length) {
@@ -787,12 +837,15 @@
   }
 
   function bind() {
-    document.querySelectorAll('.plan-switch button').forEach(button => {
-      button.addEventListener('click', () => {
+    const planHost = document.getElementById('plan-switch');
+    if (planHost) {
+      planHost.addEventListener('click', event => {
+        const button = event.target.closest('button[data-plan]');
+        if (!button || !PLAN_BY_ID.has(button.dataset.plan)) return;
         state.plan = button.dataset.plan;
         render();
       });
-    });
+    }
 
     els.search.addEventListener('input', () => { state.q = els.search.value.trim(); render(); });
     els.creator.addEventListener('change', () => { state.creator = els.creator.value; render(); });
@@ -874,6 +927,8 @@
   function init() {
     readHash();
     initTheme();
+    renderPlanSwitch();
+    renderRegionFilter();
     els.creator.innerHTML = '<option value="">All</option>' + [...new Set(CHAT_ALL.map(row => row.creator))]
       .sort((a, b) => a.localeCompare(b))
       .map(creator => `<option value="${escapeHtml(creator)}">${escapeHtml(creator)}</option>`)

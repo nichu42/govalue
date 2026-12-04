@@ -44,7 +44,8 @@ function canonicalize(value) {
 
 // Key order and model order are irrelevant; any value change is not.
 // `created` is a per-response timestamp (it moves on every request), not model
-// metadata, so it is dropped before hashing.
+// metadata, so it is dropped before hashing. `last_updated` and
+// `release_date` are real metadata and DO enter the hash.
 function fingerprintCatalog(models) {
   const ordered = models
     .map(({ created, ...model }) => model)
@@ -52,12 +53,26 @@ function fingerprintCatalog(models) {
   return crypto.createHash('sha256').update(JSON.stringify(canonicalize(ordered))).digest('hex');
 }
 
+function extractModels(json) {
+  if (!json) return null;
+  if (Array.isArray(json)) return json;
+  if (Array.isArray(json.data)) return json.data;
+  // Tolerate future wrappers: { models: [...] } or { items: [...] }.
+  if (Array.isArray(json.models)) return json.models;
+  if (Array.isArray(json.items)) return json.items;
+  return null;
+}
+
 async function fetchCatalog() {
   const json = await fetchWithRetry(CATALOG_URL, { as: 'json' });
-  if (!json || json.object !== 'list' || !Array.isArray(json.data)) {
+  const models = extractModels(json);
+  if (!models) {
     throw new Error(`Unexpected catalog shape from ${CATALOG_URL}`);
   }
-  return { models: json.data, hash: fingerprintCatalog(json.data) };
+  if (json && typeof json === 'object' && !Array.isArray(json) && json.object && json.object !== 'list') {
+    console.warn(`Catalog envelope changed (object=${JSON.stringify(json.object)}); continuing with ${models.length} models`);
+  }
+  return { models, hash: fingerprintCatalog(models) };
 }
 
 module.exports = { CATALOG_URL, fetchWithRetry, fetchCatalog, fingerprintCatalog };

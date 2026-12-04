@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:25:09.431Z",
+  "updatedAt": "2026-12-04T15:40:42.897Z",
   "catalogHash": "6f1b5e03296643e4293cff7a24576c2b59d80e4b72fd163f5bbef203679d567a",
   "sources": {
     "catalog": true,
@@ -17,13 +17,14 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-04T15:20:42.128Z"
+    "deggoUpdatedAt": "2026-12-04T15:35:42.804Z"
   },
   "plans": [
     {
       "id": "go",
       "name": "Go",
       "price": 10,
+      "priceLabel": "$10",
       "monthlyKey": "go",
       "requestsKey": "go",
       "note": "Curated models, one shared allowance."
@@ -32,6 +33,7 @@
       "id": "go-plus",
       "name": "Go Plus",
       "price": 40,
+      "priceLabel": "$40",
       "monthlyKey": "go-plus",
       "requestsKey": "go-plus",
       "note": "Higher limits on the same models."
@@ -40,6 +42,7 @@
       "id": "go-teams",
       "name": "Go Teams",
       "price": 20,
+      "priceLabel": "$20/seat",
       "monthlyKey": "go-teams",
       "requestsKey": "derived",
       "note": "Per member, 2-seat minimum. Own allowance per member."
@@ -49,11 +52,12 @@
     "rollingShare": 0.2,
     "weeklyShare": 0.5
   },
+  "limitsStaleIds": [],
   "counts": {
     "models": 37,
     "chat": 31,
     "rated": 24,
-    "ratedChat": 24,
+    "ratedChat": 23,
     "free": 2,
     "freeChat": 2,
     "unlimited": 2,
@@ -71,6 +75,7 @@
       "openWeights": true,
       "new": true,
       "free": true,
+      "limitsStale": false,
       "releaseDate": "2026-12-01",
       "lastUpdated": "2026-12-01",
       "knowledge": "2026-06-30",
@@ -111,21 +116,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         },
         "go-plus": {
           "monthly": null,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         },
         "go-teams": {
           "monthly": null,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         }
       },
       "privacy": {
@@ -177,6 +185,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-07",
       "lastUpdated": "2026-10-07",
       "knowledge": "2026-06",
@@ -222,21 +231,24 @@
           "est5h": 3850,
           "estMonth": 19250,
           "perRequest": 0.000779,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 15400,
           "estMonth": 77000,
           "perRequest": 0.000779,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 5133,
           "estMonth": 25665,
           "perRequest": 0.000779,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -287,6 +299,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-04-24",
       "lastUpdated": "2026-04-24",
       "knowledge": "2025-05",
@@ -369,21 +382,24 @@
           "est5h": 1040,
           "estMonth": 5200,
           "perRequest": 0.002885,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 4180,
-          "estMonth": 20900,
-          "perRequest": 0.002871,
-          "unlimited": false
+          "est5h": 4160,
+          "estMonth": 20800,
+          "perRequest": 0.002885,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 1387,
           "estMonth": 6935,
           "perRequest": 0.002884,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -436,6 +452,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-17",
       "lastUpdated": "2026-10-17",
       "knowledge": "2025-05",
@@ -523,21 +540,24 @@
           "est5h": 43300,
           "estMonth": 216500,
           "perRequest": 0.000462,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 86700,
-          "estMonth": 433500,
-          "perRequest": 0.000461,
-          "unlimited": false
+          "est5h": 86600,
+          "estMonth": 433000,
+          "perRequest": 0.000462,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 105,
           "est5h": 45465,
           "estMonth": 227325,
           "perRequest": 0.000462,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -590,6 +610,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-13",
       "lastUpdated": "2026-10-13",
       "knowledge": "2026-03",
@@ -656,21 +677,24 @@
           "est5h": 142,
           "estMonth": 710,
           "perRequest": 0.021127,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 566,
-          "estMonth": 2830,
-          "perRequest": 0.021201,
-          "unlimited": false
+          "est5h": 568,
+          "estMonth": 2840,
+          "perRequest": 0.021127,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 189,
           "estMonth": 945,
           "perRequest": 0.021164,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -721,6 +745,7 @@
       "openWeights": false,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-11",
       "lastUpdated": "2026-11-11",
       "knowledge": null,
@@ -785,21 +810,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -840,6 +868,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-04-22",
       "lastUpdated": "2026-04-22",
       "knowledge": "2025-11",
@@ -874,21 +903,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -929,6 +961,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-14",
       "lastUpdated": "2026-08-14",
       "knowledge": null,
@@ -967,21 +1000,24 @@
           "est5h": 2640,
           "estMonth": 13200,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 400,
           "est5h": 5280,
           "estMonth": 26400,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 205,
           "est5h": 2706,
           "estMonth": 13530,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1029,6 +1065,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-26",
       "lastUpdated": "2026-08-26",
       "knowledge": null,
@@ -1072,21 +1109,24 @@
           "est5h": 6320,
           "estMonth": 31600,
           "perRequest": 0.001899,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 18900,
-          "estMonth": 94500,
-          "perRequest": 0.001905,
-          "unlimited": false
+          "est5h": 18960,
+          "estMonth": 94800,
+          "perRequest": 0.001899,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 6847,
           "estMonth": 34235,
           "perRequest": 0.001899,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1134,6 +1174,7 @@
       "openWeights": false,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-12-03",
       "lastUpdated": "2026-12-03",
       "knowledge": null,
@@ -1175,21 +1216,24 @@
           "est5h": 198,
           "estMonth": 990,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 792,
           "estMonth": 3960,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 264,
           "estMonth": 1320,
           "perRequest": 0.015152,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1237,6 +1281,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-07-09",
       "lastUpdated": "2026-07-09",
       "knowledge": "2026-02-16",
@@ -1286,21 +1331,24 @@
           "est5h": 2050,
           "estMonth": 10250,
           "perRequest": 0.001463,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 8200,
           "estMonth": 41000,
           "perRequest": 0.001463,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 2733,
           "estMonth": 13665,
           "perRequest": 0.001464,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1351,6 +1399,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": "2026-05-18",
@@ -1400,21 +1449,24 @@
           "est5h": 4230,
           "estMonth": 21150,
           "perRequest": 0.000709,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 16900,
-          "estMonth": 84500,
-          "perRequest": 0.00071,
-          "unlimited": false
+          "est5h": 16920,
+          "estMonth": 84600,
+          "perRequest": 0.000709,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 5640,
           "estMonth": 28200,
           "perRequest": 0.000709,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1465,6 +1517,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": "2026-05-18",
@@ -1506,21 +1559,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1561,6 +1617,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-21",
       "lastUpdated": "2026-09-21",
       "knowledge": "2026-05",
@@ -1602,21 +1659,24 @@
           "est5h": 169,
           "estMonth": 845,
           "perRequest": 0.017751,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 676,
           "estMonth": 3380,
           "perRequest": 0.017751,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 225,
           "estMonth": 1125,
           "perRequest": 0.017778,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1667,6 +1727,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-07-06",
       "lastUpdated": "2026-07-06",
       "knowledge": null,
@@ -1705,21 +1766,24 @@
           "est5h": 4300,
           "estMonth": 21500,
           "perRequest": 0.002791,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 240,
           "est5h": 17200,
           "estMonth": 86000,
           "perRequest": 0.002791,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 4658,
           "estMonth": 23290,
           "perRequest": 0.002791,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1767,6 +1831,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-04",
       "lastUpdated": "2026-11-04",
       "knowledge": null,
@@ -1808,21 +1873,24 @@
           "est5h": 2710,
           "estMonth": 13550,
           "perRequest": 0.004428,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 10800,
-          "estMonth": 54000,
-          "perRequest": 0.004444,
-          "unlimited": false
+          "est5h": 10840,
+          "estMonth": 54200,
+          "perRequest": 0.004428,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 2936,
           "estMonth": 14680,
           "perRequest": 0.004428,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1870,6 +1938,7 @@
       "openWeights": true,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-30",
       "lastUpdated": "2026-11-30",
       "knowledge": null,
@@ -1911,21 +1980,24 @@
           "est5h": 60700,
           "estMonth": 303500,
           "perRequest": 0.000329,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 121000,
-          "estMonth": 605000,
-          "perRequest": 0.000331,
-          "unlimited": false
+          "est5h": 121400,
+          "estMonth": 607000,
+          "perRequest": 0.000329,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 105,
           "est5h": 63735,
           "estMonth": 318675,
           "perRequest": 0.000329,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -1973,6 +2045,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-28",
       "lastUpdated": "2026-08-28",
       "knowledge": null,
@@ -2010,21 +2083,24 @@
           "est5h": 1350,
           "estMonth": 6750,
           "perRequest": 0.004444,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 120,
-          "est5h": 5410,
-          "estMonth": 27050,
-          "perRequest": 0.004436,
-          "unlimited": false
+          "est5h": 5400,
+          "estMonth": 27000,
+          "perRequest": 0.004444,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 35,
           "est5h": 1575,
           "estMonth": 7875,
           "perRequest": 0.004444,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2065,6 +2141,7 @@
       "openWeights": false,
       "new": false,
       "free": true,
+      "limitsStale": false,
       "releaseDate": "2026-10-24",
       "lastUpdated": "2026-10-24",
       "knowledge": null,
@@ -2099,21 +2176,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         },
         "go-plus": {
           "monthly": null,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         },
         "go-teams": {
           "monthly": null,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": true
+          "unlimited": true,
+          "stale": false
         }
       },
       "privacy": {
@@ -2157,6 +2237,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-14",
       "lastUpdated": "2026-10-14",
       "knowledge": null,
@@ -2193,21 +2274,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2248,6 +2332,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-07-16",
       "lastUpdated": "2026-07-16",
       "knowledge": null,
@@ -2300,21 +2385,24 @@
           "est5h": 98,
           "estMonth": 490,
           "perRequest": 0.030612,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 392,
           "estMonth": 1960,
           "perRequest": 0.030612,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 131,
           "estMonth": 655,
           "perRequest": 0.030534,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2362,6 +2450,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-23",
       "lastUpdated": "2026-10-23",
       "knowledge": null,
@@ -2416,21 +2505,24 @@
           "est5h": 588,
           "estMonth": 2940,
           "perRequest": 0.020408,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 120,
-          "est5h": 1180,
-          "estMonth": 5900,
-          "perRequest": 0.020339,
-          "unlimited": false
+          "est5h": 1176,
+          "estMonth": 5880,
+          "perRequest": 0.020408,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 637,
           "estMonth": 3185,
           "perRequest": 0.020408,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2478,6 +2570,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-02",
       "lastUpdated": "2026-11-02",
       "knowledge": null,
@@ -2516,21 +2609,24 @@
           "est5h": 11400,
           "estMonth": 57000,
           "perRequest": 0.001053,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 45700,
-          "estMonth": 228500,
-          "perRequest": 0.00105,
-          "unlimited": false
+          "est5h": 45600,
+          "estMonth": 228000,
+          "perRequest": 0.001053,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 12350,
           "estMonth": 61750,
           "perRequest": 0.001053,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2576,6 +2672,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": null,
@@ -2624,21 +2721,24 @@
           "est5h": 30100,
           "estMonth": 150500,
           "perRequest": 0.000399,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 120,
           "est5h": 60200,
           "estMonth": 301000,
           "perRequest": 0.000399,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 32608,
           "estMonth": 163040,
           "perRequest": 0.000399,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2686,6 +2786,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": null,
@@ -2734,21 +2835,24 @@
           "est5h": 3260,
           "estMonth": 16300,
           "perRequest": 0.00092,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 13000,
-          "estMonth": 65000,
-          "perRequest": 0.000923,
-          "unlimited": false
+          "est5h": 13040,
+          "estMonth": 65200,
+          "perRequest": 0.00092,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 4347,
           "estMonth": 21735,
           "perRequest": 0.00092,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2796,6 +2900,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-10-19",
       "lastUpdated": "2026-10-19",
       "knowledge": null,
@@ -2844,21 +2949,24 @@
           "est5h": 3880,
           "estMonth": 19400,
           "perRequest": 0.001031,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 80,
-          "est5h": 15500,
-          "estMonth": 77500,
-          "perRequest": 0.001032,
-          "unlimited": false
+          "est5h": 15520,
+          "estMonth": 77600,
+          "perRequest": 0.001031,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 25,
           "est5h": 4850,
           "estMonth": 24250,
           "perRequest": 0.001031,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -2906,6 +3014,7 @@
       "openWeights": false,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-12-03",
       "lastUpdated": "2026-12-03",
       "knowledge": null,
@@ -2950,21 +3059,24 @@
           "est5h": 790,
           "estMonth": 3950,
           "perRequest": 0.003797,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
           "est5h": 3160,
           "estMonth": 15800,
           "perRequest": 0.003797,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 1053,
           "estMonth": 5265,
           "perRequest": 0.003799,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3005,6 +3117,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-06-01",
       "lastUpdated": "2026-06-01",
       "knowledge": "2025-01",
@@ -3047,21 +3160,24 @@
           "est5h": 3210,
           "estMonth": 16050,
           "perRequest": 0.003738,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 9620,
-          "estMonth": 48100,
-          "perRequest": 0.003742,
-          "unlimited": false
+          "est5h": 9630,
+          "estMonth": 48150,
+          "perRequest": 0.003738,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 3477,
           "estMonth": 17385,
           "perRequest": 0.003739,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3109,6 +3225,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-05",
       "lastUpdated": "2026-08-05",
       "knowledge": null,
@@ -3157,21 +3274,24 @@
           "est5h": 45300,
           "estMonth": 226500,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 120,
           "est5h": 90600,
           "estMonth": 453000,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 49075,
           "estMonth": 245375,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3216,6 +3336,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-09-02",
       "lastUpdated": "2026-09-02",
       "knowledge": null,
@@ -3264,21 +3385,24 @@
           "est5h": 45300,
           "estMonth": 226500,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 120,
           "est5h": 90600,
           "estMonth": 453000,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 49075,
           "estMonth": 245375,
           "perRequest": 0.000265,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3330,6 +3454,7 @@
       "openWeights": true,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2025-06-05",
       "lastUpdated": "2025-06-05",
       "knowledge": null,
@@ -3364,21 +3489,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3419,6 +3547,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-06-02",
       "lastUpdated": "2026-06-02",
       "knowledge": null,
@@ -3465,21 +3594,24 @@
           "est5h": 4310,
           "estMonth": 21550,
           "perRequest": 0.002784,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 12900,
-          "estMonth": 64500,
-          "perRequest": 0.002791,
-          "unlimited": false
+          "est5h": 12930,
+          "estMonth": 64650,
+          "perRequest": 0.002784,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 65,
           "est5h": 4669,
           "estMonth": 23345,
           "perRequest": 0.002784,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3520,6 +3652,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-26",
       "lastUpdated": "2026-08-26",
       "knowledge": null,
@@ -3570,21 +3703,24 @@
           "est5h": 5400,
           "estMonth": 27000,
           "perRequest": 0.001111,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 90,
           "est5h": 16200,
           "estMonth": 81000,
           "perRequest": 0.001111,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 35,
           "est5h": 6300,
           "estMonth": 31500,
           "perRequest": 0.001111,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3632,6 +3768,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-08-03",
       "lastUpdated": "2026-08-03",
       "knowledge": null,
@@ -3682,21 +3819,24 @@
           "est5h": 162,
           "estMonth": 810,
           "perRequest": 0.018519,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 647,
-          "estMonth": 3235,
-          "perRequest": 0.018547,
-          "unlimited": false
+          "est5h": 648,
+          "estMonth": 3240,
+          "perRequest": 0.018519,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 216,
           "estMonth": 1080,
           "perRequest": 0.018519,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3744,6 +3884,7 @@
       "openWeights": false,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-16",
       "lastUpdated": "2026-11-16",
       "knowledge": null,
@@ -3797,21 +3938,24 @@
           "est5h": 463,
           "estMonth": 2315,
           "perRequest": 0.006479,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 1850,
-          "estMonth": 9250,
-          "perRequest": 0.006486,
-          "unlimited": false
+          "est5h": 1852,
+          "estMonth": 9260,
+          "perRequest": 0.006479,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 617,
           "estMonth": 3085,
           "perRequest": 0.006483,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3859,6 +4003,7 @@
       "openWeights": false,
       "new": true,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2026-11-30",
       "lastUpdated": "2026-11-30",
       "knowledge": null,
@@ -3900,21 +4045,24 @@
           "est5h": 426,
           "estMonth": 2130,
           "perRequest": 0.007042,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 1700,
-          "estMonth": 8500,
-          "perRequest": 0.007059,
-          "unlimited": false
+          "est5h": 1704,
+          "estMonth": 8520,
+          "perRequest": 0.007042,
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 20,
           "est5h": 568,
           "estMonth": 2840,
           "perRequest": 0.007042,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {
@@ -3962,6 +4110,7 @@
       "openWeights": false,
       "new": false,
       "free": false,
+      "limitsStale": false,
       "releaseDate": "2024-01-25",
       "lastUpdated": "2024-01-25",
       "knowledge": null,
@@ -3996,21 +4145,24 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-plus": {
           "monthly": 40,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         },
         "go-teams": {
           "monthly": 15,
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false
+          "unlimited": false,
+          "stale": false
         }
       },
       "privacy": {

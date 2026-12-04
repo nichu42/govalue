@@ -94,14 +94,18 @@ requestsMonth  = estRequests5h × 5
 ```
 
 `estRequests5h` is the only value on this site that is scraped rather than fetched from an API. It lives in the
-server-rendered table at <https://opencode.ai/console/go#limits>. The scraper reads each row's `data-model` attribute
-and its screen-reader cell, then validates the result against the API: row count, id set, monthly limits, and the
-Go Plus ÷ Go ratio must all agree. A drift guard compares per-request cost with the previous snapshot; if more than
-half the rows move outside 0.5×–2×, the scrape is discarded and the last good snapshot is used.
+server-rendered table at <https://opencode.ai/console/go#limits>. The scraper reads each row's `data-model`
+(or `data-id`) attribute and its typed allowance cells (`data-allowance-type="requests|usage"`), parsing each
+cell as generic `Plan: value` pairs so a new plan column is picked up instead of breaking the parse. It then
+validates the result against the API: row count, id set, monthly limits, and the Go Plus ÷ Go ratio must all
+agree. A drift guard compares per-request cost with the previous snapshot; if more than half the rows move
+outside 0.5×–2×, the scrape is treated as bad. In both cases the build keeps going: rows the scrape missed are
+backfilled per model from the previous snapshot's estimates (recombined with the fresh monthly limits) and the
+banner names how many models show last-good numbers.
 
-Go Teams counts are derived: OpenCode publishes request estimates for Go and Go Plus, so Teams requests are scaled
-from its monthly allowance. The per-request cost stays consistent across plans, which is the check that the
-derivation is sane.
+Go Teams counts are derived until OpenCode publishes its own estimates: Teams requests are scaled from its
+monthly allowance. If the console ever publishes a `Go Teams` column, the scraper uses it directly. The
+per-request cost stays consistent across plans, which is the check that the derivation is sane.
 
 ## Privacy
 
@@ -163,12 +167,14 @@ The build fetches four sources and records a status per source:
 | `models.deggo.fyi/api/models` | Quality (Value and blended price shown for reference only) |
 | `opencode.ai/docs/console/go/` | documented retention days |
 
-The catalog is polled hourly with a single request; a changed fingerprint dispatches a full refresh. The twice-daily
-full run stays as a safety net for changes to request estimates, scores and retention docs.
+The catalog fingerprint and the deggo score timestamp are polled hourly; a change in either dispatches a full
+refresh. The twice-daily full run stays as a safety net for changes to request estimates and retention docs (the
+docs table has no version endpoint to poll).
 
-If the console scrape fails, the site keeps the last good snapshot and shows a banner. If deggo fails, every model
-renders unrated and the banner says so. If the docs table fails, only the ZDR flag is current. A failed refresh never
-looks like a fresh one.
+If the console scrape fails or is discarded, the site backfills per-model estimates from the last good snapshot
+and shows a banner naming the count. If deggo fails, every model renders unrated and the banner says so. If the
+docs table fails, only the ZDR flag is current. If the catalog itself fails, the build fails hard and a
+`auto-update-failure` issue is opened automatically — a failed refresh never looks like a fresh one.
 
 The scoring versions are read from deggo's `scoring` metadata at build time and displayed (`Quality v7`,
 `Value v3`). They are not hardcoded.

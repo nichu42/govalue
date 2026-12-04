@@ -2,13 +2,15 @@ name: Check Go model data
 
 on:
   schedule:
-    # Hourly, off the top of the hour. One catalog request; no build if unchanged.
+    # Hourly, off the top of the hour. Cheap catalog (+ deggo version) check;
+    # no full build if unchanged.
     - cron: '25 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: write
+  issues: write
 
 concurrency:
   group: check-go-model-data
@@ -17,6 +19,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -35,3 +40,90 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api --method POST "repos/${{ github.repository }}/actions/workflows/update_data.yml/dispatches" -f ref=main
+
+  freshness:
+    # The hourly check only dispatches on catalog/deggo movement. If the
+    # scheduler itself stalls (or refreshes keep failing before dispatch),
+    # the snapshot silently ages — this job notices.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Probe snapshot age
+        id: fresh
+        continue-on-error: true
+        run: node scripts/check_freshness.js --max-age-hours 36
+
+      - name: Open stale-snapshot issue if none is open
+        if: steps.fresh.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL="data-stale"
+          gh label create --repo "$REPO" "$LABEL" --description "Snapshot older than expected" --color "fbca04" 2>/dev/null || true
+          EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            gh issue create --repo "$REPO" \
+              --title "Go snapshot is stale" \
+              --label "$LABEL" \
+              --body "data.json is older than 36h: $RUN_URL
+
+              Either the scheduler stalled or refreshes are failing upstream — check the **Update Go data** runs and any open \`auto-update-failure\` issue."
+          else
+            echo "Stale-snapshot issue #$EXISTING already open."
+          fi
+
+      - name: Close stale-snapshot issues once fresh
+        if: steps.fresh.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          for N in $(gh issue list --repo "$REPO" --label "data-stale" --state open --json number --jq '.[].number'); do
+            gh issue comment --repo "$REPO" "$N" --body "Snapshot is fresh again."
+            gh issue close --repo "$REPO" "$N" --reason completed
+          done
+          echo "freshness check done"
+
+  report-failure:
+    # Hourly checks fail on transient network blips, so only open an issue if
+    # none is already open — never comment-spam every hour.
+    needs: check
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open failure issue if none is open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL="auto-update-failure"
+          gh label create --repo "$REPO" "$LABEL" --description "Automated data-refresh failures" --color "d73a4a" 2>/dev/null || true
+          EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            gh issue create --repo "$REPO" \
+              --title "Catalog check is failing" \
+              --label "$LABEL" \
+              --body "The hourly **Check Go model data** run failed: $RUN_URL
+
+              This is usually transient (catalog unreachable). If it persists, the catalog endpoint or its shape may have changed — see \`scripts/catalog.js\`."
+          else
+            echo "Failure issue #$EXISTING already open; not creating another."
+          fi

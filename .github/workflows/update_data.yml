@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-go-data
@@ -29,6 +30,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -54,8 +56,16 @@ jobs:
           node --check scripts/build_license.js
           node --check scripts/serve.js
 
+      - name: Config schema
+        run: node scripts/validate_config.js
+
       - name: Refresh catalog, limits and scores
         run: node scripts/update_data.js
+
+      - name: Snapshot invariants
+        # Gate before commit: a bad scrape or derivation fails here, so the
+        # snapshot never commits and the failure reporter opens an issue.
+        run: node scripts/check_invariants.js
 
       - name: Build methodology page
         run: node scripts/build_methodology.js
@@ -75,3 +85,62 @@ jobs:
             git commit -m "Auto-update Go model data"
             git push
           fi
+
+  report-failure:
+    # Auto-open (or comment on) an issue when the refresh fails hard, so a
+    # broken scraper or renamed API never sits silently stale.
+    needs: update
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL="auto-update-failure"
+          gh label create --repo "$REPO" "$LABEL" --description "Automated data-refresh failures" --color "d73a4a" 2>/dev/null || true
+          EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          BODY="The scheduled **Update Go data** run failed: $RUN_URL
+
+          Likely causes, in order:
+          - OpenCode catalog shape changed (\`scripts/catalog.js\` envelope) or is unreachable
+          - Console limits table markup changed (\`parseConsole\` in \`scripts/update_data.js\`)
+          - deggo API shape changed (quality fields) or docs retention table moved
+          - Config drift: check the updater warnings for \`deggo_anchors.json\`, \`creators.json\`, \`privacy_notes.json\` orphans
+
+          The site keeps serving the last committed snapshot until this is fixed."
+          if [ -n "$EXISTING" ]; then
+            gh issue comment --repo "$REPO" "$EXISTING" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --repo "$REPO" \
+              --title "Auto-update Go data is failing" \
+              --label "$LABEL" \
+              --body "$BODY"
+          fi
+
+  close-on-recovery:
+    # Close the loop: when a refresh succeeds again, close the failure issue.
+    needs: update
+    if: success() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Close recovered failure issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          LABEL="auto-update-failure"
+          for N in $(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[].number'); do
+            gh issue comment --repo "$REPO" "$N" --body "Recovered: $RUN_URL"
+            gh issue close --repo "$REPO" "$N" --reason completed
+          done
+          echo "recovery check done"

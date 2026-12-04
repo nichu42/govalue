@@ -36,6 +36,7 @@ function round1(value) {
 
 function parseNumberCell(text) {
   const raw = String(text || '').trim();
+  if (!raw) return { value: null, unlimited: false };
   if (raw.includes('∞')) return { value: null, unlimited: true };
   const num = Number(raw.replace(/,/g, ''));
   return Number.isFinite(num) ? { value: num, unlimited: false } : { value: null, unlimited: false };
@@ -45,33 +46,109 @@ function parseNumberCell(text) {
 
 // ---------------------------------------------------------------------------
 // 2. Console table (est. requests / 5h). SSR duplicates text, so read .sr-only.
+// Robustness: rows are matched by data-model|data-id on <tr> first, with a
+// generic fallback for future markup; per-plan values are parsed as generic
+// "Plan: value" pairs so a new plan (e.g. Go Teams estimates) is picked up
+// instead of breaking the Go Plus capture.
 // ---------------------------------------------------------------------------
 
+// "Go: 98; Go Plus: 392" (or with a future "Go Teams: …") -> { go, go-plus, … }.
+function parseLabeledValues(text) {
+  const out = {};
+  for (const part of String(text || '').split(';')) {
+    const m = part.match(/^\s*([^:]+?)\s*:\s*(.+?)\s*$/);
+    if (!m) continue;
+    out[normalizePlanKey(m[1])] = m[2].trim();
+  }
+  return out;
+}
+
+function normalizePlanKey(name) {
+  const key = String(name || '').toLowerCase().trim().replace(/[_\s]+/g, '-');
+  if (key === 'goplus' || key === 'go-plus') return 'go-plus';
+  if (key === 'goteams' || key === 'go-teams' || key === 'teams') return 'go-teams';
+  if (key === 'go') return 'go';
+  return key;
+}
+
+function srOnlyTexts(html) {
+  return [...html.matchAll(/<span[^>]*\bsr-only\b[^>]*>([^<]*)<\/span>/gi)].map(m => m[1]);
+}
+
+function allowanceCells(rowHtml) {
+  // Prefer the typed cells so request vs usage text can't be swapped by order.
+  const cells = [...rowHtml.matchAll(/<t[dh][^>]*\bdata-allowance-type="([^"]+)"[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+    .map(m => ({ type: m[1], html: m[2] }));
+  if (!cells.length) return null;
+  const byType = new Map(cells.map(c => [c.type, c.html]));
+  return byType;
+}
+
 function parseConsole(html) {
-  const rows = [...html.matchAll(/<tr[^>]*data-model="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+  let rowMatches = [...html.matchAll(/<tr[^>]*\bdata-(?:model|id)="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/gi)];
+  if (!rowMatches.length) {
+    // Future markup fallback: any element carrying the model id.
+    rowMatches = [...html.matchAll(/<[a-z][a-z0-9]*[^>]*\bdata-(?:model|id)="([^"]+)"[^>]*>([\s\S]*?)<\/(?:div|li|article|section|tbody)>/gi)];
+    if (rowMatches.length) console.warn(`Console table: <tr[data-model]> not found, using generic fallback (${rowMatches.length} rows)`);
+  }
   const out = new Map();
-  for (const row of rows) {
+  for (const row of rowMatches) {
     const id = row[1];
-    const sr = [...row[2].matchAll(/<span class="sr-only">([^<]*)<\/span>/g)].map(m => m[1]);
-    const requests = sr[0] || '';
-    const usage = sr[1] || '';
-    const reqMatch = requests.match(/Go:\s*([^;]+);\s*Go Plus:\s*(.+)$/);
-    const useMatch = usage.match(/Go:\s*([^;]+);\s*Go Plus:\s*(.+)$/);
-    const go = parseNumberCell(reqMatch ? reqMatch[1] : '');
-    const plus = parseNumberCell(reqMatch ? reqMatch[2] : '');
-    const goUsd = parseNumberCell(useMatch ? useMatch[1].replace('$', '') : '');
-    const plusUsd = parseNumberCell(useMatch ? useMatch[2].replace('$', '') : '');
+    const inner = row[2];
+    const cells = allowanceCells(inner);
+    let requestsText = '';
+    let usageText = '';
+    if (cells) {
+      const reqHtml = cells.get('requests') || '';
+      const useHtml = cells.get('usage') || '';
+      requestsText = srOnlyTexts(reqHtml)[0] || '';
+      usageText = srOnlyTexts(useHtml)[0] || '';
+      // Fallback: some redesigns keep the typed cells but drop .sr-only.
+      if (!requestsText || !usageText) {
+        console.warn(`Console table: row ${id} has typed cells but no .sr-only text; estimates will backfill`);
+      }
+    } else {
+      const sr = srOnlyTexts(inner);
+      requestsText = sr[0] || '';
+      usageText = sr[1] || '';
+    }
+    const req = parseLabeledValues(requestsText);
+    const use = parseLabeledValues(usageText);
+    const go = parseNumberCell(req.go ?? '');
+    const plus = parseNumberCell(req['go-plus'] ?? '');
+    const teams = parseNumberCell(req['go-teams'] ?? '');
+    const goUsd = parseNumberCell((use.go ?? '').replace('$', ''));
+    const plusUsd = parseNumberCell((use['go-plus'] ?? '').replace('$', ''));
+    const teamsUsd = parseNumberCell((use['go-teams'] ?? '').replace('$', ''));
     out.set(id, {
       go: go.value,
       plus: plus.value,
+      teams: teams.value,
       goUnlimited: go.unlimited,
       plusUnlimited: plus.unlimited,
-      unlimited: go.unlimited || plus.unlimited,
+      teamsUnlimited: teams.unlimited,
+      unlimited: go.unlimited || plus.unlimited || teams.unlimited,
       goMonthly: goUsd.value,
-      plusMonthly: plusUsd.value
+      plusMonthly: plusUsd.value,
+      teamsMonthly: teamsUsd.value
     });
   }
   return out;
+}
+
+function monthlyFor(model, key) {
+  return model.go && model.go.monthly_usage && model.go.monthly_usage[key];
+}
+
+function checkRatio(id, label, reqA, reqB, priceA, priceB) {
+  if (reqA && reqB && priceA && priceB) {
+    const requestRatio = reqB / reqA;
+    const priceRatio = priceB / priceA;
+    if (Math.abs(requestRatio / priceRatio - 1) > 0.15) {
+      return `${id}: ${label} request ratio ${requestRatio.toFixed(2)} != price ratio ${priceRatio.toFixed(2)}`;
+    }
+  }
+  return null;
 }
 
 function validateLimits(chatModels, scraped) {
@@ -89,29 +166,66 @@ function validateLimits(chatModels, scraped) {
   for (const model of chatModels) {
     const s = scraped.get(model.id);
     if (!s) continue;
-    const apiGo = model.go && model.go.monthly_usage && model.go.monthly_usage.go;
-    const apiPlus = model.go && model.go.monthly_usage && model.go.monthly_usage['go-plus'];
+    const apiGo = monthlyFor(model, 'go');
+    const apiPlus = monthlyFor(model, 'go-plus');
+    const apiTeams = monthlyFor(model, 'go-teams');
     if (typeof apiGo === 'number' && typeof s.goMonthly === 'number' && Math.abs(apiGo - s.goMonthly) > 0.01) {
       issues.push(`${model.id}: monthly Go ${s.goMonthly} != API ${apiGo}`);
     }
     if (typeof apiPlus === 'number' && typeof s.plusMonthly === 'number' && Math.abs(apiPlus - s.plusMonthly) > 0.01) {
       issues.push(`${model.id}: monthly Plus ${s.plusMonthly} != API ${apiPlus}`);
     }
-    if (s.go && s.plus && s.goMonthly && s.plusMonthly) {
-      const requestRatio = s.plus / s.go;
-      const priceRatio = s.plusMonthly / s.goMonthly;
-      if (Math.abs(requestRatio / priceRatio - 1) > 0.15) {
-        issues.push(`${model.id}: request ratio ${requestRatio.toFixed(2)} != price ratio ${priceRatio.toFixed(2)}`);
-      }
+    if (typeof apiTeams === 'number' && typeof s.teamsMonthly === 'number' && Math.abs(apiTeams - s.teamsMonthly) > 0.01) {
+      issues.push(`${model.id}: monthly Teams ${s.teamsMonthly} != API ${apiTeams}`);
     }
+    const ratioIssue = checkRatio(model.id, 'Go Plus ÷ Go', s.go, s.plus, s.goMonthly, s.plusMonthly)
+      || (s.teams && s.go && s.teamsMonthly && s.goMonthly
+        ? checkRatio(model.id, 'Go Teams ÷ Go', s.go, s.teams, s.goMonthly, s.teamsMonthly)
+        : null);
+    if (ratioIssue) issues.push(ratioIssue);
   }
   return issues;
 }
 
-function previousPerRequest() {
+function previousSnapshot() {
   if (!fs.existsSync(DATA_JSON)) return null;
   try {
-    const prev = readJson(DATA_JSON);
+    return readJson(DATA_JSON);
+  } catch {
+    return null;
+  }
+}
+
+// Last good request estimates, used to backfill rows the console scrape
+// missed so one new/renamed row never blanks the whole allowance column.
+function previousLimits() {
+  const prev = previousSnapshot();
+  if (!prev || !Array.isArray(prev.rows)) return null;
+  const map = new Map();
+  for (const row of prev.rows) {
+    const allowance = row.allowance || {};
+    const go = allowance.go || {};
+    const plus = allowance['go-plus'] || {};
+    const teams = allowance['go-teams'] || {};
+    if (go.est5h != null || plus.est5h != null || teams.est5h != null) {
+      map.set(row.id, {
+        go: go.est5h ?? null,
+        plus: plus.est5h ?? null,
+        teams: teams.est5h ?? null,
+        goUnlimited: Boolean(go.unlimited),
+        plusUnlimited: Boolean(plus.unlimited),
+        teamsUnlimited: Boolean(teams.unlimited),
+        unlimited: Boolean(go.unlimited || plus.unlimited || teams.unlimited)
+      });
+    }
+  }
+  return map.size ? map : null;
+}
+
+function previousPerRequest() {
+  const prev = previousSnapshot();
+  if (!prev || !Array.isArray(prev.rows)) return null;
+  try {
     const map = new Map();
     for (const row of prev.rows || []) {
       const go = row.allowance && row.allowance.go;
@@ -174,7 +288,7 @@ function parseRetention(html) {
   const end = html.indexOf('</table>', start);
   const slice = html.slice(start, end > 0 ? end : undefined);
   const out = new Map();
-  for (const row of slice.matchAll(/<tr><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)) {
+  for (const row of slice.matchAll(/<tr[^>]*>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi)) {
     const name = row[1].replace(/<[^>]+>/g, '').trim();
     const value = row[2].replace(/<[^>]+>/g, '').trim();
     if (!name) continue;
@@ -214,38 +328,49 @@ async function main() {
   const models = catalog.models.map(m => ({ ...m })).sort((a, b) => a.name.localeCompare(b.name));
   const chatModels = models.filter(m => m.type === 'chat');
 
-  // Console scrape
+  // Console scrape. Partial results are kept: rows the scrape missed are
+  // backfilled from the previous snapshot below, so a redesign or a single
+  // new model degrades to a banner + last-good numbers, never to blank all
+  // allowances.
   let scraped = new Map();
   let limitIssues = [];
+  let limitsFresh = false;
   try {
     const html = await fetchWithRetry(CONSOLE_URL, { as: 'text' });
     scraped = parseConsole(html);
     limitIssues = validateLimits(chatModels, scraped);
     if (limitIssues.length) {
       console.warn(`Console table validation: ${limitIssues.length} issue(s)`);
-      limitIssues.slice(0, 8).forEach(issue => console.warn(`  - ${issue}`));
-      if (limitIssues.length > 3) throw new Error('Console table failed structural validation');
+      limitIssues.slice(0, 10).forEach(issue => console.warn(`  - ${issue}`));
+      console.warn('Continuing with partial scrape; missing rows backfill from the previous snapshot.');
+    } else {
+      limitsFresh = true;
     }
-    status.limits = true;
+    status.limits = limitIssues.length === 0;
   } catch (err) {
-    console.warn(`Console limits unavailable, keeping previous snapshot: ${err.message}`);
+    console.warn(`Console limits unavailable, backfilling from previous snapshot: ${err.message}`);
     status.limits = false;
     scraped = new Map();
-    const prev = previousPerRequest();
-    if (prev) console.warn(`  previous per-request costs available for ${prev.size} models`);
   }
 
-  // Drift guard
+  // Drift guard: a bad scrape backfills instead of publishing.
   const previous = previousPerRequest();
-  if (status.limits && previous) {
+  if (limitsFresh && previous) {
     const outliers = guardAgainstDrift(chatModels, scraped, previous);
     if (outliers.length > chatModels.length * 0.5) {
-      console.warn(`Est. request drift: ${outliers.length}/${chatModels.length} rows outside 0.5x-2x, discarding scrape`);
+      console.warn(`Est. request drift: ${outliers.length}/${chatModels.length} rows outside 0.5x-2x, backfilling all estimates`);
       status.limits = false;
+      limitsFresh = false;
       scraped = new Map();
     } else if (outliers.length) {
       console.warn(`Est. request drift in ${outliers.length} row(s): ${outliers.join(', ')}`);
+      for (const id of outliers) scraped.delete(id);
+      if (outliers.length) status.limits = false;
     }
+  }
+  const prevLimits = previousLimits();
+  if (!status.limits && prevLimits) {
+    console.warn(`  previous request estimates available for ${prevLimits.size} models (used as backfill)`);
   }
 
   // deggo
@@ -322,22 +447,37 @@ async function main() {
     const free = pricing.input === 0 && pricing.output === 0;
 
     const allowance = {};
+    let rowStale = false;
     for (const plan of plansConfig.plans) {
       const planMonthly = monthly && Number.isFinite(monthly[plan.monthlyKey]) ? monthly[plan.monthlyKey] : null;
       let est5h = null;
       let planUnlimited = false;
-      if (scrapedRow) {
-        if (plan.requestsKey === 'go-plus') {
-          est5h = scrapedRow.plus;
-          planUnlimited = Boolean(scrapedRow.plusUnlimited ?? scrapedRow.unlimited);
-        } else if (plan.requestsKey === 'go') {
-          est5h = scrapedRow.go;
-          planUnlimited = Boolean(scrapedRow.goUnlimited ?? scrapedRow.unlimited);
-        } else if (scrapedRow.go && monthly && monthly.go && planMonthly) {
-          est5h = Math.round((planMonthly / monthly.go) * scrapedRow.go);
-          planUnlimited = Boolean(scrapedRow.unlimited);
-        } else if (scrapedRow.unlimited) {
-          planUnlimited = true;
+      let stale = false;
+      const directKey = plan.requestsKey && plan.requestsKey !== 'derived' ? plan.requestsKey : null;
+      const directValue = directKey && scrapedRow ? scrapedRow[directKey] : undefined;
+      if (scrapedRow && Number.isFinite(directValue)) {
+        est5h = directValue;
+        if (directKey === 'go') planUnlimited = Boolean(scrapedRow.goUnlimited ?? scrapedRow.unlimited);
+        else if (directKey === 'go-plus') planUnlimited = Boolean(scrapedRow.plusUnlimited ?? scrapedRow.unlimited);
+        else if (directKey === 'go-teams') planUnlimited = Boolean(scrapedRow.teamsUnlimited ?? scrapedRow.unlimited);
+        else planUnlimited = Boolean(scrapedRow.unlimited);
+      } else if (scrapedRow && scrapedRow.go && monthly && monthly.go && planMonthly) {
+        // Derived plan (Go Teams until OpenCode publishes its own estimates).
+        est5h = Math.round((planMonthly / monthly.go) * scrapedRow.go);
+        planUnlimited = Boolean(scrapedRow.unlimited);
+      } else if (scrapedRow && scrapedRow.unlimited && planMonthly === null) {
+        planUnlimited = true;
+      }
+      if (est5h === null && prevLimits && prevLimits.has(model.id)) {
+        const prev = prevLimits.get(model.id);
+        const backfill = prev[plan.id] ?? prev[directKey] ?? null;
+        if (Number.isFinite(backfill)) {
+          est5h = backfill;
+          stale = true;
+          rowStale = true;
+          if (plan.id === 'go') planUnlimited = prev.goUnlimited ?? prev.unlimited ?? false;
+          else if (plan.id === 'go-plus') planUnlimited = prev.plusUnlimited ?? prev.unlimited ?? false;
+          else planUnlimited = prev.teamsUnlimited ?? prev.unlimited ?? false;
         }
       }
       const perRequest = planMonthly && est5h ? (planMonthly * plansConfig.rules.rollingShare) / est5h : null;
@@ -346,7 +486,8 @@ async function main() {
         est5h,
         estMonth: est5h ? est5h * 5 : null,
         perRequest: perRequest === null ? null : Number(perRequest.toFixed(6)),
-        unlimited: planUnlimited
+        unlimited: planUnlimited,
+        stale
       };
     }
 
@@ -389,6 +530,7 @@ async function main() {
       openWeights: model.open_weights === true,
       new: isNew,
       free,
+      limitsStale: rowStale,
       releaseDate: model.release_date || null,
       lastUpdated: model.last_updated || null,
       knowledge: model.knowledge || null,
@@ -443,8 +585,46 @@ async function main() {
   for (const id of Object.keys(regionNotes)) {
     if (!id.startsWith('_') && !catalogIds.has(id)) console.warn(`region_notes.json: no catalog model for ${id}`);
   }
+  for (const id of Object.keys(privacyNotes)) {
+    if (id.startsWith('_')) continue;
+    if (!catalogIds.has(id)) console.warn(`privacy_notes.json: no catalog model for ${id}`);
+  }
+  const creatorPrefixes = new Set(Object.keys(creators.canonicalPrefix || {}));
+  for (const id of Object.keys(creators.byId || {})) {
+    if (!catalogIds.has(id)) console.warn(`creators.json byId: no catalog model for ${id}`);
+  }
+  const deggoSlugs = new Set(deggoModels.map(e => e && e.slug).filter(Boolean));
+  for (const [id, anchor] of Object.entries(anchors)) {
+    if (id.startsWith('_')) continue;
+    if (!catalogIds.has(id)) console.warn(`deggo_anchors.json: no catalog model for ${id}`);
+    else if (anchor && anchor.slug && deggoSlugs.size && !deggoSlugs.has(anchor.slug)) {
+      console.warn(`deggo_anchors.json: anchor slug ${anchor.slug} for ${id} not in deggo response (stale anchor?)`);
+    }
+  }
+  // New/renamed models with no quality match stay visible but unrated.
+  const unmatched = [];
+  for (const model of chatModels) {
+    if (!findDeggo(model)) unmatched.push(model.id);
+  }
+  if (unmatched.length) {
+    console.warn(`deggo: ${unmatched.length} chat model(s) with no anchor or fallback match (unrated until mapped): ${unmatched.join(', ')}`);
+  }
+  // New canonical prefixes fall back to family/Other; surface them for mapping.
+  const unknownPrefix = [];
+  for (const model of models) {
+    if (creators.byId[model.id]) continue;
+    const prefix = model.canonical_id ? String(model.canonical_id).split('/')[0] : null;
+    if (!prefix || !creatorPrefixes.has(prefix)) unknownPrefix.push(`${model.id}${prefix ? ` (prefix ${prefix})` : ' (no canonical_id)'}`);
+  }
+  if (unknownPrefix.length) {
+    console.warn(`creators.json: ${unknownPrefix.length} model(s) using family/Other fallback: ${unknownPrefix.join(', ')}`);
+  }
 
   const rated = rows.filter(row => row.value !== null).length;
+  const paidChat = rows.filter(row => row.type === 'chat' && !row.free);
+  const ratedPaidChat = paidChat.filter(row => row.value !== null).length;
+  const limitsStaleIds = rows.filter(row => row.limitsStale).map(row => row.id);
+  const goAllowance = row => (row.allowance && row.allowance.go) || {};
   const data = {
     updatedAt: new Date().toISOString(),
     catalogHash: catalog.hash,
@@ -465,15 +645,16 @@ async function main() {
       : { qualityVersion: null, valueVersion: null, deggoUpdatedAt },
     plans: plansConfig.plans,
     rules: plansConfig.rules,
+    limitsStaleIds,
     counts: {
       models: rows.length,
       chat: chatModels.length,
       rated,
-      ratedChat: chatModels.filter(m => rows.find(r => r.id === m.id).value !== null).length,
+      ratedChat: ratedPaidChat,
       free: rows.filter(row => row.free).length,
       freeChat: rows.filter(row => row.free && row.type === 'chat').length,
-      unlimited: rows.filter(row => row.allowance.go.unlimited).length,
-      globalRequired: rows.filter(row => row.region.globalRequired).length
+      unlimited: rows.filter(row => goAllowance(row).unlimited).length,
+      globalRequired: rows.filter(row => row.region && row.region.globalRequired).length
     },
     rows
   };
@@ -482,13 +663,34 @@ async function main() {
   fs.writeFileSync(DATA_JS, body, 'utf8');
   fs.writeFileSync(DATA_JSON, JSON.stringify(data, null, 2) + '\n', 'utf8');
 
-  console.log(`Wrote ${rows.length} models (${rated} rated, ${data.counts.ratedChat}/${chatModels.length} chat rated, ${data.counts.freeChat} free).`);
+  console.log(`Wrote ${rows.length} models (${rated} rated, ${ratedPaidChat}/${paidChat.length} paid chat rated, ${data.counts.freeChat} free).`);
   console.log(`Sources: ${Object.entries(status).map(([k, v]) => `${k}=${v ? 'ok' : 'FAILED'}`).join(' ')}`);
-  if (!status.limits) console.log('Limits column is stale/empty — the UI will show a warning.');
+  if (limitsStaleIds.length) console.log(`Limits backfilled for ${limitsStaleIds.length} model(s): ${limitsStaleIds.join(', ')}`);
+  if (!status.limits) console.log('Limits show the last good snapshot where available — the UI shows a warning.');
   if (!status.deggo) console.log('deggo unavailable — every row renders unrated.');
+  // Machine-readable failure line for the workflow's auto-issue reporter.
+  if (!status.catalog || !status.limits || !status.deggo || !status.docs) {
+    console.log(`::notice::govalue-sources catalog=${status.catalog} limits=${status.limits} deggo=${status.deggo} docs=${status.docs}`);
+  }
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  parseNumberCell,
+  normalizePlanKey,
+  parseLabeledValues,
+  parseConsole,
+  validateLimits,
+  guardAgainstDrift,
+  deggoLookup,
+  parseRetention,
+  retentionFor,
+  normalizeName,
+  round1
+};

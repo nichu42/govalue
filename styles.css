@@ -454,6 +454,7 @@ td.col-rank { color: var(--muted); font-size: 12px; }
 .allow-bar i { display: block; height: 100%; border-radius: 2px; }
 .allow-go i { background: var(--go); }
 .allow-plus i { background: var(--plus); }
+.allow-other i { background: var(--accent); }
 
 .flag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
 .flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.9; }

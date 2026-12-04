@@ -31,6 +31,15 @@ node scripts/build_license.js      # LICENSE -> license.html
 node scripts/serve.js              # http://localhost:4173
 ```
 
+Checks (also run `node --test scripts/` for the parser unit tests):
+
+```bash
+node scripts/validate_config.js    # config schema, no network
+node scripts/check_invariants.js   # data.json math vs rows, no network
+node scripts/check_freshness.js    # snapshot age vs 36h default
+node scripts/check_links.js        # probe source + citation URLs
+```
+
 Or just run `./serve.sh` (optionally with a port, e.g. `./serve.sh 4200`). It stops with Ctrl+C and reuses a preview that is already listening.
 
 `data.js` and `data.json` are committed snapshots so the page loads without any network calls. The browser only filters, sorts and renders.
@@ -46,11 +55,13 @@ Or just run `./serve.sh` (optionally with a port, e.g. `./serve.sh 4200`). It st
 
 The Go models endpoint is documented at <https://opencode.ai/docs/console/api/models/> and includes the `go` block (`monthly_usage`, `training`, `zdr`, `limited_regions`). Call it **without** a key: with one, it narrows to that workspace's models.
 
-The console scrape is validated against the API on every build: row count, id set, monthly limits and the Go Plus ÷ Go ratio. A drift guard compares per-request cost with the previous snapshot; if it fails, the build keeps the last good snapshot and sets `sources.limits = false`. The UI shows a banner instead of stale numbers presented as fresh.
+The console scrape is validated against the API on every build: row count, id set, monthly limits and the Go Plus ÷ Go ratio. A drift guard compares per-request cost with the previous snapshot. If validation or drift fails, the build backfills the missed estimates per model from the previous snapshot (recombined with fresh monthly limits) and sets `sources.limits = false` plus `limitsStaleIds`. The UI shows a banner instead of stale numbers presented as fresh.
+
+If the catalog fetch itself fails, the build fails hard and the workflow opens (or comments on) an `auto-update-failure` issue automatically.
 
 ## Configuration
 
-- `config/plans.json` — plan prices and the 5-hour (20%) / weekly (50%) rules.
+- `config/plans.json` — plan prices, display labels and the 5-hour (20%) / weekly (50%) rules. The plan switch and region filter render from data, so adding a plan or region needs no HTML change.
 - `config/deggo_anchors.json` — Go model id → deggo slug + reasoning variant. Contributor-maintained, sorted A–Z.
 - `config/creators.json` — canonical-id prefix → display name, plus per-id overrides.
 - `config/privacy_notes.json` — documented privacy caveats with source URLs.
@@ -83,7 +94,19 @@ config/
 
 ## Deploy
 
-Deploybase serves `main` from the repository root (static-html, no build command). The `Check Go model data` workflow polls the catalog hourly with one request and compares its fingerprint with `catalogHash` in `data.json`; when it changes, it dispatches the full `Update Go data` workflow. That full workflow also runs twice daily as a safety net for changes to request estimates, deggo scores and retention docs, and on changes to `config/`, `scripts/`, `METHODOLOGY.md` or the workflow itself. It regenerates `data.js`, `data.json` and `methodology.html` and commits them. Each push to `main` auto-deploys to production; there is no build step at serve time.
+Deploybase serves `main` from the repository root (static-html, no build command). The `Check Go model data` workflow polls the catalog fingerprint and the deggo score timestamp hourly and compares them with `catalogHash` / `scoring.deggoUpdatedAt` in `data.json`; when either changes, it dispatches the full `Update Go data` workflow. That full workflow also runs twice daily as a safety net for changes to request estimates and retention docs, and on changes to `config/`, `scripts/`, `METHODOLOGY.md` or the workflow itself. It regenerates `data.js`, `data.json` and `methodology.html` and commits them. Each push to `main` auto-deploys to production; there is no build step at serve time. A hard failure in either workflow opens (or updates) an `auto-update-failure` issue automatically.
+
+## CI
+
+| Workflow | Trigger | What it guards |
+| --- | --- | --- |
+| `Validate` | every PR | hermetic: syntax, config schema, 23 parser unit tests (`node --test`), snapshot invariants on the committed data, generated files in sync, `data.js` ≡ `data.json`, no secret values, serve smoke test |
+| `Update Go data` | 2× daily, dispatch, config/script pushes | full refresh, then the invariant gate runs *before* commit so a bad snapshot never lands; opens `auto-update-failure` on hard failure, closes it on recovery |
+| `Check Go model data` | hourly | catalog/deggo movement dispatch; plus a freshness probe (alerts `data-stale` past 36h, closes on recovery) |
+| `Link maintenance` | weekly | probes source endpoints + config citations; opens `broken-link`, closes on recovery |
+| Dependabot | weekly | keeps the pinned GitHub Actions current |
+
+All jobs carry `timeout-minutes` so a hung fetch can't burn runner minutes silently.
 
 ## License
 

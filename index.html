@@ -41,11 +41,8 @@
     <div class="banner" id="status-banner" hidden></div>
 
     <div class="plans">
-      <div class="plan-switch" role="group" aria-label="Subscription plan">
-        <button type="button" data-plan="go" class="is-active">Go <span>$10</span></button>
-        <button type="button" data-plan="go-plus">Go Plus <span>$40</span></button>
-        <button type="button" data-plan="go-teams">Go Teams <span>$20/seat</span></button>
-      </div>
+      <div class="plan-switch" id="plan-switch" role="group" aria-label="Subscription plan"></div>
+      <noscript><p class="section-note">Enable JavaScript to switch plans.</p></noscript>
     </div>
 
     <section class="board" aria-labelledby="models-title">
@@ -96,11 +93,7 @@
 
         <label class="field">
           <span class="field-label">Region</span>
-          <select id="filter-region">
-            <option value="">Any</option>
-            <option value="US/EU">🇺🇸🇪🇺 Europe &amp; US</option>
-            <option value="CN">🇨🇳 China</option>
-          </select>
+          <select id="filter-region"><option value="">Any</option></select>
         </label>
 
         <label class="field">

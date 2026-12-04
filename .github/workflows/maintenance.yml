@@ -1,0 +1,76 @@
+name: Link maintenance
+
+# External references are load-bearing here (source endpoints, privacy/region
+# citations). Probe them weekly; file one issue, not one per week.
+
+on:
+  schedule:
+    # Monday 06:00 UTC.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-maintenance
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      outcome: ${{ steps.probe.outcome }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Probe source and citation URLs
+        id: probe
+        run: node scripts/check_links.js
+
+  report:
+    needs: links
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or close the broken-link issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ needs.links.outputs.outcome }}
+        run: |
+          LABEL="broken-link"
+          gh label create --repo "$REPO" "$LABEL" --description "Referenced URLs failing" --color "fbca04" 2>/dev/null || true
+          EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "failure" ]; then
+            if [ -z "$EXISTING" ]; then
+              gh issue create --repo "$REPO" \
+                --title "Referenced link check is failing" \
+                --label "$LABEL" \
+                --body "The weekly link probe failed: $RUN_URL
+
+                See the **Probe source and citation URLs** step for which URL broke. Update the source, the config citation, or the parser fallback."
+            else
+              echo "Broken-link issue #$EXISTING already open."
+            fi
+          elif [ "$OUTCOME" = "success" ]; then
+            for N in $(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[].number'); do
+              gh issue comment --repo "$REPO" "$N" --body "Links are healthy again: $RUN_URL"
+              gh issue close --repo "$REPO" "$N" --reason completed
+            done
+            echo "links healthy"
+          else
+            echo "probe did not run to completion (outcome=$OUTCOME); leaving issues untouched"
+          fi
