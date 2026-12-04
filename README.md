@@ -4,7 +4,7 @@
 
 <p align="center">🌐 Live: <a href="https://govalue.on.deploybase.dev/"><strong>govalue.on.deploybase.dev</strong></a></p>
 
-GoValue is a static, browser-only board of every model included in an <a href="https://opencode.ai/console/go">OpenCode Go</a> subscription. It ranks models by quality per dollar at the published token prices and keeps the subscription mechanics — estimated requests per 5 hours, monthly limits, training and data retention — visible as a separate axis.
+OpenCode Go puts dozens of models behind one subscription — but they are not all an equally good use of your allowance. GoValue ranks every included model by quality per dollar at the published token prices, and shows the subscription fine print next to the score: estimated requests, monthly caps, and each model's training and data-retention terms.
 
 > [!WARNING]
 > Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are estimates, not quotations. Verify on the provider's page before buying. See [METHODOLOGY.md](METHODOLOGY.md).
