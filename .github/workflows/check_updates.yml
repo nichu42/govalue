@@ -1,0 +1,37 @@
+name: Check Go model data
+
+on:
+  schedule:
+    # Hourly, off the top of the hour. One catalog request; no build if unchanged.
+    - cron: '25 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: check-go-model-data
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Compare catalog with committed snapshot
+        id: check
+        run: node scripts/check_updates.js
+
+      - name: Dispatch full data refresh
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method POST "repos/${{ github.repository }}/actions/workflows/update_data.yml/dispatches" -f ref=main

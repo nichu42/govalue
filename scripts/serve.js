@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// GoValue – Copyright (C) 2026 Nicolai Roediger – AGPL-3.0-or-later (see LICENSE).
 'use strict';
 
 // Minimal static server for local preview: `node scripts/serve.js`.

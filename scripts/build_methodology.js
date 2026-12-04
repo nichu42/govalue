@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// GoValue – Copyright (C) 2026 Nicolai Roediger – AGPL-3.0-or-later (see LICENSE).
 'use strict';
 
 // Renders METHODOLOGY.md into methodology.html with the site chrome.
@@ -162,13 +163,86 @@ function slug(value) {
   return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-const markdown = fs.readFileSync(SOURCE, 'utf8');
-let stamp = '';
-try {
-  const snapshot = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8'));
-  const date = new Date(snapshot.updatedAt);
-  stamp = 'Data pulled ' + date.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC.';
-} catch { /* no snapshot yet */ }
+// Copy that tracks the catalog comes from data.json. New models or a changed
+// score must never leave stale names, counts or example prices in the page.
+function fillLiveCopy(source) {
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8'));
+  } catch (err) {
+    throw new Error(`data.json is missing or invalid: ${err.message}`);
+  }
+
+  const rows = Array.isArray(data.rows) ? data.rows : [];
+  const chat = rows.filter(row => row.type === 'chat' && !row.free);
+  const freeChat = rows.filter(row => row.type === 'chat' && row.free);
+  const rated = row => row.deggo && Number.isFinite(row.deggo.quality);
+  const names = (list) => {
+    const values = list.map(row => row.name).filter(Boolean);
+    if (values.length === 1) return values[0];
+    return `${values.slice(0, -1).join(', ')} and ${values[values.length - 1]}`;
+  };
+  const price = (value) => {
+    if (!Number.isFinite(value)) return '—';
+    const trimmed = value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    const [whole, fraction = ''] = trimmed.split('.');
+    return `$${whole}.${fraction.padEnd(2, '0')}`;
+  };
+
+  let coverage;
+  if (!chat.length && !freeChat.length) {
+    coverage = 'Coverage is reported on the model board and follows each refresh.';
+  } else if (!chat.length) {
+    coverage = 'No paid chat models are currently listed.';
+  } else {
+    const unrated = chat.filter(row => !rated(row));
+    coverage = `Current coverage: ${chat.length - unrated.length} of ${chat.length} paid chat models.`;
+    if (!unrated.length) coverage += ' All paid chat models are rated.';
+    else if (unrated.length === 1) coverage += ` The only unrated paid model is ${names(unrated)}.`;
+    else coverage += ` The unrated paid models are ${names(unrated)}.`;
+    coverage += ' deggo may rate the rest later; the next refresh will pick it up.';
+  }
+  if (freeChat.length === 1) coverage += ` One free promo model (${names(freeChat)}) is listed separately with quality shown but no rank.`;
+  else if (freeChat.length > 1) coverage += ` ${freeChat.length} free promo models (${names(freeChat)}) are listed separately with quality shown but no rank.`;
+
+  const groups = [];
+  const decision = rows.filter(row => row.type === 'decision');
+  const embedding = rows.filter(row => row.type === 'embedding');
+  if (decision.length) groups.push(`Decision models (${names(decision)})`);
+  if (embedding.length) groups.push(`embedding models (${names(embedding)})`);
+  const unscored = `${groups.length ? groups.join(' and ') : 'Non-chat models'} are listed separately. They bill at list price against the same monthly limit and have no comparable quality score. Forcing them into a chat-value ranking would be meaningless.`;
+
+  const candidates = chat.filter(row => rated(row) && !(row.pricing && row.pricing.cacheWriteTiers));
+  const example = candidates.find(row => row.id === 'claude-haiku-5-5')
+    || candidates.sort((a, b) => b.value - a.value)[0];
+  let worked = 'No chat model currently has a published deggo quality score, so there is no worked example yet.';
+  if (example) {
+    const p = example.pricing || {};
+    const read = Number.isFinite(p.cacheRead) ? p.cacheRead : p.input;
+    const write = Number.isFinite(p.cacheWrite) ? p.cacheWrite : p.input;
+    const blended = Number(example.blended).toFixed(4);
+    const affordability = Number(example.affordability).toFixed(3);
+    const quality = Number(example.deggo.quality).toFixed(1);
+    worked = [
+      `Worked example, **${example.name}** — input \`${price(p.input)}\`, output \`${price(p.output)}\`, cache read \`${price(read)}\`, cache write \`${price(write)}\` per 1M tokens, Quality \`${quality}\`:`,
+      '',
+      '```',
+      `blended       = 0.72×R + 0.18×I + 0.1×O + (0.72/8)×W = ${blended}`,
+      `affordability = 1 / (1 + log10(1 + ${blended}×8) × 0.45)  = ${affordability}`,
+      `Go Value      = ${quality} × ${affordability}                        = ${Number(example.value).toFixed(1)}`,
+      '```'
+    ].join('\n');
+  }
+
+  const filled = source
+    .replace(/\{\{coverage\}\}/g, () => coverage)
+    .replace(/\{\{unscored\}\}/g, () => unscored)
+    .replace(/\{\{worked-example\}\}/g, () => worked);
+  if (/\{\{/.test(filled)) throw new Error('Unfilled placeholder in METHODOLOGY.md');
+  return filled;
+}
+
+const markdown = fillLiveCopy(fs.readFileSync(SOURCE, 'utf8'));
 const titleLine = markdown.split('\n').find(line => line.startsWith('# '));
 const title = titleLine ? titleLine.slice(2).trim() : 'Methodology';
 const body = convert(markdown);
@@ -188,18 +262,24 @@ const html = `<!DOCTYPE html>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
+    <div class="header-bar">
     <a class="brand" href="./" aria-label="GoValue home">
       <span class="brand-mark" aria-hidden="true">&gt;_</span>
       <span class="brand-name">GoValue</span>
     </a>
+    <p class="site-title">What your Go allowance actually buys.</p>
     <nav class="site-nav" aria-label="Site">
       <a href="methodology.html" aria-current="page">Methodology</a>
       <a href="credits.html">Credits</a>
       <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
     </nav>
+    <a class="icon-button" href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer" aria-label="GoValue source on GitHub" title="Source on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
     <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
-      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-icon" aria-hidden="true">☀</span>
     </button>
+    </div>
   </header>
 
   <main class="page" id="content">
@@ -213,15 +293,18 @@ ${body}
   <footer class="site-footer">
     <div class="footer-main">
       <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
-      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are estimates, not quotations.</p>
-      <p id="footer-updated">${escapeHtml(stamp)}</p>
+      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider; names and marks belong to their owners. Prices and limits are estimates, not quotations — verify at the source before buying or deploying.</p>
+      <p>Go Value is our heuristic over the published token prices; the allowance columns do not affect it. Flags show the documented region gate, not a data-residency guarantee.</p>
+      <p>Provided “as is” without warranties beyond mandatory statutory limits. See <a href="methodology.html">Methodology</a> and <a href="privacy.html">Privacy, disclaimer &amp; imprint</a> for sources and assumptions.</p>
+      <p>Copyright (C) 2026 <a href="https://nichu42.de" target="_blank" rel="noopener noreferrer">nichu42</a> and contributors. The site and its code are licensed under the <a href="license.html">GNU Affero General Public License v3.0 or later</a>.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="./">Model board</a>
       <a href="credits.html">Credits</a>
       <a href="privacy.html">Privacy</a>
+      <a href="privacy.html">Imprint</a>
       <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
-      <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <a href="license.html">AGPL-3.0</a>
     </nav>
   </footer>
 

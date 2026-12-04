@@ -1,0 +1,45 @@
+{
+  "_help": "Documented region gates. Every Go model works with the default Europe & United States regions setting unless it is listed here. The listed models need Global under Settings › Privacy. Flags are display order only (US first, then EU) and are not a data-residency guarantee.",
+  "_default": {
+    "code": "US/EU",
+    "label": "Europe & United States",
+    "flags": "🇺🇸🇪🇺",
+    "globalRequired": false,
+    "derived": true,
+    "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+    "source": "https://opencode.ai/console/go"
+  },
+  "deepseek-v4.1-flash": {
+    "code": "CN",
+    "label": "China",
+    "flags": "🇨🇳",
+    "globalRequired": true,
+    "derived": false,
+    "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
+    "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+    "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
+    "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
+  },
+  "deepseek-v4-pro": {
+    "code": "CN",
+    "label": "China",
+    "flags": "🇨🇳",
+    "globalRequired": true,
+    "derived": false,
+    "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
+    "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+    "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
+    "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
+  },
+  "longcat-2.5": {
+    "code": "CN",
+    "label": "China",
+    "flags": "🇨🇳",
+    "globalRequired": true,
+    "derived": false,
+    "reason": "Hosted in China. Requires Global regions in your workspace privacy settings.",
+    "title": "Hosted in China and requires Global under Settings › Privacy.",
+    "source": "https://opencode.ai/docs/console/go/#privacy",
+    "supportingSource": "https://opencode.ai/docs/console/go/#enable-restricted-models"
+  }
+}

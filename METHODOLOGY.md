@@ -14,40 +14,42 @@ groups for exactly that reason.
 
 ## What you see
 
-* **Quality** — deggo Quality v7, 0–100, taken verbatim.
+* **Quality** — deggo Quality (currently v7), 0–100, taken verbatim.
 * **Go Value** — `Quality × affordability` over a cache-aware blend of the four published token prices.
 * **Est. requests / 5h** — OpenCode's own estimate for typical Go usage (Go and Go Plus; Go Teams derived).
 * **Monthly limit** — the USD of included usage in `go.monthly_usage`, not a request quota.
-* **$ / request** — `monthly limit × 20% ÷ est. requests per 5h`.
+* **$ / request** — `monthly limit × 20% ÷ est. requests per 5h`. Shown in the Limits tab of the detail view and the plan note, not as a table column: it is the inverse of the estimated-request figure and adds no second signal.
 * **Trains** — whether requests are used for training, from the model API's `go.training`.
 * **Retention** — ZDR status from `go.zdr` plus the documented period where one is published.
+* **Region** — a flag for the documented region gate: 🇺🇸🇪🇺 for the default Europe & United States setting, 🇨🇳 for a model that needs Global. Not a data-residency claim.
+* **Free (limited time)** — models with an explicit $0 list price sit in their own section, with quality shown but no rank. They are excluded from the paid ranking.
 
 ## Value
 
 ```
-blended       = 0.7·cacheRead + 0.2·input + 0.1·output + (0.7/8)·cacheWrite   # USD / 1M tokens
+blended       = 0.72·cacheRead + 0.18·input + 0.1·output + (0.72/8)·cacheWrite  # USD / 1M tokens
 affordability = 1 / (1 + log10(1 + blended·8) · 0.45)
-Go Value      = Quality × affordability                                      # 0–100
+Go Value      = Quality × affordability                                       # 0–100
 ```
 
-The 7:2:1 weights (cache hit : fresh input : output) are deggo's published blend basis. Cache writes are amortized
-over 8 reuses, matching the agentic default in our sibling project EuroInference. `8` and `0.45` are EuroInference's
-published heuristic constants, used unchanged: they log-dampen price so a model that is twice as expensive is not
-punished twice as hard. They are heuristic scaling, not fitted to demand data.
+The weights assume a coding-style workload: 90% of tokens are input and 10% output; 80% of the input tokens are cache
+hits (fresh input is the remaining 20%), and cache writes are amortized over 8 reuses. That is the Agentic default from
+our sibling project EuroInference, chosen because it matches published agentic cache-hit rates better than deggo's
+published 7:2:1 blend basis (~78% of input cached). `8` and `0.45` are EuroInference's heuristic constants, used
+unchanged: they log-dampen price so a model that is twice as expensive is not punished twice as hard. They are
+heuristic scaling, not fitted to demand data.
 
-Worked example, **Claude Haiku 5.5** — input `$0.10`, output `$0.50`, cache read `$0.01`, cache write `$0.125` per
-1M tokens, Quality `46.3`:
-
-```
-blended       = 0.7×0.01 + 0.2×0.10 + 0.1×0.50 + 0.0875×0.125 = 0.0879
-affordability = 1 / (1 + log10(1 + 0.0879×8) × 0.45)           = 0.906
-Go Value      = 46.3 × 0.906                                   = 42.0
-```
+{{worked-example}}
 
 Rules that keep the number honest:
 
 * **Missing write price falls back to the input price.** Missing read price falls back to input. Unknown never
   means free.
+* **Explicit $0 list price is free promo, not best value.** A model with `$0` input and `$0` output goes to the
+  Free (limited time) section with quality shown but no rank. Its Go Value is still computed (`affordability = 1`,
+  so `value = quality`) and shown for reference in the detail view, but it never enters the paid ranking: a $0
+  price makes per-dollar comparison meaningless against paid models. Only an explicit zero counts; `null` stays
+  unrated.
 * **Tiered write prices use the cheapest tier.** Models such as GPT-6 Luna publish `30m` / `12h` tiers; the short
   session tier is the typical agentic case. All tiers are shown in the model's Pricing tab.
 * **Prices exclude VAT and any time multipliers.** Some models charge more at named hours; the multipliers are
@@ -55,8 +57,9 @@ Rules that keep the number honest:
 * **The plan selector never changes Value.** Only the allowance columns move. If a future plan changed the token
   prices, that would be a different offer and would need its own row.
 
-`deggo Value` is shown for reference. It uses deggo's own 7:2:1 blend, which omits cache-write cost; that is why the
-two values differ by a few tenths on models with a published write price.
+`deggo Value` and deggo's blended price are shown for reference only, in the model detail view; they do not enter
+Go Value or any ranking. deggo Value uses deggo's own 7:2:1 blend, which omits cache-write cost; that is why the two
+values differ by a few tenths on models with a published write price.
 
 ## Quality
 
@@ -72,9 +75,7 @@ Matching is deliberate, not fuzzy:
 4. **Unrated is not zero.** A model with no deggo score stays visible with an em dash, sorts last, and can be hidden
    with one checkbox. Nothing is imputed.
 
-Current coverage: 21 of 31 chat models. The unrated ten are Beam Contributor, Hy3, Hy4 preview, Iceman Contributor
-Free, LongCat 2.5, MiniMax M4, both Muse Spark Contributor rows, Qwen3.7 Plus and Qwen3.8 Flash. deggo may rate them
-later; the next refresh will pick it up.
+{{coverage}}
 
 ## Allowance
 
@@ -120,11 +121,36 @@ Display rules:
 Model-specific caveats live in `config/privacy_notes.json` with the source sentence and URL. "Not ZDR" is not the
 same as training, and a retention period is not a promise about backups, subprocessors or legal compulsion.
 
+## Allowed regions
+
+OpenCode's Regions setting says Europe and United States are always enabled, and that Global also allows Go models
+hosted in other regions. The docs [name the exceptions](https://opencode.ai/docs/console/go/#enable-restricted-models):
+DeepSeek V4.1 Flash, DeepSeek V4 Pro and LongCat 2.5 need Global. Every other model is available with the default,
+so the board shows:
+
+| Flag | Meaning |
+| --- | --- |
+| 🇺🇸🇪🇺 | Default: Europe & United States. US is shown first because it is the more probable host for most models; the order is not a claim about where any individual request runs. |
+| 🇨🇳 | Requires Global under Settings › Privacy. LongCat 2.5 is explicitly "Hosted in China" in the docs; for the two DeepSeek models the same wording comes from OpenCode's own `RegionError` ("only available hosted in China and requires explicit opt in"), quoted in a [public issue](https://github.com/anomalyco/opencode/issues/39872). |
+
+This is a **region gate derived from vendor descriptions**, not a per-model hosting disclosure. The Regions setting
+itself says it does not change your API endpoint or guarantee data residency, so the flags must not be read as a
+promise about storage, processing or legal jurisdiction.
+
+`go.limited_regions` is a different signal: it means some *caller* countries are refused (Beam Contributor, Muse
+Spark 1.2/1.3, Jev 1.14). It stays as the separate **Limited regions** tag and is never used to place a model in
+China — notably, all three Global-gated models have `limited_regions: false`.
+
+The exceptions and their sources live in `config/region_notes.json`. A model not listed there inherits the documented
+default. The Region filter uses the same field.
+
 ## What is not scored
 
-Decision models (Jev 1.14, Gemini Decision 1, GPT-6 Luna Decision) and embedding models (text-embedding-3-small,
-Qwen3 Embedding 8B, Gemini Embedding 2) are listed separately. They bill at list price against the same monthly
-limit and have no comparable quality score. Forcing them into a chat-value ranking would be meaningless.
+{{unscored}}
+
+Free promo models are scored for quality but not ranked: with a $0 list price they sit in Free (limited time)
+with quality shown and value for reference only. Ranking them against paid models would pretend $0 is comparable
+to a sustainable list price, which it is not — free is limited-time, usually training opt-in, and can disappear.
 
 ## Freshness and failure
 
@@ -132,10 +158,13 @@ The build fetches four sources and records a status per source:
 
 | Source | Used for |
 | --- | --- |
-| `opencode.ai/inference/go/v1/models` | catalog, prices, context, capabilities, privacy flags, monthly limits |
+| `opencode.ai/inference/go/v1/models` | catalog, prices, context, capabilities, release dates, privacy flags, monthly limits |
 | `opencode.ai/console/go` | estimated requests per 5 hours |
-| `models.deggo.fyi/api/models` | Quality and deggo Value |
+| `models.deggo.fyi/api/models` | Quality (Value and blended price shown for reference only) |
 | `opencode.ai/docs/console/go/` | documented retention days |
+
+The catalog is polled hourly with a single request; a changed fingerprint dispatches a full refresh. The twice-daily
+full run stays as a safety net for changes to request estimates, scores and retention docs.
 
 If the console scrape fails, the site keeps the last good snapshot and shows a banner. If deggo fails, every model
 renders unrated and the banner says so. If the docs table fails, only the ZDR flag is current. A failed refresh never
@@ -161,8 +190,8 @@ OpenCode, deggo or any model provider.
 ## Versioning
 
 * Quality: deggo `qualityVersion` at the snapshot time (currently v7).
-* Value curve: `0.45` damping, `8` price scale, 7:2:1 blend, 8 cache reuses — unchanged from EuroInference.
-* Snapshot timestamp is shown in the header meta and the footer.
+* Value curve: `0.45` damping, `8` price scale, 0.72/0.18/0.10 Agentic blend, 8 cache reuses — unchanged from EuroInference.
+* The board meta shows when OpenCode info was pulled and when deggo last updated its scores.
 
 ## Unrated
 

@@ -1,3 +1,4 @@
+// GoValue – Copyright (C) 2026 Nicolai Roediger – AGPL-3.0-or-later (see LICENSE).
 (function () {
   'use strict';
   function apply(theme) {
@@ -8,6 +9,8 @@
     if (button) {
       button.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
       button.title = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      var icon = button.querySelector('.theme-icon');
+      if (icon) icon.textContent = theme === 'light' ? '☾' : '☀';
     }
   }
   var stored = null;

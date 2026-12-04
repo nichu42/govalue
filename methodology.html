@@ -13,18 +13,24 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
+    <div class="header-bar">
     <a class="brand" href="./" aria-label="GoValue home">
       <span class="brand-mark" aria-hidden="true">&gt;_</span>
       <span class="brand-name">GoValue</span>
     </a>
+    <p class="site-title">What your Go allowance actually buys.</p>
     <nav class="site-nav" aria-label="Site">
       <a href="methodology.html" aria-current="page">Methodology</a>
       <a href="credits.html">Credits</a>
       <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
     </nav>
+    <a class="icon-button" href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer" aria-label="GoValue source on GitHub" title="Source on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
     <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
-      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-icon" aria-hidden="true">☀</span>
     </button>
+    </div>
   </header>
 
   <main class="page" id="content">
@@ -36,24 +42,24 @@
 <ol><li><strong>Value</strong> — how much deggo quality do you get per dollar at the published token prices?</li><li><strong>Allowance</strong> — how far does the subscription stretch on that model before the 5-hour, weekly or monthly limit stops you?</li></ol>
 <p>Value is a property of the model and its list price. Allowance is a property of the plan. They sit in separate column groups for exactly that reason.</p>
 <h2 id="what-you-see">What you see</h2>
-<ul><li><strong>Quality</strong> — deggo Quality v7, 0–100, taken verbatim.</li><li><strong>Go Value</strong> — <code>Quality × affordability</code> over a cache-aware blend of the four published token prices.</li><li><strong>Est. requests / 5h</strong> — OpenCode&#39;s own estimate for typical Go usage (Go and Go Plus; Go Teams derived).</li><li><strong>Monthly limit</strong> — the USD of included usage in <code>go.monthly_usage</code>, not a request quota.</li><li><strong>$ / request</strong> — <code>monthly limit × 20% ÷ est. requests per 5h</code>.</li><li><strong>Trains</strong> — whether requests are used for training, from the model API&#39;s <code>go.training</code>.</li><li><strong>Retention</strong> — ZDR status from <code>go.zdr</code> plus the documented period where one is published.</li></ul>
+<ul><li><strong>Quality</strong> — deggo Quality (currently v7), 0–100, taken verbatim.</li><li><strong>Go Value</strong> — <code>Quality × affordability</code> over a cache-aware blend of the four published token prices.</li><li><strong>Est. requests / 5h</strong> — OpenCode&#39;s own estimate for typical Go usage (Go and Go Plus; Go Teams derived).</li><li><strong>Monthly limit</strong> — the USD of included usage in <code>go.monthly_usage</code>, not a request quota.</li><li><strong>$ / request</strong> — <code>monthly limit × 20% ÷ est. requests per 5h</code>. Shown in the Limits tab of the detail view and the plan note, not as a table column: it is the inverse of the estimated-request figure and adds no second signal.</li><li><strong>Trains</strong> — whether requests are used for training, from the model API&#39;s <code>go.training</code>.</li><li><strong>Retention</strong> — ZDR status from <code>go.zdr</code> plus the documented period where one is published.</li><li><strong>Region</strong> — a flag for the documented region gate: 🇺🇸🇪🇺 for the default Europe &amp; United States setting, 🇨🇳 for a model that needs Global. Not a data-residency claim.</li><li><strong>Free (limited time)</strong> — models with an explicit $0 list price sit in their own section, with quality shown but no rank. They are excluded from the paid ranking.</li></ul>
 <h2 id="value">Value</h2>
-<pre><code>blended       = 0.7·cacheRead + 0.2·input + 0.1·output + (0.7/8)·cacheWrite   # USD / 1M tokens
+<pre><code>blended       = 0.72·cacheRead + 0.18·input + 0.1·output + (0.72/8)·cacheWrite  # USD / 1M tokens
 affordability = 1 / (1 + log10(1 + blended·8) · 0.45)
-Go Value      = Quality × affordability                                      # 0–100</code></pre>
-<p>The 7:2:1 weights (cache hit : fresh input : output) are deggo&#39;s published blend basis. Cache writes are amortized over 8 reuses, matching the agentic default in our sibling project EuroInference. <code>8</code> and <code>0.45</code> are EuroInference&#39;s published heuristic constants, used unchanged: they log-dampen price so a model that is twice as expensive is not punished twice as hard. They are heuristic scaling, not fitted to demand data.</p>
+Go Value      = Quality × affordability                                       # 0–100</code></pre>
+<p>The weights assume a coding-style workload: 90% of tokens are input and 10% output; 80% of the input tokens are cache hits (fresh input is the remaining 20%), and cache writes are amortized over 8 reuses. That is the Agentic default from our sibling project EuroInference, chosen because it matches published agentic cache-hit rates better than deggo&#39;s published 7:2:1 blend basis (~78% of input cached). <code>8</code> and <code>0.45</code> are EuroInference&#39;s heuristic constants, used unchanged: they log-dampen price so a model that is twice as expensive is not punished twice as hard. They are heuristic scaling, not fitted to demand data.</p>
 <p>Worked example, <strong>Claude Haiku 5.5</strong> — input <code>$0.10</code>, output <code>$0.50</code>, cache read <code>$0.01</code>, cache write <code>$0.125</code> per 1M tokens, Quality <code>46.3</code>:</p>
-<pre><code>blended       = 0.7×0.01 + 0.2×0.10 + 0.1×0.50 + 0.0875×0.125 = 0.0879
-affordability = 1 / (1 + log10(1 + 0.0879×8) × 0.45)           = 0.906
-Go Value      = 46.3 × 0.906                                   = 42.0</code></pre>
+<pre><code>blended       = 0.72×R + 0.18×I + 0.1×O + (0.72/8)×W = 0.0864
+affordability = 1 / (1 + log10(1 + 0.0864×8) × 0.45)  = 0.907
+Go Value      = 46.3 × 0.907                        = 42.0</code></pre>
 <p>Rules that keep the number honest:</p>
-<ul><li><strong>Missing write price falls back to the input price.</strong> Missing read price falls back to input. Unknown never means free.</li><li><strong>Tiered write prices use the cheapest tier.</strong> Models such as GPT-6 Luna publish <code>30m</code> / <code>12h</code> tiers; the short session tier is the typical agentic case. All tiers are shown in the model&#39;s Pricing tab.</li><li><strong>Prices exclude VAT and any time multipliers.</strong> Some models charge more at named hours; the multipliers are listed in the Pricing tab but do not enter the score.</li><li><strong>The plan selector never changes Value.</strong> Only the allowance columns move. If a future plan changed the token prices, that would be a different offer and would need its own row.</li></ul>
-<p><code>deggo Value</code> is shown for reference. It uses deggo&#39;s own 7:2:1 blend, which omits cache-write cost; that is why the two values differ by a few tenths on models with a published write price.</p>
+<ul><li><strong>Missing write price falls back to the input price.</strong> Missing read price falls back to input. Unknown never means free.</li><li><strong>Explicit $0 list price is free promo, not best value.</strong> A model with <code>$0</code> input and <code>$0</code> output goes to the Free (limited time) section with quality shown but no rank. Its Go Value is still computed (<code>affordability = 1</code>, so <code>value = quality</code>) and shown for reference in the detail view, but it never enters the paid ranking: a $0 price makes per-dollar comparison meaningless against paid models. Only an explicit zero counts; <code>null</code> stays unrated.</li><li><strong>Tiered write prices use the cheapest tier.</strong> Models such as GPT-6 Luna publish <code>30m</code> / <code>12h</code> tiers; the short session tier is the typical agentic case. All tiers are shown in the model&#39;s Pricing tab.</li><li><strong>Prices exclude VAT and any time multipliers.</strong> Some models charge more at named hours; the multipliers are listed in the Pricing tab but do not enter the score.</li><li><strong>The plan selector never changes Value.</strong> Only the allowance columns move. If a future plan changed the token prices, that would be a different offer and would need its own row.</li></ul>
+<p><code>deggo Value</code> and deggo&#39;s blended price are shown for reference only, in the model detail view; they do not enter Go Value or any ranking. deggo Value uses deggo&#39;s own 7:2:1 blend, which omits cache-write cost; that is why the two values differ by a few tenths on models with a published write price.</p>
 <h2 id="quality">Quality</h2>
 <p>Quality is deggo&#39;s published <code>qualityValue</code> (Quality v7), used verbatim. We do not rebuild it from raw benchmark sub-scores: that would redistribute a third-party blend we do not own.</p>
 <p>Matching is deliberate, not fuzzy:</p>
 <ol><li><code>config/deggo_anchors.json</code> maps a Go model id to a deggo slug and, where deggo stores reasoning effort as separate rows, to the variant used. Example: <code>glm-5.3 → glm-5-3</code>, variant <code>Max</code>.</li><li>Fallback: exact clean-id match, then a unique <code>endsWith</code> match. Ambiguous matches are rejected.</li><li>Every row records how it matched (<code>anchor</code>, <code>slug</code>, <code>suffix</code>), and the modal shows the slug and variant.</li><li><strong>Unrated is not zero.</strong> A model with no deggo score stays visible with an em dash, sorts last, and can be hidden with one checkbox. Nothing is imputed.</li></ol>
-<p>Current coverage: 21 of 31 chat models. The unrated ten are Beam Contributor, Hy3, Hy4 preview, Iceman Contributor Free, LongCat 2.5, MiniMax M4, both Muse Spark Contributor rows, Qwen3.7 Plus and Qwen3.8 Flash. deggo may rate them later; the next refresh will pick it up.</p>
+<p>Current coverage: 23 of 29 paid chat models. The unrated paid models are Hy3, Hy4 preview, LongCat-2.5, MiniMax M4, Muse Spark 1.2 Contributor and Qwen3.7 Plus. deggo may rate the rest later; the next refresh will pick it up. 2 free promo models (Beam Contributor and Iceman Contributor Free) are listed separately with quality shown but no rank.</p>
 <h2 id="allowance">Allowance</h2>
 <p>OpenCode publishes the rules:</p>
 <ul><li>The <strong>5-hour limit</strong> is 20% of the monthly allowance. The window starts with your first request.</li><li>The <strong>weekly limit</strong> is 50%, resetting Monday 00:00 UTC.</li><li>The <strong>monthly allowance</strong> resets when a new paid period starts.</li><li>All paid models share one allowance. Switching models does not reset it.</li></ul>
@@ -68,18 +74,26 @@ requestsMonth  = estRequests5h × 5</code></pre>
 <p>Display rules:</p>
 <ul><li><code>zdr: true</code> → <strong>0 days</strong>.</li><li><code>zdr: false</code> with a documented period → <strong>30 days</strong>, <strong>55 days</strong>, and so on.</li><li><code>zdr: false</code> with no published period → <strong>Not ZDR</strong>.</li><li><code>training: true</code> → <strong>Yes</strong>, with an opt-in note. Go blocks training endpoints by default; a workspace owner must enable *Allow paid endpoints that train on request data* before those models work.</li></ul>
 <p>Model-specific caveats live in <code>config/privacy_notes.json</code> with the source sentence and URL. &quot;Not ZDR&quot; is not the same as training, and a retention period is not a promise about backups, subprocessors or legal compulsion.</p>
+<h2 id="allowed-regions">Allowed regions</h2>
+<p>OpenCode&#39;s Regions setting says Europe and United States are always enabled, and that Global also allows Go models hosted in other regions. The docs <a href="https://opencode.ai/docs/console/go/#enable-restricted-models" target="_blank" rel="noopener noreferrer">name the exceptions</a>: DeepSeek V4.1 Flash, DeepSeek V4 Pro and LongCat 2.5 need Global. Every other model is available with the default, so the board shows:</p>
+<table><thead><tr><th>Flag</th><th>Meaning</th></tr></thead><tbody><tr><td>🇺🇸🇪🇺</td><td>Default: Europe &amp; United States. US is shown first because it is the more probable host for most models; the order is not a claim about where any individual request runs.</td></tr><tr><td>🇨🇳</td><td>Requires Global under Settings › Privacy. LongCat 2.5 is explicitly &quot;Hosted in China&quot; in the docs; for the two DeepSeek models the same wording comes from OpenCode&#39;s own <code>RegionError</code> (&quot;only available hosted in China and requires explicit opt in&quot;), quoted in a <a href="https://github.com/anomalyco/opencode/issues/39872" target="_blank" rel="noopener noreferrer">public issue</a>.</td></tr></tbody></table>
+<p>This is a <strong>region gate derived from vendor descriptions</strong>, not a per-model hosting disclosure. The Regions setting itself says it does not change your API endpoint or guarantee data residency, so the flags must not be read as a promise about storage, processing or legal jurisdiction.</p>
+<p><code>go.limited_regions</code> is a different signal: it means some *caller* countries are refused (Beam Contributor, Muse Spark 1.2/1.3, Jev 1.14). It stays as the separate <strong>Limited regions</strong> tag and is never used to place a model in China — notably, all three Global-gated models have <code>limited_regions: false</code>.</p>
+<p>The exceptions and their sources live in <code>config/region_notes.json</code>. A model not listed there inherits the documented default. The Region filter uses the same field.</p>
 <h2 id="what-is-not-scored">What is not scored</h2>
-<p>Decision models (Jev 1.14, Gemini Decision 1, GPT-6 Luna Decision) and embedding models (text-embedding-3-small, Qwen3 Embedding 8B, Gemini Embedding 2) are listed separately. They bill at list price against the same monthly limit and have no comparable quality score. Forcing them into a chat-value ranking would be meaningless.</p>
+<p>Decision models (Gemini Decision 1, GPT-6 Luna Decision and Jev 1.14) and embedding models (Gemini Embedding 2, Qwen3 Embedding 8B and text-embedding-3-small) are listed separately. They bill at list price against the same monthly limit and have no comparable quality score. Forcing them into a chat-value ranking would be meaningless.</p>
+<p>Free promo models are scored for quality but not ranked: with a $0 list price they sit in Free (limited time) with quality shown and value for reference only. Ranking them against paid models would pretend $0 is comparable to a sustainable list price, which it is not — free is limited-time, usually training opt-in, and can disappear.</p>
 <h2 id="freshness-and-failure">Freshness and failure</h2>
 <p>The build fetches four sources and records a status per source:</p>
-<table><thead><tr><th>Source</th><th>Used for</th></tr></thead><tbody><tr><td><code>opencode.ai/inference/go/v1/models</code></td><td>catalog, prices, context, capabilities, privacy flags, monthly limits</td></tr><tr><td><code>opencode.ai/console/go</code></td><td>estimated requests per 5 hours</td></tr><tr><td><code>models.deggo.fyi/api/models</code></td><td>Quality and deggo Value</td></tr><tr><td><code>opencode.ai/docs/console/go/</code></td><td>documented retention days</td></tr></tbody></table>
+<table><thead><tr><th>Source</th><th>Used for</th></tr></thead><tbody><tr><td><code>opencode.ai/inference/go/v1/models</code></td><td>catalog, prices, context, capabilities, release dates, privacy flags, monthly limits</td></tr><tr><td><code>opencode.ai/console/go</code></td><td>estimated requests per 5 hours</td></tr><tr><td><code>models.deggo.fyi/api/models</code></td><td>Quality (Value and blended price shown for reference only)</td></tr><tr><td><code>opencode.ai/docs/console/go/</code></td><td>documented retention days</td></tr></tbody></table>
+<p>The catalog is polled hourly with a single request; a changed fingerprint dispatches a full refresh. The twice-daily full run stays as a safety net for changes to request estimates, scores and retention docs.</p>
 <p>If the console scrape fails, the site keeps the last good snapshot and shows a banner. If deggo fails, every model renders unrated and the banner says so. If the docs table fails, only the ZDR flag is current. A failed refresh never looks like a fresh one.</p>
 <p>The scoring versions are read from deggo&#39;s <code>scoring</code> metadata at build time and displayed (<code>Quality v7</code>, <code>Value v3</code>). They are not hardcoded.</p>
 <h2 id="limits">Limits</h2>
 <ul><li>Prices are USD list prices per 1M tokens, excluding VAT and surcharges.</li><li>Est. requests are OpenCode&#39;s estimates for typical usage. Actual usage varies with prompt size, cache hits, reasoning effort and routing.</li><li>The monthly limit is a dollar-denominated usage cap, not a request quota.</li><li>Quality is a third-party synthesized score, not an official rating. Used with permission.</li><li>Go Value is our heuristic, not an econometric model and not financial advice.</li><li>Free and limited-time models can disappear without notice.</li><li>OpenCode can change plans, limits, prices and model availability at any time.</li></ul>
 <p>Always verify at &lt;https://opencode.ai/console/go&gt; before buying. GoValue is unofficial and not affiliated with OpenCode, deggo or any model provider.</p>
 <h2 id="versioning">Versioning</h2>
-<ul><li>Quality: deggo <code>qualityVersion</code> at the snapshot time (currently v7).</li><li>Value curve: <code>0.45</code> damping, <code>8</code> price scale, 7:2:1 blend, 8 cache reuses — unchanged from EuroInference.</li><li>Snapshot timestamp is shown in the header meta and the footer.</li></ul>
+<ul><li>Quality: deggo <code>qualityVersion</code> at the snapshot time (currently v7).</li><li>Value curve: <code>0.45</code> damping, <code>8</code> price scale, 0.72/0.18/0.10 Agentic blend, 8 cache reuses — unchanged from EuroInference.</li><li>The board meta shows when OpenCode info was pulled and when deggo last updated its scores.</li></ul>
 <h2 id="unrated">Unrated</h2>
 <p>Some models have no deggo quality score. They are not zero, and they are not hidden by default: they appear with an em dash after the rated rows. Use <strong>Hide unrated</strong> to remove them, or sort by allowance to compare them on the subscription axis alone.</p>
     </div>
@@ -88,15 +102,18 @@ requestsMonth  = estRequests5h × 5</code></pre>
   <footer class="site-footer">
     <div class="footer-main">
       <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
-      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are estimates, not quotations.</p>
-      <p id="footer-updated">Data pulled 4 Dec 2026, 12:09 UTC.</p>
+      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider; names and marks belong to their owners. Prices and limits are estimates, not quotations — verify at the source before buying or deploying.</p>
+      <p>Go Value is our heuristic over the published token prices; the allowance columns do not affect it. Flags show the documented region gate, not a data-residency guarantee.</p>
+      <p>Provided “as is” without warranties beyond mandatory statutory limits. See <a href="methodology.html">Methodology</a> and <a href="privacy.html">Privacy, disclaimer &amp; imprint</a> for sources and assumptions.</p>
+      <p>Copyright (C) 2026 <a href="https://nichu42.de" target="_blank" rel="noopener noreferrer">nichu42</a> and contributors. The site and its code are licensed under the <a href="license.html">GNU Affero General Public License v3.0 or later</a>.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="./">Model board</a>
       <a href="credits.html">Credits</a>
       <a href="privacy.html">Privacy</a>
+      <a href="privacy.html">Imprint</a>
       <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
-      <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <a href="license.html">AGPL-3.0</a>
     </nav>
   </footer>
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// GoValue – Copyright (C) 2026 Nicolai Roediger – AGPL-3.0-or-later (see LICENSE).
 'use strict';
 
 // GoValue data builder.
@@ -11,41 +12,18 @@
 
 const fs = require('fs');
 const path = require('path');
+const { CATALOG_URL, fetchWithRetry, fetchCatalog } = require('./catalog');
 
 const ROOT = path.join(__dirname, '..');
 const DATA_JS = path.join(ROOT, 'data.js');
 const DATA_JSON = path.join(ROOT, 'data.json');
-const UA = 'GoValue/1.0 (+https://github.com/nichu42/govalue)';
 
-const CATALOG_URL = 'https://opencode.ai/inference/go/v1/models';
 const CONSOLE_URL = 'https://opencode.ai/console/go';
 const DEGGO_URL = 'https://models.deggo.fyi/api/models';
 const DOCS_URL = 'https://opencode.ai/docs/console/go/';
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
-
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function fetchWithRetry(url, { as = 'json', tries = 3 } = {}) {
-  let lastError;
-  for (let attempt = 1; attempt <= tries; attempt += 1) {
-    try {
-      const res = await fetch(url, {
-        headers: { 'user-agent': UA, accept: as === 'json' ? 'application/json' : 'text/html' },
-        signal: AbortSignal.timeout(25000)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return as === 'json' ? await res.json() : await res.text();
-    } catch (err) {
-      lastError = err;
-      if (attempt < tries) await sleep(1000 * attempt);
-    }
-  }
-  throw lastError;
 }
 
 function normalizeName(value) {
@@ -63,25 +41,7 @@ function parseNumberCell(text) {
   return Number.isFinite(num) ? { value: num, unlimited: false } : { value: null, unlimited: false };
 }
 
-// ---------------------------------------------------------------------------
-// 1. Catalog
-// ---------------------------------------------------------------------------
-
-async function fetchCatalog() {
-  const json = await fetchWithJsonShape(CATALOG_URL);
-  if (!json || json.object !== 'list' || !Array.isArray(json.data)) {
-    throw new Error('Unexpected catalog shape');
-  }
-  return json.data;
-}
-
-async function fetchWithJsonShape(url) {
-  const json = await fetchWithRetry(url, { as: 'json' });
-  if (!json || json.object !== 'list' || !Array.isArray(json.data)) {
-    throw new Error(`Unexpected model list shape from ${url}`);
-  }
-  return json;
-}
+// 1. Catalog: fetched and fingerprinted in scripts/catalog.js.
 
 // ---------------------------------------------------------------------------
 // 2. Console table (est. requests / 5h). SSR duplicates text, so read .sr-only.
@@ -104,6 +64,8 @@ function parseConsole(html) {
     out.set(id, {
       go: go.value,
       plus: plus.value,
+      goUnlimited: go.unlimited,
+      plusUnlimited: plus.unlimited,
       unlimited: go.unlimited || plus.unlimited,
       goMonthly: goUsd.value,
       plusMonthly: plusUsd.value
@@ -244,11 +206,12 @@ async function main() {
   const anchors = readJson(path.join(ROOT, 'config', 'deggo_anchors.json'));
   const creators = readJson(path.join(ROOT, 'config', 'creators.json'));
   const privacyNotes = readJson(path.join(ROOT, 'config', 'privacy_notes.json'));
+  const regionNotes = readJson(path.join(ROOT, 'config', 'region_notes.json'));
   const status = { catalog: false, limits: false, deggo: false, docs: false };
 
-  const allModels = await fetchCatalog();
+  const catalog = await fetchCatalog();
   status.catalog = true;
-  const models = allModels.map(m => ({ ...m })).sort((a, b) => a.name.localeCompare(b.name));
+  const models = catalog.models.map(m => ({ ...m })).sort((a, b) => a.name.localeCompare(b.name));
   const chatModels = models.filter(m => m.type === 'chat');
 
   // Console scrape
@@ -314,7 +277,6 @@ async function main() {
     const go = model.go || {};
     const monthly = go.monthly_usage || null;
     const scrapedRow = scraped.get(model.id) || null;
-    const unlimited = Boolean(scrapedRow && scrapedRow.unlimited);
 
     const pricing = {
       input: model.cost && model.cost.text && model.cost.text.input ? model.cost.text.input.price : null,
@@ -336,7 +298,7 @@ async function main() {
       pricing.cacheWrite = tiers.length ? Math.min(...tiers) : null;
     }
 
-    // Value: token prices only. 7:2:1 cache-hit:input:output, write amortized over 8 reuses.
+    // Value: token prices only. 90% input / 10% output, 80% of input cache hits, write amortized over 8 reuses.
     const input = Number.isFinite(pricing.input) ? pricing.input : null;
     const output = Number.isFinite(pricing.output) ? pricing.output : null;
     const cacheRead = Number.isFinite(pricing.cacheRead) ? pricing.cacheRead : input;
@@ -345,7 +307,7 @@ async function main() {
     let affordability = null;
     let value = null;
     if (input !== null && output !== null) {
-      blended = 0.7 * cacheRead + 0.2 * input + 0.1 * output + 0.0875 * cacheWrite;
+      blended = 0.72 * cacheRead + 0.18 * input + 0.1 * output + (0.72 / 8) * cacheWrite;
       affordability = 1 / (1 + Math.log10(1 + blended * 8) * 0.45);
     }
 
@@ -354,15 +316,28 @@ async function main() {
     const quality = qualityRaw === null ? null : round1(qualityRaw);
     if (qualityRaw !== null && affordability !== null) value = round1(qualityRaw * affordability);
 
+    // Free promo: explicit $0 list price for input and output. Unknown (null)
+    // never means free; only an explicit zero puts a row in the separate
+    // Free section. Allowance (unlimited) never decides this, by design.
+    const free = pricing.input === 0 && pricing.output === 0;
+
     const allowance = {};
     for (const plan of plansConfig.plans) {
       const planMonthly = monthly && Number.isFinite(monthly[plan.monthlyKey]) ? monthly[plan.monthlyKey] : null;
       let est5h = null;
+      let planUnlimited = false;
       if (scrapedRow) {
-        if (plan.requestsKey === 'go-plus') est5h = scrapedRow.plus;
-        else if (plan.requestsKey === 'go') est5h = scrapedRow.go;
-        else if (scrapedRow.go && monthly && monthly.go && planMonthly) {
+        if (plan.requestsKey === 'go-plus') {
+          est5h = scrapedRow.plus;
+          planUnlimited = Boolean(scrapedRow.plusUnlimited ?? scrapedRow.unlimited);
+        } else if (plan.requestsKey === 'go') {
+          est5h = scrapedRow.go;
+          planUnlimited = Boolean(scrapedRow.goUnlimited ?? scrapedRow.unlimited);
+        } else if (scrapedRow.go && monthly && monthly.go && planMonthly) {
           est5h = Math.round((planMonthly / monthly.go) * scrapedRow.go);
+          planUnlimited = Boolean(scrapedRow.unlimited);
+        } else if (scrapedRow.unlimited) {
+          planUnlimited = true;
         }
       }
       const perRequest = planMonthly && est5h ? (planMonthly * plansConfig.rules.rollingShare) / est5h : null;
@@ -371,7 +346,7 @@ async function main() {
         est5h,
         estMonth: est5h ? est5h * 5 : null,
         perRequest: perRequest === null ? null : Number(perRequest.toFixed(6)),
-        unlimited
+        unlimited: planUnlimited
       };
     }
 
@@ -393,6 +368,11 @@ async function main() {
 
     const apiEntry = model.api && typeof model.api === 'object' ? Object.keys(model.api)[0] : null;
 
+    // Region gate: the default comes from the console's Regions setting (Europe
+    // & United States). config/region_notes.json holds the documented opt-in
+    // exceptions. Flags are a display order, not a data-residency claim.
+    const region = { ...regionNotes._default, ...(regionNotes[model.id] || {}) };
+
     const release = model.release_date ? new Date(model.release_date) : null;
     const isNew = release && !Number.isNaN(release.valueOf())
       ? (Date.now() - release.valueOf()) < 30 * 24 * 60 * 60 * 1000
@@ -408,6 +388,7 @@ async function main() {
       type: model.type || 'chat',
       openWeights: model.open_weights === true,
       new: isNew,
+      free,
       releaseDate: model.release_date || null,
       lastUpdated: model.last_updated || null,
       knowledge: model.knowledge || null,
@@ -438,6 +419,7 @@ async function main() {
         limitedRegions: go.limited_regions === true,
         notes: note
       },
+      region,
       deggo: match
         ? {
             slug: match.entry.slug,
@@ -457,15 +439,22 @@ async function main() {
     };
   });
 
+  const catalogIds = new Set(models.map(model => model.id));
+  for (const id of Object.keys(regionNotes)) {
+    if (!id.startsWith('_') && !catalogIds.has(id)) console.warn(`region_notes.json: no catalog model for ${id}`);
+  }
+
   const rated = rows.filter(row => row.value !== null).length;
   const data = {
     updatedAt: new Date().toISOString(),
+    catalogHash: catalog.hash,
     sources: status,
     sourcesDetail: {
       catalog: CATALOG_URL,
       limits: CONSOLE_URL + '#limits',
       deggo: DEGGO_URL,
-      retention: DOCS_URL + '#privacy'
+      retention: DOCS_URL + '#privacy',
+      region: CONSOLE_URL
     },
     scoring: scoring
       ? {
@@ -481,7 +470,10 @@ async function main() {
       chat: chatModels.length,
       rated,
       ratedChat: chatModels.filter(m => rows.find(r => r.id === m.id).value !== null).length,
-      unlimited: rows.filter(row => row.allowance.go.unlimited).length
+      free: rows.filter(row => row.free).length,
+      freeChat: rows.filter(row => row.free && row.type === 'chat').length,
+      unlimited: rows.filter(row => row.allowance.go.unlimited).length,
+      globalRequired: rows.filter(row => row.region.globalRequired).length
     },
     rows
   };
@@ -490,7 +482,7 @@ async function main() {
   fs.writeFileSync(DATA_JS, body, 'utf8');
   fs.writeFileSync(DATA_JSON, JSON.stringify(data, null, 2) + '\n', 'utf8');
 
-  console.log(`Wrote ${rows.length} models (${rated} rated, ${data.counts.ratedChat}/${chatModels.length} chat rated).`);
+  console.log(`Wrote ${rows.length} models (${rated} rated, ${data.counts.ratedChat}/${chatModels.length} chat rated, ${data.counts.freeChat} free).`);
   console.log(`Sources: ${Object.entries(status).map(([k, v]) => `${k}=${v ? 'ok' : 'FAILED'}`).join(' ')}`);
   if (!status.limits) console.log('Limits column is stale/empty — the UI will show a warning.');
   if (!status.deggo) console.log('deggo unavailable — every row renders unrated.');

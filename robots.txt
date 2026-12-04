@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nichu42.github.io/govalue/sitemap.xml
+Sitemap: https://govalue.on.deploybase.dev/sitemap.xml
