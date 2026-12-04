@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T19:29:29.778Z",
+  "updatedAt": "2026-12-04T20:28:57.735Z",
   "catalogHash": "6f1b5e03296643e4293cff7a24576c2b59d80e4b72fd163f5bbef203679d567a",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-04T19:25:42.197Z"
+    "deggoUpdatedAt": "2026-12-04T20:28:49.205Z"
   },
   "plans": [
     {
@@ -1241,7 +1241,7 @@
         "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "0 days",
-        "retentionRaw": null,
+        "retentionRaw": "0 days",
         "limitedRegions": false,
         "notes": null
       },
@@ -3084,7 +3084,7 @@
         "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "0 days",
-        "retentionRaw": null,
+        "retentionRaw": "0 days",
         "limitedRegions": false,
         "notes": null
       },
