@@ -2,16 +2,19 @@
 // GoValue – Copyright (C) 2026 nichu42 and contributors – AGPL-3.0-or-later (see LICENSE).
 'use strict';
 
-// Renders license.html: a GitHub-style Permissions/Limitations/Conditions
-// overview plus the verbatim text of the LICENSE file, in the site chrome.
-// Run: node scripts/build_license.js
+// Renders license.html (site page) + license.md (GitHub-rendered mirror):
+// a GitHub-style Permissions/Limitations/Conditions overview plus the
+// verbatim text of the LICENSE file. HTML gets the site chrome, Markdown
+// links to the canonical LICENSE file so GitHub renders it nicely instead
+// of raw HTML. Run: node scripts/build_license.js
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SOURCE = path.join(ROOT, 'LICENSE');
-const OUTPUT = path.join(ROOT, 'license.html');
+const OUTPUT_HTML = path.join(ROOT, 'license.html');
+const OUTPUT_MD = path.join(ROOT, 'license.md');
 
 function escapeHtml(value) {
   return String(value)
@@ -123,5 +126,30 @@ ${grid}
 </html>
 `;
 
-fs.writeFileSync(OUTPUT, html, 'utf8');
-console.log(`Wrote ${path.basename(OUTPUT)} (${html.length} bytes).`);
+const md = `# License
+
+GoValue — Copyright (C) 2026 nichu42 and contributors — is free software licensed under the
+**GNU Affero General Public License v3.0 or later**. The overview below is a summary only;
+the license text in [LICENSE](LICENSE) is authoritative.
+
+## At a glance
+
+| Permissions | Limitations | Conditions |
+| --- | --- | --- |
+| ${overview[0][3].map(item => `✓ ${item}`).join('<br>')} | ${overview[1][3].map(item => `✕ ${item}`).join('<br>')} | ${overview[2][3].map(item => `ⓘ ${item}`).join('<br>')} |
+
+The site's code and presentation are AGPL-3.0-or-later. Underlying facts and third-party
+scores (OpenCode catalog prices and limits, deggo scores, documented retention periods)
+are reproduced from public sources or used with permission and remain subject to
+their owners' rights.
+
+## Full text
+
+See [LICENSE](LICENSE) for the authoritative full text. The site renders the same text
+with the overview at [license.html](license.html).
+`;
+
+fs.writeFileSync(OUTPUT_HTML, html, 'utf8');
+fs.writeFileSync(OUTPUT_MD, md, 'utf8');
+console.log(`Wrote ${path.basename(OUTPUT_HTML)} (${html.length} bytes).`);
+console.log(`Wrote ${path.basename(OUTPUT_MD)} (${md.length} bytes).`);

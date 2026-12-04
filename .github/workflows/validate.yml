@@ -74,8 +74,8 @@ jobs:
         run: |
           node scripts/build_methodology.js
           node scripts/build_license.js
-          git diff --exit-code -- methodology.html license.html \
-            || (echo "::error::methodology.html/license.html out of sync — run node scripts/build_methodology.js && node scripts/build_license.js"; exit 1)
+          git diff --exit-code -- methodology.html license.html license.md \
+            || (echo "::error::methodology.html/license.html/license.md out of sync — run node scripts/build_methodology.js && node scripts/build_license.js"; exit 1)
 
       - name: data.js matches data.json
         run: |
