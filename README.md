@@ -27,7 +27,6 @@ Requirements: Node.js 18+ (24 in CI).
 ```bash
 node scripts/update_data.js        # fetch and generate data.js + data.json
 node scripts/build_methodology.js  # METHODOLOGY.md -> methodology.html
-node scripts/build_license.js      # LICENSE -> license.html + license.md
 node scripts/serve.js              # http://localhost:4173
 ```
 
@@ -78,15 +77,13 @@ styles.css            theme tokens (sampled from opencode.ai)
 data.js / data.json   generated snapshot
 METHODOLOGY.md        formulas, sources, limits
 methodology.html      generated from METHODOLOGY.md
-license.html          generated from LICENSE (site page: overview + full text)
-license.md            generated from LICENSE (GitHub-rendered mirror, links to LICENSE)
+LICENSE               canonical license text (single license file, also linked from the site footer)
 credits.html          data-source credits
 LEGAL.md              permission log, non-commercial status, takedown contacts
 scripts/catalog.js        shared catalog fetch + fingerprint
 scripts/update_data.js
 scripts/check_updates.js  hourly cheap-change check
 scripts/build_methodology.js
-scripts/build_license.js
 scripts/serve.js
 serve.sh                  local preview launcher
 config/

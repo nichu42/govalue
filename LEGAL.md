@@ -54,8 +54,8 @@ GitHub mark as a link to the source repository. No endorsement is implied.
 
 ## License scope
 
-The site's code and presentation are AGPL-3.0-or-later; see `LICENSE` and
-`license.html`. Underlying facts and third-party scores in `data.js` / `data.json`
+The site's code and presentation are AGPL-3.0-or-later; see `LICENSE` (single
+canonical license file, linked from the site footer). Underlying facts and third-party scores in `data.js` / `data.json`
 remain subject to their owners' rights (see Credits). Model descriptions from the
 public catalog are short functional texts reproduced with attribution; on a justified
 objection they are corrected or removed via the takedown contact above.

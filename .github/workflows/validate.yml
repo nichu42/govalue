@@ -58,7 +58,6 @@ jobs:
           node --check scripts/check_links.js
           node --check scripts/validate_config.js
           node --check scripts/build_methodology.js
-          node --check scripts/build_license.js
           node --check scripts/serve.js
 
       - name: Config schema
@@ -73,9 +72,8 @@ jobs:
       - name: Generated files in sync
         run: |
           node scripts/build_methodology.js
-          node scripts/build_license.js
-          git diff --exit-code -- methodology.html license.html license.md \
-            || (echo "::error::methodology.html/license.html/license.md out of sync — run node scripts/build_methodology.js && node scripts/build_license.js"; exit 1)
+          git diff --exit-code -- methodology.html \
+            || (echo "::error::methodology.html out of sync — run node scripts/build_methodology.js"; exit 1)
 
       - name: data.js matches data.json
         run: |
