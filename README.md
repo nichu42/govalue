@@ -80,6 +80,7 @@ METHODOLOGY.md        formulas, sources, limits
 methodology.html      generated from METHODOLOGY.md
 license.html          generated from LICENSE (plus Permissions/Limitations/Conditions overview)
 credits.html          data-source credits
+LEGAL.md              permission log, non-commercial status, takedown contacts
 scripts/catalog.js        shared catalog fetch + fingerprint
 scripts/update_data.js
 scripts/check_updates.js  hourly cheap-change check
@@ -110,4 +111,8 @@ All jobs carry `timeout-minutes` so a hung fetch can't burn runner minutes silen
 
 ## License
 
-Copyright (C) 2026 Nicolai Roediger. Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later); see [LICENSE](LICENSE) for the full text. Reuses the comparison approach and value heuristic of [EuroInference](https://github.com/nichu42/euroinference), also AGPL-3.0. deggo scores are used with permission and credited on the [credits page](credits.html).
+Copyright (C) 2026 Nicolai Roediger. The site's code and presentation are licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later); see [LICENSE](LICENSE) for the full text. Reuses the comparison approach and value heuristic of [EuroInference](https://github.com/nichu42/euroinference), also AGPL-3.0. deggo scores are used with permission and credited on the [credits page](credits.html).
+
+The committed snapshots (`data.js` / `data.json`) contain factual third-party data — OpenCode catalog prices and limits, deggo scores, documented retention periods — reproduced from public sources or used with permission. Those facts remain subject to their owners' rights and are not themselves re-licensed; see [credits](credits.html) and [LEGAL](LEGAL.md).
+
+This is a private, non-commercial hobby project. No goods or services are offered.

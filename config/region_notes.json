@@ -15,8 +15,8 @@
     "flags": "🇨🇳",
     "globalRequired": true,
     "derived": false,
-    "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
-    "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+    "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
+    "title": "Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding.",
     "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
     "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
   },
@@ -26,8 +26,8 @@
     "flags": "🇨🇳",
     "globalRequired": true,
     "derived": false,
-    "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
-    "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+    "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
+    "title": "Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding.",
     "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
     "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
   },

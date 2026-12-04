@@ -135,11 +135,12 @@ so the board shows:
 | Flag | Meaning |
 | --- | --- |
 | 🇺🇸🇪🇺 | Default: Europe & United States. US is shown first because it is the more probable host for most models; the order is not a claim about where any individual request runs. |
-| 🇨🇳 | Requires Global under Settings › Privacy. LongCat 2.5 is explicitly "Hosted in China" in the docs; for the two DeepSeek models the same wording comes from OpenCode's own `RegionError` ("only available hosted in China and requires explicit opt in"), quoted in a [public issue](https://github.com/anomalyco/opencode/issues/39872). |
+| 🇨🇳 | Requires Global under Settings › Privacy. This is a **region gate, not a hosting finding**. LongCat 2.5 is explicitly described as "Hosted in China" in the docs; for the two DeepSeek models the China wording is OpenCode's own `RegionError` vendor wording ("only available hosted in China and requires explicit opt in"), as quoted in a [public issue](https://github.com/anomalyco/opencode/issues/39872). |
 
 This is a **region gate derived from vendor descriptions**, not a per-model hosting disclosure. The Regions setting
 itself says it does not change your API endpoint or guarantee data residency, so the flags must not be read as a
-promise about storage, processing or legal jurisdiction.
+promise about storage, processing or legal jurisdiction. Do not treat a flag as a statement about where any
+individual request is processed or stored.
 
 `go.limited_regions` is a different signal: it means some *caller* countries are refused (Beam Contributor, Muse
 Spark 1.2/1.3, Jev 1.14). It stays as the separate **Limited regions** tag and is never used to place a model in
