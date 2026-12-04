@@ -75,6 +75,9 @@ index.html            dashboard
 app.js                filters, sort, table, modal, theme
 styles.css            theme tokens (sampled from opencode.ai)
 data.js / data.json   generated snapshot
+changelog.json        generated change log (one digest entry per build with changes, 90 days kept)
+changelog.html        generated human-readable change log
+feed.xml              generated Atom 1.0 feed of the change log
 METHODOLOGY.md        formulas, sources, limits
 methodology.html      generated from METHODOLOGY.md
 LICENSE               canonical license text (single license file, also linked from the site footer)
@@ -82,7 +85,9 @@ credits.html          data-source credits
 LEGAL.md              permission log, non-commercial status, takedown contacts
 scripts/catalog.js        shared catalog fetch + fingerprint
 scripts/update_data.js
+scripts/changelog.js        snapshot diff + changelog.json/html + feed.xml
 scripts/check_updates.js  hourly cheap-change check
+scripts/check_invariants.js snapshot math vs rows, no network
 scripts/build_methodology.js
 scripts/serve.js
 serve.sh                  local preview launcher
@@ -93,13 +98,13 @@ config/
 
 ## Deploy
 
-Deploybase serves `main` from the repository root (static-html, no build command). The `Check Go model data` workflow polls the catalog fingerprint and the deggo score timestamp hourly and compares them with `catalogHash` / `scoring.deggoUpdatedAt` in `data.json`; when either changes, it dispatches the full `Update Go data` workflow. That full workflow also runs twice daily as a safety net for changes to request estimates and retention docs, and on changes to `config/`, `scripts/`, `METHODOLOGY.md` or the workflow itself. It regenerates `data.js`, `data.json` and `methodology.html` and commits them. Each push to `main` auto-deploys to production; there is no build step at serve time. A hard failure in either workflow opens (or updates) an `auto-update-failure` issue automatically.
+Deploybase serves `main` from the repository root (static-html, no build command). The `Check Go model data` workflow polls the catalog fingerprint and the deggo score timestamp hourly and compares them with `catalogHash` / `scoring.deggoUpdatedAt` in `data.json`; when either changes, it dispatches the full `Update Go data` workflow. That full workflow also runs twice daily as a safety net for changes to request estimates and retention docs, and on changes to `config/`, `scripts/`, `METHODOLOGY.md` or the workflow itself. It regenerates `data.js`, `data.json`, `methodology.html`, `changelog.json`, `changelog.html` and `feed.xml` and commits them. Each push to `main` auto-deploys to production; there is no build step at serve time. Each refresh also diffs the new snapshot against the previous one: added/removed/renamed models, token-price, monthly-allowance, free, privacy, region-gate and context changes become one digest entry in `changelog.json` (90 days of history kept), rendered to `changelog.html` and `feed.xml` (Atom 1.0, linked from every page header for auto-discovery, with a feed icon next to Changelog in the top menu). Scraped request estimates and deggo scores are excluded by design — too jittery and too batched for a per-model feed. A hard failure in either workflow opens (or updates) an `auto-update-failure` issue automatically.
 
 ## CI
 
 | Workflow | Trigger | What it guards |
 | --- | --- | --- |
-| `Validate` | every PR | hermetic: syntax, config schema, 23 parser unit tests (`node --test`), snapshot invariants on the committed data, generated files in sync, `data.js` ≡ `data.json`, no secret values, serve smoke test |
+| `Validate` | every PR | hermetic: syntax, config schema, 33 unit tests (`node --test`), snapshot invariants on the committed data, generated files in sync, `data.js` ≡ `data.json`, no secret values, serve smoke test |
 | `Update Go data` | 2× daily, dispatch, config/script pushes | full refresh, then the invariant gate runs *before* commit so a bad snapshot never lands; opens `auto-update-failure` on hard failure, closes it on recovery |
 | `Check Go model data` | hourly | catalog/deggo movement dispatch; plus a freshness probe (alerts `data-stale` past 36h, closes on recovery) |
 | `Link maintenance` | weekly | probes source endpoints + config citations; opens `broken-link`, closes on recovery |

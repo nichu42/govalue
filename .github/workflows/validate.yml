@@ -51,6 +51,8 @@ jobs:
           node --check theme.js
           node --check scripts/update_data.js
           node --check scripts/update_data.test.js
+          node --check scripts/changelog.js
+          node --check scripts/changelog.test.js
           node --check scripts/catalog.js
           node --check scripts/check_updates.js
           node --check scripts/check_invariants.js
@@ -74,6 +76,7 @@ jobs:
           node scripts/build_methodology.js
           git diff --exit-code -- methodology.html \
             || (echo "::error::methodology.html out of sync — run node scripts/build_methodology.js"; exit 1)
+          node scripts/changelog.js --check
 
       - name: data.js matches data.json
         run: |

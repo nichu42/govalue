@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>GoValue changelog</title>
+  <subtitle>New models, removals and condition changes on the OpenCode Go model board.</subtitle>
+  <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
+  <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
+  <id>https://govalue.on.deploybase.dev/changelog.html</id>
+  <updated>2026-12-04T16:22:42.604Z</updated>
+  <author><name>GoValue</name></author>
+</feed>

@@ -161,6 +161,8 @@ button { cursor: pointer; }
 .site-nav a { text-decoration: none; }
 .site-nav a:hover { color: var(--text); }
 .site-nav a[aria-current="page"] { color: var(--text); }
+.site-nav .feed-icon { display: inline-flex; align-self: center; margin-left: -14px; }
+.site-nav .feed-icon svg { display: block; width: 14px; height: 14px; }
 
 .icon-button {
   display: inline-grid;
@@ -632,6 +634,7 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
   .header-bar { gap: 10px 14px; }
   .site-title { order: 3; flex: 1 1 100%; padding-left: 0; border-left: 0; font-size: 13px; }
   .site-nav { order: 4; width: 100%; margin-left: 0; gap: 18px; }
+  .site-nav .feed-icon { margin-left: -10px; }
   .plans { padding-top: 20px; }
   .plan-switch { width: 100%; }
   .plan-switch button { flex: 1; justify-content: center; padding: 9px 8px; }

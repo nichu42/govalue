@@ -258,6 +258,7 @@ const html = `<!DOCTYPE html>
   <meta name="theme-color" content="#0c0c0c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/atom+xml" title="GoValue changelog" href="feed.xml">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -270,6 +271,8 @@ const html = `<!DOCTYPE html>
     <p class="site-title">What your Go allowance actually buys.</p>
     <nav class="site-nav" aria-label="Site">
       <a href="methodology.html" aria-current="page">Methodology</a>
+      <a href="changelog.html">Changelog</a>
+      <a class="feed-icon" href="feed.xml" aria-label="Changelog feed (Atom)" title="Changelog feed (Atom)"><svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="2" cy="6" r="1.1" fill="currentColor"/><path d="M2 4A2 2 0 0 1 4 6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M2 1.6A4.4 4.4 0 0 1 6.4 6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></a>
       <a href="credits.html">Credits</a>
       <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
     </nav>
@@ -283,7 +286,6 @@ const html = `<!DOCTYPE html>
   </header>
 
   <main class="page" id="content">
-    <p class="kicker">GoValue · reference</p>
     <h1>${escapeHtml(title)}</h1>
     <div class="prose">
 ${body}
@@ -300,6 +302,7 @@ ${body}
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="./">Model board</a>
+      <a href="changelog.html">Changelog</a>
       <a href="credits.html">Credits</a>
       <a href="privacy.html">Privacy</a>
       <a href="privacy.html">Imprint</a>

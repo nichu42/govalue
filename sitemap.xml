@@ -11,6 +11,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://govalue.on.deploybase.dev/changelog.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://govalue.on.deploybase.dev/credits.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

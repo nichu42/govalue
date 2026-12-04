@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// GoValue – Copyright (C) 2026 Nicolai Roediger – AGPL-3.0-or-later (see LICENSE).
+// Hermetic unit tests for the changelog diff and renderers. No network:
+// `node --test scripts/changelog.test.js` (Node 18+ built-in runner).
+'use strict';
+
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+
+const {
+  diffRows,
+  pruneEntries,
+  renderChangelogHtml,
+  renderAtomFeed
+} = require('./changelog');
+
+function row(overrides) {
+  return {
+    id: 'm1',
+    name: 'Model One',
+    creator: 'Acme',
+    canonicalId: 'acme/m1',
+    free: false,
+    context: 200000,
+    maxOutput: 32000,
+    pricing: { input: 1, output: 4, cacheRead: 0.1, cacheWrite: null, cacheWriteTiers: null },
+    allowance: {
+      go: { monthly: 10, est5h: 100, unlimited: false },
+      'go-plus': { monthly: 40, est5h: 400, unlimited: false },
+      'go-teams': { monthly: 20, est5h: 200, unlimited: false }
+    },
+    privacy: { training: false, zdr: false, retentionDays: 30, retentionLabel: '30 days', limitedRegions: false, notes: null },
+    region: { code: 'US/EU', label: 'Europe & United States', globalRequired: false },
+    ...overrides
+  };
+}
+
+describe('diffRows membership', () => {
+  it('detects added and removed models', () => {
+    const events = diffRows([row()], [row({ id: 'm2', name: 'Model Two', canonicalId: 'acme/m2' })]);
+    assert.equal(events.filter(e => e.type === 'added').length, 1);
+    assert.equal(events.filter(e => e.type === 'removed').length, 1);
+  });
+  it('collapses a shared canonical id into one rename', () => {
+    const events = diffRows(
+      [row({ id: 'old', name: 'Old Name' })],
+      [row({ id: 'new', name: 'New Name' })]
+    );
+    assert.equal(events.length, 1);
+    assert.equal(events[0].type, 'renamed');
+    assert.match(events[0].text, /Old Name/);
+    assert.match(events[0].text, /New Name/);
+  });
+  it('is silent on identical snapshots', () => {
+    assert.deepEqual(diffRows([row()], [row()]), []);
+  });
+});
+
+describe('diffRows field changes', () => {
+  it('reports price changes, ignores est5h jitter', () => {
+    const before = row();
+    const after = row();
+    after.pricing = { ...after.pricing, input: 2 };
+    after.allowance.go.est5h = 999; // scrape jitter: must not emit
+    const events = diffRows([before], [after]);
+    assert.equal(events.length, 1);
+    assert.equal(events[0].type, 'price');
+    assert.match(events[0].text, /input/);
+  });
+  it('groups privacy sub-changes into one event', () => {
+    const before = row();
+    const after = row();
+    after.privacy = { ...after.privacy, training: true, zdr: true, retentionDays: 0, retentionLabel: '0 days' };
+    const events = diffRows([before], [after]);
+    const privacy = events.filter(e => e.type === 'privacy');
+    assert.equal(privacy.length, 1);
+    assert.match(privacy[0].text, /trains/);
+    assert.match(privacy[0].text, /retention/);
+  });
+  it('reports monthly, free, unlimited, region and context changes', () => {
+    const before = row();
+    const after = row({
+      free: true,
+      context: 1000000,
+      region: { code: 'CN', label: 'China', globalRequired: true }
+    });
+    after.allowance['go-plus'] = { monthly: 80, est5h: 400, unlimited: false };
+    after.allowance.go = { monthly: 10, est5h: 100, unlimited: true };
+    const types = new Set(diffRows([before], [after]).map(e => e.type));
+    for (const t of ['monthly', 'free', 'unlimited', 'region', 'context']) {
+      assert.ok(types.has(t), `missing ${t}`);
+    }
+  });
+  it('ignores deggo-only differences (scores are not row fields)', () => {
+    const before = row();
+    const after = row();
+    after.deggo = { quality: 9.9 };
+    before.deggo = { quality: 1.1 };
+    assert.deepEqual(diffRows([before], [after]), []);
+  });
+});
+
+describe('pruneEntries', () => {
+  it('keeps 90 days of history', () => {
+    const now = new Date('2026-12-04T12:00:00Z').valueOf();
+    const entries = [
+      { id: 'a', date: '2026-12-01T00:00:00Z' },
+      { id: 'b', date: '2026-08-01T00:00:00Z' }
+    ];
+    const kept = pruneEntries(entries, now);
+    assert.deepEqual(kept.map(e => e.id), ['a']);
+  });
+});
+
+describe('renderers', () => {
+  const store = {
+    updatedAt: '2026-12-04T12:00:00Z',
+    entries: [{
+      id: 'c20261204',
+      date: '2026-12-04T12:00:00Z',
+      events: [{ type: 'added', id: 'm2', name: 'Model <Two>', text: 'Model <Two> & friends joined Go' }]
+    }]
+  };
+  it('escapes event text in HTML and Atom', () => {
+    const html = renderChangelogHtml(store, { updatedAt: '2026-12-04T12:00:00Z' });
+    assert.ok(html.includes('Model &lt;Two&gt; &amp; friends joined Go'));
+    assert.ok(!html.includes('<Two>'));
+    const feed = renderAtomFeed(store);
+    assert.ok(feed.includes('<feed xmlns="http://www.w3.org/2005/Atom">'));
+    assert.ok(feed.includes('<link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />'));
+    assert.ok(feed.includes('<updated>2026-12-04T12:00:00.000Z</updated>'));
+    assert.ok(feed.includes('Model &lt;Two&gt; &amp; friends joined Go'));
+    assert.ok(feed.includes('<link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261204" />'));
+    assert.ok(!feed.includes('<Two>'));
+  });
+  it('renders an empty state without entries', () => {
+    const html = renderChangelogHtml({ updatedAt: '2026-12-04T12:00:00Z', entries: [] }, null);
+    assert.match(html, /No tracked changes/);
+    const feed = renderAtomFeed({ updatedAt: '2026-12-04T12:00:00Z', entries: [] });
+    assert.ok(!feed.includes('<entry>'));
+  });
+});
