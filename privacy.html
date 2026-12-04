@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; disclaimer — GoValue</title>
+  <meta name="description" content="GoValue privacy posture, disclaimer and data notes. No backend, no analytics, no cookies.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="GoValue home">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-name">GoValue</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="methodology.html">Methodology</a>
+      <a href="credits.html">Credits</a>
+      <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
+    </nav>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main class="page" id="content">
+    <p class="kicker">GoValue · reference</p>
+    <h1>Privacy &amp; disclaimer</h1>
+
+    <div class="prose">
+      <h2>Privacy</h2>
+      <p>
+        GoValue is a static site. There is no application backend, no account, no analytics, no tracking pixel, no
+        advertising and no cookie. Nothing you type into the search box or select in a filter is sent to us; filters,
+        sort and the plan selector live in the URL hash and are processed in your browser.
+      </p>
+      <p>
+        The only preference stored on your device is the theme, in <code>localStorage</code> under the key
+        <code>govalue-theme</code>. Clear site data to remove it. The site asks for no permissions and embeds no
+        third-party frames, fonts or scripts. Outbound links (to providers, deggo, GitHub) are followed only when you
+        click them.
+      </p>
+      <p>
+        The site is hosted on GitHub Pages. GitHub receives the usual request metadata (IP address, user agent,
+        requested path) under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>.
+        GoValue does not receive or store that data.
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        GoValue is unofficial and not affiliated with OpenCode, deggo, or any model provider. Names and marks belong
+        to their owners. Nothing here is a quotation, an offer, financial advice or a guarantee of availability.
+      </p>
+      <p>
+        Prices, limits, capabilities and privacy terms are normalized from public catalogs and pages. They may lag the
+        provider, use different field definitions, exclude VAT or surcharges, and change without notice. Quality is a
+        third-party synthesized score, not an official rating. Go Value is our heuristic, not an econometric model.
+        Estimated request counts are the provider's estimates for typical usage; actual usage varies.
+      </p>
+      <p>
+        The site is provided on an "as is" basis without warranties beyond mandatory statutory limits. Verify every
+        figure at the source before buying or deploying. See <a href="methodology.html">Methodology</a> for formulas,
+        source links and known gaps.
+      </p>
+
+      <h2>Data and takedowns</h2>
+      <p>
+        The snapshot contains public model metadata and scores, no personal data. If you operate one of the sources
+        and want a correction or removal, open an issue at
+        <a href="https://github.com/nichu42/govalue/issues" target="_blank" rel="noopener noreferrer">github.com/nichu42/govalue/issues</a>.
+      </p>
+
+      <h2>License</h2>
+      <p>
+        The site and its code are licensed under the
+        <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
+      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are estimates, not quotations.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="./">Model board</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="credits.html">Credits</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
+    </nav>
+  </footer>
+
+  <script src="theme.js"></script>
+</body>
+</html>

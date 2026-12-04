@@ -219,6 +219,7 @@ ${body}
     <nav class="footer-links" aria-label="Footer">
       <a href="./">Model board</a>
       <a href="credits.html">Credits</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
       <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
     </nav>
