@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:53:23.257Z",
+  "updatedAt": "2026-12-04T16:18:19.981Z",
   "catalogHash": "6f1b5e03296643e4293cff7a24576c2b59d80e4b72fd163f5bbef203679d567a",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-04T15:53:22.781Z"
+    "deggoUpdatedAt": "2026-12-04T16:18:19.339Z"
   },
   "plans": [
     {
@@ -420,9 +420,9 @@
         "flags": "🇨🇳",
         "globalRequired": true,
         "derived": false,
-        "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+        "title": "Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding.",
         "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
-        "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
+        "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
         "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
       },
       "deggo": {
@@ -578,9 +578,9 @@
         "flags": "🇨🇳",
         "globalRequired": true,
         "derived": false,
-        "title": "Requires Global under Settings › Privacy. OpenCode's RegionError names China hosting.",
+        "title": "Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding.",
         "source": "https://opencode.ai/docs/console/go/#enable-restricted-models",
-        "reason": "Requires Global under Regions. OpenCode's RegionError says the latest version of this model is only available hosted in China and requires explicit opt in.",
+        "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
         "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
       },
       "deggo": {
