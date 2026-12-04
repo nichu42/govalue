@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits — GoValue</title>
+  <meta name="description" content="Data sources, licenses and credits for GoValue.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="GoValue home">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-name">GoValue</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="methodology.html">Methodology</a>
+      <a href="credits.html" aria-current="page">Credits</a>
+      <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
+    </nav>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main class="page" id="content">
+    <p class="kicker">GoValue · reference</p>
+    <h1>Credits</h1>
+
+    <div class="prose">
+      <p>GoValue is unofficial. It is built from public catalogs and is not endorsed by any of the projects below.</p>
+
+      <h2>Data</h2>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Used for</th><th>Terms</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go</a></td>
+            <td>Model catalog, token prices, context limits, capabilities, plan limits, training and ZDR flags, estimated requests per 5 hours.</td>
+            <td>Public catalog and public pages. OpenCode and the OpenCode logo are trademarks of their owner.</td>
+          </tr>
+          <tr>
+            <td><a href="https://models.deggo.fyi/docs" target="_blank" rel="noopener noreferrer">deggo — readable AI benchmarks</a></td>
+            <td>Quality v7 and deggo Value v3 scores, blended prices, release dates.</td>
+            <td>Used with permission. Quality is a synthesized third-party score, not an official rating.</td>
+          </tr>
+          <tr>
+            <td><a href="https://models.dev" target="_blank" rel="noopener noreferrer">models.dev</a></td>
+            <td>Model metadata shape underlying OpenCode's public model API.</td>
+            <td>MIT.</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/nichu42/euroinference" target="_blank" rel="noopener noreferrer">EuroInference</a></td>
+            <td>The comparison approach and the affordability curve used by Go Value.</td>
+            <td>AGPL-3.0, same author.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Type and graphics</h2>
+      <p>
+        No web fonts are bundled or fetched. The site asks for <strong>Inter</strong> and <strong>OpenMono</strong> if
+        your system has them, then falls back to the system UI and monospace stacks. The favicon is a local SVG. There
+        are no tracking pixels, analytics scripts or third-party requests at runtime.
+      </p>
+
+      <h2>License</h2>
+      <p>
+        GoValue is licensed under the <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0</a>.
+        It reuses ideas and the value heuristic from EuroInference, which is also AGPL-3.0.
+      </p>
+
+      <h2>Privacy of this site</h2>
+      <p>
+        There is no backend, no account, no cookie and no analytics. Filter, sort and plan choices live in the URL
+        hash; the theme is the only preference stored in <code>localStorage</code> under
+        <code>govalue-theme</code>. Everything renders from the committed <code>data.js</code> snapshot.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
+      <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are estimates, not quotations.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="./">Model board</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
+      <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+    </nav>
+  </footer>
+
+  <script src="theme.js"></script>
+</body>
+</html>

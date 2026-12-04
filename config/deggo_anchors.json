@@ -1,0 +1,87 @@
+{
+  "_help": "Maps an OpenCode Go model id to the deggo (models.deggo.fyi) row used as its quality anchor. deggo stores reasoning effort as separate rows, so pick one deliberately and name the variant. Contributor-maintained; keep entries sorted A-Z by key. Fallback order in scripts/update_data.js: this map, then exact clean-id match, then a unique endsWith match.",
+  "claude-haiku-5-5": {
+    "slug": "claude-haiku-5-5",
+    "variant": "Max"
+  },
+  "deepseek-v4.1-flash": {
+    "slug": "deepseek-v4-1-flash-1017",
+    "variant": "Max"
+  },
+  "deepseek-v4-pro": {
+    "slug": "deepseek-v4-pro",
+    "variant": "Max"
+  },
+  "gemini-4-argon": {
+    "slug": "gemini-4-argon",
+    "variant": "High"
+  },
+  "glm-5.3": {
+    "slug": "glm-5-3",
+    "variant": "Max"
+  },
+  "glm-5.3-flash": {
+    "slug": "glm-5-3-flash",
+    "variant": "Max"
+  },
+  "glm-5.4": {
+    "slug": "aa-fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+    "variant": "Max"
+  },
+  "gpt-5.6-luna": {
+    "slug": "gpt-5-6-luna-high",
+    "variant": "High"
+  },
+  "gpt-6-luna": {
+    "slug": "gpt-6-luna",
+    "variant": "Max"
+  },
+  "grok-4.7": {
+    "slug": "grok-4-7",
+    "variant": "Xhigh"
+  },
+  "hy4": {
+    "slug": "tencent-hy4",
+    "variant": null
+  },
+  "hy4-flash": {
+    "slug": "aa-a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+    "variant": null
+  },
+  "kimi-k3": {
+    "slug": "kimi-k3-low",
+    "variant": "Low"
+  },
+  "kimi-k3.1-pro": {
+    "slug": "kimi-k3-1-pro",
+    "variant": null
+  },
+  "mimo-v2.6-flash": {
+    "slug": "mimo-v2-6-flash",
+    "variant": null
+  },
+  "mimo-v2.6-pro": {
+    "slug": "mimo-v2-6-pro",
+    "variant": null
+  },
+  "minimax-m3": {
+    "slug": "minimax-m3",
+    "variant": null
+  },
+  "minimax-m3.1-flash": {
+    "slug": "minimax-m3-1-flash",
+    "variant": null
+  },
+  "qwen3.8-max": {
+    "slug": "qwen3-8-max",
+    "variant": "0902"
+  },
+  "qwen4-max": {
+    "slug": "qwen4-max",
+    "variant": null
+  },
+  "step-5": {
+    "slug": "aa-17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+    "variant": null
+  }
+}

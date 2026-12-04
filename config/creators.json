@@ -1,0 +1,27 @@
+{
+  "_help": "Creator display names. canonicalPrefix maps the first segment of the API canonical_id (e.g. 'zhipuai/glm-5.3' -> 'zhipuai'). byId overrides models that ship no canonical_id. Contributor-maintained; keep sorted A-Z.",
+  "canonicalPrefix": {
+    "alibaba": "Alibaba",
+    "anthropic": "Anthropic",
+    "deepseek": "DeepSeek",
+    "google": "Google",
+    "meituan": "LongCat",
+    "meta": "Meta",
+    "minimax": "MiniMax",
+    "mistralai": "Mistral AI",
+    "moonshotai": "Moonshot AI",
+    "nvidia": "NVIDIA",
+    "openai": "OpenAI",
+    "reflection": "Reflection",
+    "tencent": "Tencent",
+    "typesafe": "Typesafe",
+    "xai": "xAI",
+    "xiaomi": "Xiaomi",
+    "zhipuai": "Z.ai"
+  },
+  "byId": {
+    "beam-contributor": "Reflection",
+    "iceman-contributor-free": "Iceman",
+    "step-5": "StepFun"
+  }
+}

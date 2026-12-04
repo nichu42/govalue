@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoValue — what your OpenCode Go allowance actually buys</title>
+  <meta name="description" content="Every model in OpenCode Go, ranked by quality per dollar at the published token prices, with estimated requests per 5 hours, monthly limits, training and data retention side by side.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta property="og:title" content="GoValue — OpenCode Go model board">
+  <meta property="og:description" content="Quality per dollar, estimated requests per 5 hours, monthly limits, training and retention for every OpenCode Go model.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#models">Skip to models</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="GoValue home">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-name">GoValue</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="methodology.html">Methodology</a>
+      <a href="credits.html">Credits</a>
+      <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">OpenCode Go&nbsp;↗</a>
+    </nav>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">OpenCode Go · model board</p>
+        <h1>What your Go allowance<br>actually buys.</h1>
+        <p class="lede">
+          Every model in the subscription, ranked by <strong>quality per dollar</strong> at the published
+          token prices. The 5-hour allowance, monthly cap, training and retention sit next to it — never
+          mixed into the score.
+        </p>
+
+        <div class="plan-switch" role="group" aria-label="Subscription plan">
+          <button type="button" data-plan="go" class="is-active">Go <span>$10</span></button>
+          <button type="button" data-plan="go-plus">Go Plus <span>$40</span></button>
+          <button type="button" data-plan="go-teams">Go Teams <span>$20/seat</span></button>
+        </div>
+        <p class="plan-note" id="plan-note"></p>
+      </div>
+
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <div class="banner" id="status-banner" hidden></div>
+
+    <section class="board" aria-labelledby="models-title">
+      <div class="board-head">
+        <h2 id="models-title">Included models</h2>
+        <p class="board-meta" id="board-meta"></p>
+      </div>
+
+      <div class="controls">
+        <label class="field field-search">
+          <span class="field-label">Search</span>
+          <input id="search" type="search" placeholder="Model, creator, id" autocomplete="off" spellcheck="false">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Creator</span>
+          <select id="filter-creator"><option value="">All</option></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Capabilities</span>
+          <select id="filter-cap">
+            <option value="">Any</option>
+            <option value="tools">Tools</option>
+            <option value="reasoning">Reasoning</option>
+            <option value="vision">Vision / image input</option>
+            <option value="open">Open weights</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Trains on your data</span>
+          <select id="filter-train">
+            <option value="">Any</option>
+            <option value="no">No training only</option>
+            <option value="yes">Opt-in training only</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Data retention</span>
+          <select id="filter-ret">
+            <option value="">Any</option>
+            <option value="zdr">Zero retention only</option>
+            <option value="notzdr">Not ZDR only</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Context</span>
+          <select id="filter-ctx">
+            <option value="">Any</option>
+            <option value="128">≥ 128k</option>
+            <option value="256">≥ 256k</option>
+            <option value="1000">≥ 1M</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Sort</span>
+          <select id="sort">
+            <option value="value">Go Value</option>
+            <option value="quality">Quality</option>
+            <option value="req">Est. requests / 5h</option>
+            <option value="monthly">Monthly limit</option>
+            <option value="perreq">Cost per request</option>
+            <option value="context">Context</option>
+            <option value="release">Release date</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input id="hide-unrated" type="checkbox">
+          <span>Hide unrated</span>
+        </label>
+
+        <button class="text-button" id="reset" type="button">Reset</button>
+      </div>
+
+      <p class="result-line" id="result-line" aria-live="polite"></p>
+      <p class="scroll-hint">Scroll the table sideways for limits, training and retention →</p>
+
+      <div class="table-scroll">
+        <table class="models" id="models">
+          <thead>
+            <tr>
+              <th class="col-rank" scope="col"><abbr title="Rank by Go Value">#</abbr></th>
+              <th class="col-model" scope="col"><button type="button" data-sort="name">Model</button></th>
+              <th class="col-num" scope="col"><button type="button" data-sort="quality">Quality</button></th>
+              <th class="col-value" scope="col"><button type="button" data-sort="value">Go Value</button></th>
+              <th class="col-allowance" scope="col"><button type="button" data-sort="req">Est. requests / 5h</button></th>
+              <th class="col-allowance" scope="col"><button type="button" data-sort="monthly">Monthly limit</button></th>
+              <th class="col-num" scope="col"><button type="button" data-sort="perreq">$/request</button></th>
+              <th class="col-num" scope="col"><button type="button" data-sort="context">Context</button></th>
+              <th class="col-flag" scope="col">Trains</th>
+              <th class="col-flag" scope="col">Retention</th>
+            </tr>
+          </thead>
+          <tbody id="model-rows"></tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        <span class="swatch swatch-go" aria-hidden="true"></span> Go
+        <span class="swatch swatch-plus" aria-hidden="true"></span> Go Plus
+        · Go Value is our heuristic over the published token prices; the allowance columns do not affect it.
+        <a href="methodology.html">Read the methodology</a>.
+      </p>
+    </section>
+
+    <section class="other-models" id="other-models" aria-labelledby="other-title">
+      <div class="board-head">
+        <h2 id="other-title">Also on Go, not scored</h2>
+        <p class="board-meta">Decision and embedding models. They bill at list price against the same monthly limit and have no quality score.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="models compact" id="other-table">
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">Input $/1M</th><th scope="col">Output $/1M</th><th scope="col">Context</th><th scope="col">Monthly limit</th></tr>
+          </thead>
+          <tbody id="other-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
+      <p>
+        Unofficial. Not affiliated with OpenCode, deggo or any model provider. Prices and limits are
+        estimates, not quotations — verify on
+        <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer">opencode.ai/console/go</a>
+        before buying.
+      </p>
+      <p id="footer-updated"></p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="methodology.html">Methodology</a>
+      <a href="credits.html">Credits</a>
+      <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
+      <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+    </nav>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <header class="detail-head">
+        <div>
+          <p class="detail-kicker" id="detail-kicker"></p>
+          <h2 id="detail-title"></h2>
+          <p class="detail-sub" id="detail-sub"></p>
+        </div>
+        <button class="icon-button" id="detail-close" type="button" aria-label="Close details">✕</button>
+      </header>
+      <div class="tabs" role="tablist" aria-label="Model details">
+        <button role="tab" type="button" data-tab="score" aria-selected="true">Score</button>
+        <button role="tab" type="button" data-tab="limits">Limits</button>
+        <button role="tab" type="button" data-tab="pricing">Pricing</button>
+        <button role="tab" type="button" data-tab="privacy">Privacy</button>
+        <button role="tab" type="button" data-tab="api">API</button>
+      </div>
+      <div class="detail-body" id="detail-body"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

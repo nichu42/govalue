@@ -1,0 +1,33 @@
+{
+  "_help": "Plan math. monthlyKey points at go.monthly_usage in the OpenCode Go model API; price is USD per month. rollingShare/weeklyShare are OpenCode's published rules (5h = 20% of monthly, weekly = 50%).",
+  "plans": [
+    {
+      "id": "go",
+      "name": "Go",
+      "price": 10,
+      "monthlyKey": "go",
+      "requestsKey": "go",
+      "note": "Curated models, one shared allowance."
+    },
+    {
+      "id": "go-plus",
+      "name": "Go Plus",
+      "price": 40,
+      "monthlyKey": "go-plus",
+      "requestsKey": "go-plus",
+      "note": "Higher limits on the same models."
+    },
+    {
+      "id": "go-teams",
+      "name": "Go Teams",
+      "price": 20,
+      "monthlyKey": "go-teams",
+      "requestsKey": "derived",
+      "note": "Per member, 2-seat minimum. Own allowance per member."
+    }
+  ],
+  "rules": {
+    "rollingShare": 0.2,
+    "weeklyShare": 0.5
+  }
+}
