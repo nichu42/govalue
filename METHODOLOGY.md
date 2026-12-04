@@ -14,7 +14,7 @@ groups for exactly that reason.
 
 ## What you see
 
-* **Quality** — deggo Quality (currently v7), 0–100, taken verbatim.
+* **Quality** — [deggo Quality](https://models.deggo.fyi/) (currently v7), 0–100, taken verbatim.
 * **Go Value** — `Quality × affordability` over a cache-aware blend of the four published token prices.
 * **Est. requests / 5h** — OpenCode's own estimate for typical Go usage (Go and Go Plus; Go Teams derived).
 * **Monthly limit** — the USD of included usage in `go.monthly_usage`, not a request quota.

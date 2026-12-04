@@ -579,7 +579,7 @@
     const openCodeTime = escapeHtml(formatTimestamp(DATA.updatedAt));
     const deggoTime = escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt));
     const freeBit = FREE.length ? ` · ${FREE.length} free excluded from ranking` : '';
-    els.boardMeta.innerHTML = `${rows.length} of ${CHAT.length} paid models (${shownRated} rated${freeBit}) · <span title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode info ${openCodeTime}</span> · <span title="deggo's own last score update">deggo quality ${deggoTime}</span>`;
+    els.boardMeta.innerHTML = `${rows.length} of ${CHAT.length} paid models (${shownRated} rated${freeBit}) · <span title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode info ${openCodeTime}</span> · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
   }
 
   function render() {
@@ -631,14 +631,14 @@
 
     return `
       <div class="score-grid">
-        <div class="score-card"><dt>Quality</dt><dd>${q === null ? '—' : q}<small>deggo ${escapeHtml(DATA.scoring.qualityVersion || '')}</small></dd></div>
+        <div class="score-card"><dt>Quality</dt><dd>${q === null ? '—' : q}<small><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo ${escapeHtml(DATA.scoring.qualityVersion || '')}</a></small></dd></div>
         <div class="score-card"><dt>Go Value</dt><dd>${value}<small>${row.free ? 'reference only, not ranked' : 'quality per list-price dollar'}</small></dd></div>
         <div class="score-card"><dt>deggo Value</dt><dd>${deggoValue}<small>their published score</small></dd></div>
       </div>
       ${row.free ? '<div class="note warn">Free promo: $0 list price, excluded from the paid ranking. A $0 price makes per-dollar comparison meaningless against paid models, so this score is shown for reference only. Free models can disappear without notice and usually require training opt-in.</div>' : ''}
       ${row.deggo ? kv(anchorRows) : '<div class="note warn">No deggo quality score is available for this model. It stays visible and unrated; nothing is imputed. <a href="methodology.html#unrated">Why</a>.</div>'}
       <div class="formula">${escapeHtml(formula)}</div>
-      <p class="note">Value uses the four published token prices only. The 5-hour allowance and monthly cap live on the <strong>Limits</strong> tab and never change this score. Quality is deggo's published score, used verbatim. The deggo blended row omits cache-write cost; this blend adds it at 0.72/8 of the write price, which is why the two blends differ slightly.</p>
+      <p class="note">Value uses the four published token prices only. The 5-hour allowance and monthly cap live on the <strong>Limits</strong> tab and never change this score. Quality is <a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo's published score</a>, used verbatim. The deggo blended row omits cache-write cost; this blend adds it at 0.72/8 of the write price, which is why the two blends differ slightly.</p>
     `;
   }
 

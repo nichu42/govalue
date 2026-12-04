@@ -12,7 +12,7 @@ GoValue is a static, browser-only board of every model included in an <a href="h
 ## What it shows
 
 - All Go chat models with creator, context window, capabilities, open-weights flag and release date (release date in the API tab).
-- **Quality** — deggo Quality (currently v7), used verbatim.
+- **Quality** — [deggo Quality](https://models.deggo.fyi/) (currently v7), used verbatim.
 - **Go Value** — `Quality × affordability` over a cache-aware 0.72/0.18/0.10 blend of cache-read, fresh input, output and amortized cache-write prices (90% input / 10% output, 80% of input cached).
 - **Allowance** — estimated requests per 5 hours (Go and Go Plus; Go Teams derived) and monthly USD limit; cost per request is derived in the model's Limits tab.
 - **Privacy** — trains on your data, ZDR, documented retention period, region restrictions and model-specific caveats.
