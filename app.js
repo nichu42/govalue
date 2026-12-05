@@ -52,7 +52,6 @@
     rows: document.getElementById('model-rows'),
     freeSection: document.getElementById('free-models'),
     freeRows: document.getElementById('free-rows'),
-    freeMeta: document.getElementById('free-meta'),
     otherRows: document.getElementById('other-rows'),
     boardMeta: document.getElementById('board-meta'),
     banner: document.getElementById('status-banner'),
@@ -528,10 +527,6 @@
     } else {
       els.freeRows.innerHTML = rows.map(freeRowHtml).join('');
     }
-    if (els.freeMeta) {
-      const rated = FREE.filter(row => row.value !== null).length;
-      els.freeMeta.textContent = `${rows.length} of ${FREE.length} free models shown (${rated} rated) · $0 list price, no rank`;
-    }
   }
 
   function renderOther() {
@@ -598,7 +593,7 @@
   function renderMeta() {
     const openCodeTime = escapeHtml(formatTimestamp(DATA.updatedAt));
     const deggoTime = escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt));
-    els.boardMeta.innerHTML = `<span title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode info ${openCodeTime}</span> · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
+    els.boardMeta.innerHTML = `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
   }
 
   function render() {
@@ -654,7 +649,7 @@
         <div class="score-card"><dt>Go Value</dt><dd>${value}<small>${row.free ? 'reference only, not ranked' : 'quality per list-price dollar'}</small></dd></div>
         <div class="score-card"><dt>deggo Value</dt><dd>${deggoValue}<small>their published score</small></dd></div>
       </div>
-      ${row.free ? '<div class="note warn">Free promo: $0 list price, excluded from the paid ranking. A $0 price makes per-dollar comparison meaningless against paid models, so this score is shown for reference only. Free models can disappear without notice and usually require training opt-in.</div>' : ''}
+      ${row.free ? '<div class="note warn">Free promo: $0 list price, excluded from the paid ranking. A $0 price makes per-dollar comparison meaningless against paid models, so it carries no rank.<br>Free models can disappear without notice and usually require training opt-in.</div>' : ''}
       ${row.deggo ? kv(anchorRows) : '<div class="note warn">No deggo quality score is available for this model. It stays visible and unrated; nothing is imputed. <a href="methodology.html#unrated">Why</a>.</div>'}
       <div class="formula">${escapeHtml(formula)}</div>
       <p class="note">Value uses the four published token prices only. The 5-hour allowance and monthly cap live on the <strong>Limits</strong> tab and never change this score. Quality is <a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo's published score</a>, used verbatim. The deggo blended row omits cache-write cost; this blend adds it at 0.72/8 of the write price, which is why the two blends differ slightly.</p>
