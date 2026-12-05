@@ -261,6 +261,14 @@ main {
   text-align: right;
 }
 
+/* Update info directly below the header separator, right side. */
+.page-meta {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -466,6 +474,7 @@ td.col-rank { color: var(--muted); font-size: 12px; }
 
 .free-models { margin-top: 56px; }
 .free-models .board-head { margin-bottom: 8px; }
+.free-models .section-note { margin: 14px 0 0; }
 #free-table .col-bar { text-align: left !important; }
 .section-note {
   margin: 0 0 14px;
@@ -629,7 +638,7 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
   .plan-switch { width: 100%; }
   .plan-switch button { flex: 1; justify-content: center; padding: 9px 8px; }
   .board-head { flex-direction: column; gap: 4px; }
-  .board-meta { text-align: left; }
+  .board-head .board-meta { text-align: left; }
   .controls { gap: 8px; padding: 12px; }
   .field { flex: 1 1 44%; min-width: 0; }
   .field-search { flex-basis: 100%; }
