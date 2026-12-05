@@ -473,6 +473,26 @@ td.col-rank { color: var(--muted); font-size: 12px; }
 /* Other models ------------------------------------------------------------ */
 
 .free-models { margin-top: 56px; }
+
+/* Cross-promo for the sibling project EuroInference ------------------------ */
+
+.cross-promo { margin-top: 56px; }
+.cross-promo a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.cross-promo a:hover { border-color: var(--faint); }
+.cross-promo img { width: 30px; height: 30px; border-radius: 7px; flex: none; }
+.cross-promo strong { color: var(--text); font-weight: 600; }
 .free-models .board-head { margin-bottom: 8px; }
 .free-models .section-note { margin: 14px 0 0; }
 #free-table .col-bar { text-align: left !important; }
