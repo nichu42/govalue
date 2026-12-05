@@ -53,6 +53,8 @@ jobs:
           node --check theme.js
           node --check scripts/update_data.js
           node --check scripts/build_methodology.js
+          node --check scripts/prerender.js
+          node --check scripts/prerender.test.js
           node --check scripts/serve.js
 
       - name: Config schema
@@ -74,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js data.json methodology.html changelog.json changelog.html feed.xml
+          git add data.js data.json methodology.html changelog.json changelog.html feed.xml index.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No data changes."
           else

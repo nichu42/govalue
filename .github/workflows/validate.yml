@@ -60,6 +60,8 @@ jobs:
           node --check scripts/check_links.js
           node --check scripts/validate_config.js
           node --check scripts/build_methodology.js
+          node --check scripts/prerender.js
+          node --check scripts/prerender.test.js
           node --check scripts/serve.js
 
       - name: Config schema
@@ -77,6 +79,8 @@ jobs:
           git diff --exit-code -- methodology.html \
             || (echo "::error::methodology.html out of sync — run node scripts/build_methodology.js"; exit 1)
           node scripts/changelog.js --check
+          node scripts/prerender.js --check \
+            || (echo "::error::index.html board out of sync — run node scripts/prerender.js"; exit 1)
 
       - name: data.js matches data.json
         run: |
@@ -115,6 +119,7 @@ jobs:
             sleep 0.5
           done
           curl -sf http://localhost:4179/ | grep -q 'id="model-rows"' || (echo "::error::board markup missing"; exit 1)
+          curl -sf http://localhost:4179/ | grep -q '<tr class="row" data-id=' || (echo "::error::board prerender missing (no static rows)"; exit 1)
           curl -sf http://localhost:4179/data.json | node -e "
             let s = ''; process.stdin.on('data', c => s += c).on('end', () => {
               const d = JSON.parse(s);

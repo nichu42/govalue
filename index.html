@@ -4,15 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GoValue — what your OpenCode Go allowance actually buys</title>
-  <meta name="description" content="Every model in OpenCode Go, ranked by quality per dollar at the published token prices, with estimated requests per 5 hours, monthly limits, training and data retention side by side.">
+  <meta name="description" content="Every OpenCode Go model ranked by quality per dollar, with estimated requests per 5h, monthly limits, training and data retention.">
+  <link rel="canonical" href="https://govalue.on.deploybase.dev/">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="GoValue — OpenCode Go model board">
   <meta property="og:description" content="Quality per dollar, estimated requests per 5 hours, monthly limits, training and retention for every OpenCode Go model.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://govalue.on.deploybase.dev/">
+  <meta property="og:site_name" content="GoValue">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://govalue.on.deploybase.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GoValue — what your OpenCode Go allowance actually buys">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoValue — OpenCode Go model board">
+  <meta name="twitter:description" content="Quality per dollar, estimated requests per 5 hours, monthly limits, training and retention for every OpenCode Go model.">
+  <meta name="twitter:image" content="https://govalue.on.deploybase.dev/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="alternate" type="application/atom+xml" title="GoValue changelog" href="feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GoValue","url":"https://govalue.on.deploybase.dev/","description":"Every OpenCode Go model ranked by quality per dollar, with estimated requests per 5h, monthly limits, training and data retention."}</script>
 </head>
 <body>
   <a class="skip-link" href="#models">Skip to models</a>
@@ -40,11 +56,15 @@
   </header>
 
   <main>
-    <p class="page-meta" id="board-meta"></p>
+    <p class="page-meta" id="board-meta"><!-- PRERENDER-START:board-meta -->
+    <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode</a> info 5 Dec 2026, 10:27 UTC · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> 5 Dec 2026, 10:26 UTC</span>
+<!-- PRERENDER-END:board-meta --></p>
     <div class="banner" id="status-banner" hidden></div>
 
     <div class="plans">
-      <div class="plan-switch" id="plan-switch" role="group" aria-label="Subscription plan"></div>
+      <div class="plan-switch" id="plan-switch" role="group" aria-label="Subscription plan"><!-- PRERENDER-START:plan-switch -->
+    <button type="button" data-plan="go" class="is-active" title="Go: $10/month. The 5-hour window is 20% of it, the weekly cap 50%. All paid models share one allowance.">Go <span>$10</span></button><button type="button" data-plan="go-plus" title="Go Plus: $40/month. The 5-hour window is 20% of it, the weekly cap 50%. All paid models share one allowance.">Go Plus <span>$40</span></button><button type="button" data-plan="go-teams" title="Go Teams: $20/seat per member/month, 2-seat minimum. Each member gets their own allowance; the 5-hour window is 20% of it, the weekly cap 50%.">Go Teams <span>$20/seat</span></button>
+<!-- PRERENDER-END:plan-switch --></div>
       <noscript><p class="section-note">Enable JavaScript to switch plans.</p></noscript>
     </div>
 
@@ -80,7 +100,9 @@
 
         <label class="field">
           <span class="field-label">Region</span>
-          <select id="filter-region"><option value="">Any</option></select>
+          <select id="filter-region"><option value="">Any</option><!-- PRERENDER-START:filter-region -->
+      <option value="CN">🌐🇨🇳 Global (incl. China)</option><option value="US/EU">🇺🇸🇪🇺 United States &amp; Europe</option>
+<!-- PRERENDER-END:filter-region --></select>
         </label>
 
         <label class="field">
@@ -97,6 +119,7 @@
       </div>
 
       <p class="scroll-hint">Scroll the table sideways for limits, training and retention →</p>
+      <noscript><p class="section-note">The interactive board needs JavaScript to sort and filter. The ranking method, privacy notes and recent changes are readable without JavaScript: <a href="methodology.html">Methodology</a>, <a href="privacy.html">Privacy</a>, <a href="changelog.html">Changelog</a>.</p></noscript>
 
       <div class="table-scroll">
         <table class="models" id="models">
@@ -114,7 +137,715 @@
               <th class="col-flag" scope="col" data-sort="retention"><button type="button">Retention</button></th>
             </tr>
           </thead>
-          <tbody id="model-rows"></tbody>
+          <tbody id="model-rows"><!-- PRERENDER-START:model-rows -->
+    <tr class="row" data-id="muse-spark-1.3-contributor" tabindex="0">
+      <td class="col-rank">1</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Muse Spark 1.3 Contributor<span class="tag tag-region" title="Availability is limited by region">Region</span></span>
+          <span class="model-sub">Meta · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">50.1</span><span class="value-bar" aria-hidden="true"><i style="width:100%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 53.3 · variant: Xhigh · anchor: muse-spark-1-3-xhigh">53.3</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:86%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 45,300 estimated requests per 5 hours">45,300</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:75%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="claude-haiku-5-5" tabindex="0">
+      <td class="col-rank">2</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Claude Haiku 5.5</span>
+          <span class="model-sub">Anthropic · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">42.0</span><span class="value-bar" aria-hidden="true"><i style="width:84%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 46.3 · variant: Max · anchor: claude-haiku-5-5">46.3</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:75%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 3,850 estimated requests per 5 hours">3,850</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:6%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="step-5" tabindex="0">
+      <td class="col-rank">3</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Step 5<span class="tag tag-new" title="Released in the last 30 days">New</span></span>
+          <span class="model-sub">StepFun · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">39.5</span><span class="value-bar" aria-hidden="true"><i style="width:79%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 53.2 · anchor: aa-17822bbd-acfc-4d8f-8a6a-2fdd8296c259">53.2</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:86%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 426 estimated requests per 5 hours">426</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="gemini-4-argon" tabindex="0">
+      <td class="col-rank">4</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Gemini 4 Argon</span>
+          <span class="model-sub">Google · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">37.6</span><span class="value-bar" aria-hidden="true"><i style="width:75%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 61.8 · variant: High · anchor: gemini-4-argon">61.8</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:100%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 142 estimated requests per 5 hours">142</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:58%" title="55 days">55 days</span></td>
+    </tr>
+    <tr class="row" data-id="qwen4-max" tabindex="0">
+      <td class="col-rank">5</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Qwen4 Max<span class="tag tag-new" title="Released in the last 30 days">New</span></span>
+          <span class="model-sub">Alibaba · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">37.6</span><span class="value-bar" aria-hidden="true"><i style="width:75%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 53.3 · anchor: qwen4-max">53.3</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:86%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 463 estimated requests per 5 hours">463</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="deepseek-v4.1-flash" tabindex="0">
+      <td class="col-rank">6</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">DeepSeek V4.1 Flash 1017<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">DeepSeek · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="China allowed regions; requires Global opt-in" title="Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding."><span class="region-globe" aria-hidden="true">🌐</span>🇨🇳</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">37.1</span><span class="value-bar" aria-hidden="true"><i style="width:74%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 41.4 · variant: Max · anchor: deepseek-v4-1-flash-1017">41.4</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:67%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 43,300 estimated requests per 5 hours">43,300</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:71%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$100</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="kimi-k3.1-pro" tabindex="0">
+      <td class="col-rank">7</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Kimi K3.1 Pro<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Moonshot AI · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">36.6</span><span class="value-bar" aria-hidden="true"><i style="width:73%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 55.7 · anchor: kimi-k3-1-pro">55.7</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:90%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 588 estimated requests per 5 hours">588</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="glm-5.4" tabindex="0">
+      <td class="col-rank">8</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">GLM-5.4<span class="tag tag-new" title="Released in the last 30 days">New</span></span>
+          <span class="model-sub">Z.ai · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">35.1</span><span class="value-bar" aria-hidden="true"><i style="width:70%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 50.1 · variant: Max · anchor: aa-fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5">50.1</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:81%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 198 estimated requests per 5 hours">198</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="glm-5.3-flash" tabindex="0">
+      <td class="col-rank">9</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">GLM-5.3-Flash<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Z.ai · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">34.7</span><span class="value-bar" aria-hidden="true"><i style="width:69%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 39.0 · variant: Max · anchor: glm-5-3-flash">39.0</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:63%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 6,320 estimated requests per 5 hours">6,320</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:10%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="minimax-m3.1-flash" tabindex="0">
+      <td class="col-rank">10</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">MiniMax M3.1 Flash<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">MiniMax · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">33.7</span><span class="value-bar" aria-hidden="true"><i style="width:67%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 37.9 · anchor: minimax-m3-1-flash">37.9</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:61%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 3,880 estimated requests per 5 hours">3,880</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:6%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$20</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="grok-4.7" tabindex="0">
+      <td class="col-rank">11</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Grok 4.7</span>
+          <span class="model-sub">xAI · 500k context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">33.6</span><span class="value-bar" aria-hidden="true"><i style="width:67%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 50.5 · variant: Xhigh · anchor: grok-4-7">50.5</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:82%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 169 estimated requests per 5 hours">169</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">500k</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="gpt-6-luna" tabindex="0">
+      <td class="col-rank">12</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">GPT-6 Luna</span>
+          <span class="model-sub">OpenAI · 1.1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">33.4</span><span class="value-bar" aria-hidden="true"><i style="width:67%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 36.9 · variant: Max · anchor: gpt-6-luna">36.9</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:60%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 4,230 estimated requests per 5 hours">4,230</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:7%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1.1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="hy4" tabindex="0">
+      <td class="col-rank">13</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Hy4<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Tencent · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">33.2</span><span class="value-bar" aria-hidden="true"><i style="width:66%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 43.6 · anchor: tencent-hy4">43.6</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:71%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 2,710 estimated requests per 5 hours">2,710</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:4%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="mimo-v2.6-flash" tabindex="0">
+      <td class="col-rank">14</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">MiMo-V2.6-Flash<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Xiaomi · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">32.9</span><span class="value-bar" aria-hidden="true"><i style="width:66%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 35.7 · anchor: mimo-v2-6-flash">35.7</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:58%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 30,100 estimated requests per 5 hours">30,100</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:50%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="mimo-v2.6-pro" tabindex="0">
+      <td class="col-rank">15</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">MiMo-V2.6-Pro<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Xiaomi · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">32.6</span><span class="value-bar" aria-hidden="true"><i style="width:65%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 38.9 · anchor: mimo-v2-6-pro">38.9</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:63%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 3,260 estimated requests per 5 hours">3,260</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:5%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="qwen3.8-flash" tabindex="0">
+      <td class="col-rank">16</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Qwen3.8 Flash</span>
+          <span class="model-sub">Alibaba · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">32.4</span><span class="value-bar" aria-hidden="true"><i style="width:65%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 36.2 · anchor: qwen3-8-flash-next">36.2</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:59%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 5,400 estimated requests per 5 hours">5,400</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:9%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$30</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="gpt-5.6-luna" tabindex="0">
+      <td class="col-rank">17</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">GPT-5.6 Luna</span>
+          <span class="model-sub">OpenAI · 1.1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">32.2</span><span class="value-bar" aria-hidden="true"><i style="width:64%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 38.1 · variant: High · anchor: gpt-5-6-luna-high">38.1</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:62%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 2,050 estimated requests per 5 hours">2,050</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:3%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1.1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="qwen3.8-max" tabindex="0">
+      <td class="col-rank">18</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Qwen3.8 Max</span>
+          <span class="model-sub">Alibaba · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">29.9</span><span class="value-bar" aria-hidden="true"><i style="width:60%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 44.4 · variant: 0902 · anchor: qwen3-8-max">44.4</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:72%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 162 estimated requests per 5 hours">162</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="glm-5.3" tabindex="0">
+      <td class="col-rank">19</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">GLM-5.3<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Z.ai · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">29.6</span><span class="value-bar" aria-hidden="true"><i style="width:59%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 42.3 · variant: Max · anchor: glm-5-3">42.3</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:68%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 2,640 estimated requests per 5 hours">2,640</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:4%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$200</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="hy4-flash" tabindex="0">
+      <td class="col-rank">20</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Hy4 flash<span class="tag tag-new" title="Released in the last 30 days">New</span><span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Tencent · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">29.1</span><span class="value-bar" aria-hidden="true"><i style="width:58%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 31.0 · anchor: aa-a6f93165-e4d1-4fee-a20b-eb0e966e4478">31.0</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:50%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 60,700 estimated requests per 5 hours">60,700</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:100%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$100</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="deepseek-v4-pro" tabindex="0">
+      <td class="col-rank">21</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">DeepSeek V4 Pro<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">DeepSeek · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="China allowed regions; requires Global opt-in" title="Requires Global under Settings › Privacy. Vendor error text names China hosting; region gate only, not a hosting finding."><span class="region-globe" aria-hidden="true">🌐</span>🇨🇳</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">27.4</span><span class="value-bar" aria-hidden="true"><i style="width:55%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 34.9 · variant: Max · anchor: deepseek-v4-pro">34.9</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:56%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 1,040 estimated requests per 5 hours">1,040</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="minimax-m3" tabindex="0">
+      <td class="col-rank">22</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">MiniMax-M3<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">MiniMax · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">27.4</span><span class="value-bar" aria-hidden="true"><i style="width:55%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 33.1 · anchor: minimax-m3">33.1</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:54%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 3,210 estimated requests per 5 hours">3,210</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:5%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="kimi-k3" tabindex="0">
+      <td class="col-rank">23</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Kimi K3<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Moonshot AI · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num">25.7</span><span class="value-bar" aria-hidden="true"><i style="width:51%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 41.0 · variant: Low · anchor: kimi-k3-low">41.0</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:66%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 98 estimated requests per 5 hours">98</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="hy3" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Hy3<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Tencent · 256k context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 4,300 estimated requests per 5 hours">4,300</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:7%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">256k</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="hy4-preview" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Hy4 preview<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">Tencent · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 1,350 estimated requests per 5 hours">1,350</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$30</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="longcat-2.5" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">LongCat-2.5<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
+          <span class="model-sub">LongCat · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="China allowed regions; requires Global opt-in" title="Hosted in China and requires Global under Settings › Privacy."><span class="region-globe" aria-hidden="true">🌐</span>🇨🇳</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 11,400 estimated requests per 5 hours">11,400</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:19%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="minimax-m4" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">MiniMax M4<span class="tag tag-new" title="Released in the last 30 days">New</span></span>
+          <span class="model-sub">MiniMax · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 790 estimated requests per 5 hours">790</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:2%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$15</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="muse-spark-1.2-contributor" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Muse Spark 1.2 Contributor<span class="tag tag-region" title="Availability is limited by region">Region</span></span>
+          <span class="model-sub">Meta · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 45,300 estimated requests per 5 hours">45,300</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:75%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span></td>
+    </tr>
+    <tr class="row" data-id="qwen3.7-plus" tabindex="0">
+      <td class="col-rank">—</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Qwen3.7 Plus</span>
+          <span class="model-sub">Alibaba · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="num num-null">—</span></div></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: 4,310 estimated requests per 5 hours">4,310</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:7%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included usage per month">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
+    </tr>
+<!-- PRERENDER-END:model-rows --></tbody>
         </table>
       </div>
     </section>
@@ -136,7 +867,39 @@
               <th class="col-flag" scope="col">Retention</th>
             </tr>
           </thead>
-          <tbody id="free-rows"></tbody>
+          <tbody id="free-rows"><!-- PRERENDER-START:free-rows -->
+    <tr class="row" data-id="beam-contributor" tabindex="0">
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Beam Contributor<span class="tag tag-new" title="Released in the last 30 days">New</span><span class="tag tag-open" title="Open weights (license not implied)">OW</span><span class="tag tag-region" title="Availability is limited by region">Region</span></span>
+          <span class="model-sub">Reflection · 1M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 34.4 · anchor: reflection-beam">34.4</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:56%"></i></span>
+        </div></td>
+      <td class="col-allowance"><div class="allow-cell"><span class="num" title="Free — no request cap and no monthly cap on this plan">∞</span></div></td>
+      <td class="col-num col-context"><span class="num num-dim">1M</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="iceman-contributor-free" tabindex="0">
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">Iceman Contributor Free</span>
+          <span class="model-sub">Iceman · 262k context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-num col-bar"><span class="num num-null" title="No deggo quality score">—</span></td>
+      <td class="col-allowance"><div class="allow-cell"><span class="num" title="Free — no request cap and no monthly cap on this plan">∞</span></div></td>
+      <td class="col-num col-context"><span class="num num-dim">262k</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span></td>
+      <td class="col-flag"><span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span></td>
+    </tr>
+<!-- PRERENDER-END:free-rows --></tbody>
         </table>
       </div>
       <p class="section-note">$0 list price, excluded from the paid ranking, as a $0 price makes per-dollar comparison against paid models meaningless.<br>Free models can disappear without notice and usually require training opt-in — check Trains and Privacy before relying on them.</p>
@@ -160,7 +923,62 @@
               <th scope="col" data-other-sort="monthly"><button type="button" title="USD of included usage per month">Monthly $</button></th>
             </tr>
           </thead>
-          <tbody id="other-rows"></tbody>
+          <tbody id="other-rows"><!-- PRERENDER-START:other-rows -->
+      <tr>
+        <td>Gemini Decision 1</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>decision</td>
+        <td>$0.10</td>
+        <td>free</td>
+        <td>262k</td>
+        <td>$10</td>
+      </tr>
+      <tr>
+        <td>Gemini Embedding 2</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>embedding</td>
+        <td>$0.20</td>
+        <td>free</td>
+        <td>8k</td>
+        <td>$10</td>
+      </tr>
+      <tr>
+        <td>GPT-6 Luna Decision</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>decision</td>
+        <td>$0.10</td>
+        <td>free</td>
+        <td>1.1M</td>
+        <td>$10</td>
+      </tr>
+      <tr>
+        <td>Jev 1.14</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>decision</td>
+        <td>$0.042</td>
+        <td>free</td>
+        <td>64k</td>
+        <td>$10</td>
+      </tr>
+      <tr>
+        <td>Qwen3 Embedding 8B</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>embedding</td>
+        <td>$0.010</td>
+        <td>free</td>
+        <td>33k</td>
+        <td>$10</td>
+      </tr>
+      <tr>
+        <td>text-embedding-3-small</td>
+        <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+        <td>embedding</td>
+        <td>$0.020</td>
+        <td>free</td>
+        <td>8k</td>
+        <td>$10</td>
+      </tr>
+<!-- PRERENDER-END:other-rows --></tbody>
         </table>
       </div>
     </section>
@@ -195,8 +1013,8 @@
       <a href="methodology.html">Methodology</a>
       <a href="changelog.html">Changelog</a>
       <a href="credits.html">Credits</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="privacy.html">Imprint</a>
+      <a href="privacy.html#privacy">Privacy</a>
+      <a href="privacy.html#imprint">Imprint</a>
       <a href="https://github.com/nichu42/govalue" target="_blank" rel="noopener noreferrer">Source</a>
       <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
     </nav>
