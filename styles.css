@@ -192,6 +192,7 @@ main {
 
 .plan-switch {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--border);
@@ -325,9 +326,14 @@ select { appearance: none; padding-right: 26px; background-image: linear-gradien
 
 .table-scroll {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 table.models {
@@ -476,7 +482,7 @@ td.col-rank { color: var(--muted); font-size: 12px; }
 
 /* Cross-promo for the sibling project EuroInference ------------------------ */
 
-.cross-promo { margin-top: 56px; }
+.cross-promo { margin-top: 72px; margin-bottom: -40px; }
 .cross-promo a {
   display: flex;
   align-items: center;
@@ -549,7 +555,7 @@ dialog.detail {
 }
 dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
 
-.detail-shell { display: flex; flex-direction: column; height: min(86vh, 940px); }
+.detail-shell { display: flex; flex-direction: column; height: min(86vh, 940px); height: min(86dvh, 940px); }
 
 .detail-head {
   display: flex;
@@ -624,6 +630,13 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
 .plan-table tr[data-plan-active="true"] td { color: var(--text); }
 .plan-table tr[data-plan-active="true"] td:first-child { color: var(--accent); }
 
+/* The Limits tab has five numeric columns; on a phone it scrolls inside the
+   modal instead of squeezing the numbers. */
+.plan-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin-top: 6px; }
+.plan-table-scroll .plan-table { margin-top: 0; min-width: 560px; }
+.plan-table-scroll .plan-table th, .plan-table-scroll .plan-table td { white-space: nowrap; }
+.plan-table-scroll .plan-table th:first-child, .plan-table-scroll .plan-table td:first-child { position: sticky; left: 0; background: var(--surface); }
+
 .formula {
   margin: 14px 0 0;
   padding: 12px 14px;
@@ -652,8 +665,12 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
   .site-header { padding-top: 14px; padding-bottom: 14px; }
   .header-bar { gap: 10px 14px; }
   .site-title { order: 3; flex: 1 1 100%; padding-left: 0; border-left: 0; font-size: 13px; }
-  .site-nav { order: 4; width: 100%; margin-left: 0; gap: 18px; }
-  .site-nav .feed-icon { margin-left: -10px; }
+  .site-nav { order: 4; width: 100%; margin-left: 0; gap: 6px 18px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: none; }
+  .site-nav .feed-icon { margin-left: 0; }
+  .page-meta { text-align: left; }
+  .text-button#reset { flex: 1 1 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 7px; }
   .plans { padding-top: 20px; }
   .plan-switch { width: 100%; }
   .plan-switch button { flex: 1; justify-content: center; padding: 9px 8px; }
@@ -670,6 +687,10 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
   .site-footer { flex-direction: column; gap: 20px; }
   .detail-head, .detail-body { padding-left: 16px; padding-right: 16px; }
   .tabs { padding: 0 10px; }
+  /* Context is already repeated under each model name, so the column is
+     dropped on phones to buy back sideways scroll. The Limits tab keeps it. */
+  table.models .col-context { display: none; }
+  #models { min-width: 1080px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -822,4 +843,63 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, 0.62); }
     font-size: 11.5px;
     color: var(--muted);
   }
+}
+
+/* Sticky identity columns ---------------------------------------------------
+   Below 900px the board scrolls sideways; pin rank + model (main table) and
+   the model cell (compact tables) so a row stays identifiable while the
+   numbers scroll past. Sticky cells need an opaque background: headers keep
+   the surface tone, body cells keep the scroll-container tone (and its hover
+   tone) so text never shows through. */
+
+@media (max-width: 900px) {
+  /* Right-edge shade as a scroll affordance next to the text hint above. */
+  .table-scroll {
+    box-shadow: inset -18px 0 16px -18px color-mix(in srgb, var(--text) 22%, transparent);
+  }
+  #models th.col-rank, #models td.col-rank {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+  }
+  #models th.col-model, #models td.col-model {
+    position: sticky;
+    left: 44px;
+    z-index: 3;
+    box-shadow: 1px 0 0 var(--border-soft);
+  }
+  #models thead th.col-rank, #models thead th.col-model { z-index: 4; background: var(--surface); }
+  #models tbody td.col-rank, #models tbody td.col-model { background: var(--bg); }
+  #models tbody tr.row:hover td.col-rank, #models tbody tr.row:hover td.col-model { background: var(--surface); }
+  table.models.compact thead th:first-child, table.models.compact tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    box-shadow: 1px 0 0 var(--border-soft);
+  }
+  table.models.compact thead th:first-child { z-index: 4; background: var(--surface); }
+  table.models.compact tbody td:first-child { background: var(--bg); }
+}
+
+/* Narrow phones: one plan per row instead of three squeezed buttons. */
+@media (max-width: 480px) {
+  .plan-switch { width: 100%; }
+  .plan-switch button { flex: 1 1 100%; justify-content: center; min-height: 44px; }
+}
+
+/* Long-form tables (Methodology, Credits) scroll instead of squeezing. */
+@media (max-width: 720px) {
+  .prose table { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .prose table th, .prose table td { min-width: 140px; }
+  .prose table th:first-child, .prose table td:first-child { min-width: 110px; }
+}
+
+/* Touch devices: taller targets and slightly thicker bar tracks. */
+@media (pointer: coarse) {
+  input[type="search"], select { height: 44px; }
+  .text-button { min-height: 44px; }
+  .icon-button { width: 44px; height: 44px; }
+  .plan-switch button { padding-top: 12px; padding-bottom: 12px; }
+  .tabs button { padding: 12px 14px; }
+  .value-bar, .quality-bar, .allow-bar { height: 6px; }
 }

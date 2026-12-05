@@ -671,10 +671,12 @@
 
     const totalRequests = row.allowance[state.plan];
     return `
+      <div class="plan-table-scroll">
       <table class="plan-table">
         <thead><tr><th>Plan</th><th>Monthly limit</th><th>Est. req / 5h</th><th>≈ req / month</th><th>$ / request</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
+      </div>
       ${kv([
         ['5-hour window', '20% of the monthly allowance. Starts with your first request and lasts five hours.'],
         ['Weekly cap', '50% of the monthly allowance. Resets Monday 00:00 UTC.'],
