@@ -56,24 +56,8 @@
 
       <div class="controls">
         <label class="field field-search">
-          <span class="field-label">Search</span>
-          <input id="search" type="search" placeholder="Model, creator, id" autocomplete="off" spellcheck="false">
-        </label>
-
-        <label class="field">
-          <span class="field-label">Creator</span>
-          <select id="filter-creator"><option value="">All</option></select>
-        </label>
-
-        <label class="field">
-          <span class="field-label">Capabilities</span>
-          <select id="filter-cap">
-            <option value="">Any</option>
-            <option value="tools">Tools</option>
-            <option value="reasoning">Reasoning</option>
-            <option value="vision">Vision / image input</option>
-            <option value="open">Open weights</option>
-          </select>
+          <span class="field-label">Search/filter</span>
+          <input id="search" type="search" placeholder="Model, creator, ow, new" autocomplete="off" spellcheck="false">
         </label>
 
         <label class="field">
@@ -81,7 +65,6 @@
           <select id="filter-train">
             <option value="">Any</option>
             <option value="no">No training only</option>
-            <option value="yes">Opt-in training only</option>
           </select>
         </label>
 
@@ -90,7 +73,9 @@
           <select id="filter-ret">
             <option value="">Any</option>
             <option value="zdr">Zero retention only</option>
-            <option value="notzdr">Not ZDR only</option>
+            <option value="le30">≤ 30 days</option>
+            <option value="le60">≤ 60 days</option>
+            <option value="le90">≤ 90 days</option>
           </select>
         </label>
 
@@ -109,11 +94,6 @@
           </select>
         </label>
 
-        <label class="check">
-          <input id="hide-unrated" type="checkbox">
-          <span>Hide unrated</span>
-        </label>
-
         <button class="text-button" id="reset" type="button">Reset</button>
       </div>
 
@@ -126,8 +106,8 @@
               <th class="col-rank" scope="col" data-sort="rank"><button type="button"><abbr title="Rank by Go Value">#</abbr></button></th>
               <th class="col-model" scope="col" data-sort="name"><button type="button">Model</button></th>
               <th class="col-region" scope="col" title="Documented region gate, not a data-residency guarantee">Region</th>
-              <th class="col-num col-bar" scope="col" data-sort="quality"><button type="button">Quality</button></th>
               <th class="col-value col-bar" scope="col" data-sort="value"><button type="button">Go Value</button></th>
+              <th class="col-num col-bar" scope="col" data-sort="quality"><button type="button">Quality</button></th>
               <th class="col-allowance col-bar" scope="col" data-sort="req"><button type="button">Est. requests / 5h</button></th>
               <th class="col-allowance col-monthly" scope="col" data-sort="monthly"><button type="button" title="USD of included usage per month">Monthly $</button></th>
               <th class="col-num col-context" scope="col" data-sort="context"><button type="button">Context</button></th>
@@ -199,7 +179,7 @@
       </p>
       <p>
         Go Value is our heuristic over the published token prices; the allowance columns do not affect it.
-        Flags show the documented region gate, not a data-residency guarantee: 🇺🇸🇪🇺 is the default Europe &amp; United States setting, 🇨🇳 needs Global enabled.
+        Flags show the documented region gate, not a data-residency guarantee: 🇺🇸🇪🇺 is the default Europe &amp; United States setting, 🌐🇨🇳 needs Global enabled.
       </p>
       <p>
         Provided “as is” without warranties beyond mandatory statutory limits. See

@@ -498,10 +498,12 @@ async function main() {
     let retentionDays = null;
     if (zdr) retentionDays = 0;
     else if (doc && doc.days !== null) retentionDays = doc.days;
+    // OpenCode defines "0 days" as ZDR (not stored, not used for training);
+    // label it directly so the day granularity can't imply sub-day retention.
     const retentionLabel = retentionDays === null
-      ? 'Not ZDR'
+      ? 'No ZDR'
       : retentionDays === 0
-        ? '0 days'
+        ? 'ZDR'
         : `${retentionDays} days`;
 
     const creator = creators.byId[model.id]

@@ -31,8 +31,6 @@
   const DEFAULTS = {
     plan: 'go',
     q: '',
-    creator: '',
-    cap: '',
     train: '',
     ret: '',
     region: '',
@@ -40,20 +38,16 @@
     sort: 'value',
     dir: 'desc',
     otherSort: 'name',
-    otherDir: 'asc',
-    unrated: false
+    otherDir: 'asc'
   };
   const state = { ...DEFAULTS };
 
   const els = {
     search: document.getElementById('search'),
-    creator: document.getElementById('filter-creator'),
-    cap: document.getElementById('filter-cap'),
     train: document.getElementById('filter-train'),
     ret: document.getElementById('filter-ret'),
     region: document.getElementById('filter-region'),
     ctx: document.getElementById('filter-ctx'),
-    unrated: document.getElementById('hide-unrated'),
     reset: document.getElementById('reset'),
     rows: document.getElementById('model-rows'),
     freeSection: document.getElementById('free-models'),
@@ -163,17 +157,14 @@
     const next = { ...DEFAULTS };
     if (params.has('plan') && PLAN_BY_ID.has(params.get('plan'))) next.plan = params.get('plan');
     if (params.has('q')) next.q = params.get('q');
-    if (params.has('creator')) next.creator = params.get('creator');
-    if (params.has('cap')) next.cap = params.get('cap');
-    if (params.has('train')) next.train = params.get('train');
-    if (params.has('ret')) next.ret = params.get('ret');
+    if (params.get('train') === 'no') next.train = 'no';
+    if (['zdr', 'le30', 'le60', 'le90'].includes(params.get('ret'))) next.ret = params.get('ret');
     if (params.has('region')) next.region = params.get('region');
     if (params.has('ctx')) next.ctx = params.get('ctx');
     if (params.has('sort')) next.sort = params.get('sort');
     if (params.has('dir')) next.dir = params.get('dir') === 'asc' ? 'asc' : 'desc';
     if (params.has('osort')) next.otherSort = params.get('osort');
     if (params.has('odir')) next.otherDir = params.get('odir') === 'desc' ? 'desc' : 'asc';
-    if (params.has('unrated')) next.unrated = params.get('unrated') === '1';
     Object.assign(state, next);
     // Bookmarks can outlive plans/regions: fall back instead of rendering empty.
     if (!PLAN_BY_ID.has(state.plan)) state.plan = PLAN_BY_ID.has(DEFAULTS.plan) ? DEFAULTS.plan : PLANS[0].id;
@@ -183,8 +174,6 @@
     const params = new URLSearchParams();
     if (state.plan !== DEFAULTS.plan) params.set('plan', state.plan);
     if (state.q) params.set('q', state.q);
-    if (state.creator) params.set('creator', state.creator);
-    if (state.cap) params.set('cap', state.cap);
     if (state.train) params.set('train', state.train);
     if (state.ret) params.set('ret', state.ret);
     if (state.region) params.set('region', state.region);
@@ -193,7 +182,6 @@
     if (state.dir !== DEFAULTS.dir) params.set('dir', state.dir);
     if (state.otherSort !== DEFAULTS.otherSort) params.set('osort', state.otherSort);
     if (state.otherDir !== DEFAULTS.otherDir) params.set('odir', state.otherDir);
-    if (state.unrated) params.set('unrated', '1');
     const hash = params.toString();
     history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search);
   }
@@ -212,6 +200,13 @@
     ).join('');
   }
 
+  // Dropdown-only labels. The China gate is an opt-in to Global regions, so name
+  // the option after that setting instead of the vendor's hosting wording.
+  const REGION_OPTION_LABELS = {
+    CN: 'Global (incl. China)',
+    'US/EU': 'United States & Europe'
+  };
+
   function renderRegionFilter() {
     if (!els.region) return;
     const seen = new Map();
@@ -219,10 +214,11 @@
       if (!row.region || !row.region.code) continue;
       if (!seen.has(row.region.code)) seen.set(row.region.code, row.region);
     }
+    const optionLabel = region => REGION_OPTION_LABELS[region.code] || region.label;
     const current = state.region;
     els.region.innerHTML = '<option value="">Any</option>' + [...seen.values()]
-      .sort((a, b) => a.label.localeCompare(b.label))
-      .map(region => `<option value="${escapeHtml(region.code)}">${escapeHtml(region.flags + ' ' + region.label)}</option>`)
+      .sort((a, b) => optionLabel(a).localeCompare(optionLabel(b)))
+      .map(region => `<option value="${escapeHtml(region.code)}">${escapeHtml(regionFlags(region) + ' ' + optionLabel(region))}</option>`)
       .join('');
     // Drop bookmarked regions that no longer exist in data.
     els.region.value = seen.has(current) ? current : '';
@@ -237,13 +233,10 @@
 
   function syncControls() {
     els.search.value = state.q;
-    els.creator.value = state.creator;
-    els.cap.value = state.cap;
     els.train.value = state.train;
     els.ret.value = state.ret;
     els.region.value = state.region;
     els.ctx.value = state.ctx;
-    els.unrated.checked = state.unrated;
     document.querySelectorAll('.plan-switch button').forEach(button => {
       button.classList.toggle('is-active', button.dataset.plan === state.plan);
     });
@@ -254,23 +247,30 @@
   // -------------------------------------------------------------------------
 
   function matches(row) {
-    if (state.unrated && row.value === null) return false;
-    if (state.creator && row.creator !== state.creator) return false;
     if (state.train === 'no' && row.privacy.training) return false;
-    if (state.train === 'yes' && !row.privacy.training) return false;
     if (state.ret === 'zdr' && !row.privacy.zdr) return false;
-    if (state.ret === 'notzdr' && row.privacy.zdr) return false;
+    if (state.ret.startsWith('le')) {
+      // Upper bound includes ZDR (0 days); unknown periods ("No ZDR") never match.
+      const max = Number(state.ret.slice(2));
+      if (row.privacy.retentionDays === null || row.privacy.retentionDays > max) return false;
+    }
     if (state.region && row.region.code !== state.region) return false;
     if (state.ctx && (row.context || 0) < Number(state.ctx) * 1000) return false;
-    if (state.cap === 'tools' && !row.capabilities.tools) return false;
-    if (state.cap === 'reasoning' && !row.capabilities.reasoning) return false;
-    if (state.cap === 'open' && !row.openWeights) return false;
-    if (state.cap === 'vision' && !row.modalities.input.some(value => /^image\//.test(value))) return false;
     if (state.q) {
-      const haystack = [row.name, row.creator, row.id, row.canonicalId, row.family, row.description,
-        row.region && row.region.code, row.region && row.region.label]
-        .filter(Boolean).join(' ').toLowerCase();
-      if (!haystack.includes(state.q.toLowerCase())) return false;
+      const q = state.q.toLowerCase();
+      // Exact keywords: as substrings "ow" would match "knowledge" and
+      // "new" is too common a word to be useful.
+      if (q === 'ow') {
+        if (!row.openWeights) return false;
+      } else if (q === 'new') {
+        if (!row.new) return false;
+      } else {
+        const haystack = [row.name, row.creator, row.id, row.canonicalId, row.family, row.description,
+          row.region && row.region.code, row.region && row.region.label,
+          row.openWeights ? 'open weights' : '']
+          .filter(Boolean).join(' ').toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
     }
     return true;
   }
@@ -354,11 +354,20 @@
   // Table rendering
   // -------------------------------------------------------------------------
 
+  // The globe marks region gates that require the Global setting (China).
+  // No space: globe + flag have the same advance width as the two default flags.
+  function regionFlags(region) {
+    return region.code === 'CN' ? '🌐' + region.flags : region.flags;
+  }
+
   function regionChip(row) {
     const region = row.region;
     if (!region) return '';
     const label = region.label + ' allowed regions' + (region.globalRequired ? '; requires Global opt-in' : '');
-    return `<span class="tag tag-regionflag" role="img" aria-label="${escapeHtml(label)}" title="${escapeHtml(region.title || region.label)}">${escapeHtml(region.flags)}</span>`;
+    const flags = region.code === 'CN'
+      ? '<span class="region-globe" aria-hidden="true">🌐</span>' + escapeHtml(region.flags)
+      : escapeHtml(region.flags);
+    return `<span class="tag tag-regionflag" role="img" aria-label="${escapeHtml(label)}" title="${escapeHtml(region.title || region.label)}">${flags}</span>`;
   }
 
   function chips(row) {
@@ -406,15 +415,27 @@
     return '<span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span>';
   }
 
+  // Committed snapshots still carry the docs wording ("0 days", "Not ZDR");
+  // present them as "ZDR" / "No ZDR". OpenCode defines "0 days" as ZDR:
+  // requests are not stored or used for training.
+  function displayRetentionLabel(privacy) {
+    if (privacy.retentionLabel === 'Not ZDR') return 'No ZDR';
+    if (privacy.retentionLabel === '0 days') return 'ZDR';
+    return privacy.retentionLabel;
+  }
+
   function retentionCell(row) {
     const privacy = row.privacy;
     if (privacy.retentionDays === 0) {
-      return '<span class="flag flag-ok" title="Zero data retention">0 days</span>';
+      return '<span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span>';
     }
     if (privacy.retentionDays !== null) {
-      return `<span class="flag flag-warn" title="${escapeHtml(privacy.retentionRaw || privacy.retentionDays + ' days')}">${privacy.retentionDays} days</span>`;
+      // Fade from orange at 30 days to red at 90 days; no published period is already red.
+      const days = privacy.retentionDays;
+      const warnShare = Math.round(Math.max(0, Math.min(100, 100 - ((days - 30) / 60) * 100)));
+      return `<span class="flag flag-fade" style="--warn-share:${warnShare}%" title="${escapeHtml(privacy.retentionRaw || days + ' days')}">${days} days</span>`;
     }
-    return '<span class="flag flag-bad" title="Not zero data retention; no period published">Not ZDR</span>';
+    return '<span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span>';
   }
 
   function rowHtml(row) {
@@ -436,8 +457,8 @@
         </div>
       </td>
       <td class="col-region">${regionChip(row)}</td>
-      <td class="col-num col-bar">${quality}</td>
       <td class="col-value col-bar"><div class="value-cell">${value}${valueBar}</div></td>
+      <td class="col-num col-bar">${quality}</td>
       <td class="col-allowance col-bar">${allowanceCell(row)}</td>
       <td class="col-allowance col-monthly">${monthlyCell(row)}</td>
       <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>
@@ -574,18 +595,16 @@
     els.banner.innerHTML = missing.join(' ');
   }
 
-  function renderMeta(rows) {
-    const shownRated = rows.filter(row => row.value !== null).length;
+  function renderMeta() {
     const openCodeTime = escapeHtml(formatTimestamp(DATA.updatedAt));
     const deggoTime = escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt));
-    const freeBit = FREE.length ? ` · ${FREE.length} free excluded from ranking` : '';
-    els.boardMeta.innerHTML = `${rows.length} of ${CHAT.length} paid models (${shownRated} rated${freeBit}) · <span title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode info ${openCodeTime}</span> · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
+    els.boardMeta.innerHTML = `<span title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode info ${openCodeTime}</span> · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
   }
 
   function render() {
     const rows = visibleRows();
     renderTable(rows);
-    renderMeta(rows);
+    renderMeta();
     renderFree();
     renderOther();
     renderBanner();
@@ -726,14 +745,14 @@
     return `
       ${kv([
         ['Trains on your data', privacy.training ? 'Yes (opt-in required)' : 'No'],
-        ['Zero data retention', privacy.zdr ? 'Yes' : 'No (Not ZDR)'],
-        ['Retention period', escapeHtml(privacy.retentionLabel) + (privacy.retentionRaw && privacy.retentionRaw !== privacy.retentionLabel ? ' · docs: ' + escapeHtml(privacy.retentionRaw) : '')],
+        ['Zero data retention', privacy.zdr ? 'Yes' : 'No'],
+        ['Retention period', escapeHtml(displayRetentionLabel(privacy)) + (privacy.retentionRaw && privacy.retentionRaw !== privacy.retentionLabel ? ' · docs: ' + escapeHtml(privacy.retentionRaw) : '')],
         ['Limited regions', privacy.limitedRegions ? 'Yes' : 'No'],
         regionRow
       ])}
       ${gate}${regionGate}${regionNote}
       ${parts.join('')}
-      <p class="note">These are OpenCode's published summary and API flags, not an audit. "Not ZDR" is not the same as training. Verify the provider's terms before sending sensitive data.</p>
+      <p class="note">These are OpenCode's published summary and API flags, not an audit. "No ZDR" is not the same as training. Verify the provider's terms before sending sensitive data.</p>
     `;
   }
 
@@ -759,7 +778,6 @@
         ['Input modalities', escapeHtml(row.modalities.input.join(', ') || '—')],
         ['Output modalities', escapeHtml(row.modalities.output.join(', ') || '—')]
       ])}
-      <p class="note">Call Go at <code>https://opencode.ai/inference/go/...</code> with your Go key. The models endpoint used by this site is public and needs no key.</p>
     `;
   }
 
@@ -848,13 +866,10 @@
     }
 
     els.search.addEventListener('input', () => { state.q = els.search.value.trim(); render(); });
-    els.creator.addEventListener('change', () => { state.creator = els.creator.value; render(); });
-    els.cap.addEventListener('change', () => { state.cap = els.cap.value; render(); });
     els.train.addEventListener('change', () => { state.train = els.train.value; render(); });
     els.ret.addEventListener('change', () => { state.ret = els.ret.value; render(); });
     els.region.addEventListener('change', () => { state.region = els.region.value; render(); });
     els.ctx.addEventListener('change', () => { state.ctx = els.ctx.value; render(); });
-    els.unrated.addEventListener('change', () => { state.unrated = els.unrated.checked; render(); });
     els.reset.addEventListener('click', reset);
     els.theme.addEventListener('click', toggleTheme);
 
@@ -929,10 +944,6 @@
     initTheme();
     renderPlanSwitch();
     renderRegionFilter();
-    els.creator.innerHTML = '<option value="">All</option>' + [...new Set(CHAT_ALL.map(row => row.creator))]
-      .sort((a, b) => a.localeCompare(b))
-      .map(creator => `<option value="${escapeHtml(creator)}">${escapeHtml(creator)}</option>`)
-      .join('');
     setPlanTitles();
     bind();
     render();

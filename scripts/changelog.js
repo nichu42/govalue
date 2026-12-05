@@ -239,7 +239,7 @@ function diffRows(prevRows, nextRows, plans) {
       privacyParts.push(privAfter.zdr ? 'zero data retention (ZDR)' : 'no longer zero retention');
     }
     if ((privBefore.retentionDays ?? null) !== (privAfter.retentionDays ?? null)) {
-      const label = privAfter.retentionLabel || (privAfter.retentionDays === null ? 'Not ZDR' : `${privAfter.retentionDays} days`);
+      const label = privAfter.retentionLabel || (privAfter.retentionDays === null ? 'No ZDR' : privAfter.retentionDays === 0 ? 'ZDR' : `${privAfter.retentionDays} days`);
       privacyParts.push(`retention ${privBefore.retentionLabel || '—'} → ${label}`);
     }
     if (Boolean(privBefore.limitedRegions) !== Boolean(privAfter.limitedRegions)) {

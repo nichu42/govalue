@@ -116,13 +116,13 @@ Training and retention come from two vendor sources that we cross-check:
 
 Display rules:
 
-* `zdr: true` → **0 days**.
+* `zdr: true` → **ZDR** (OpenCode's "0 days": requests are not stored or used for training).
 * `zdr: false` with a documented period → **30 days**, **55 days**, and so on.
-* `zdr: false` with no published period → **Not ZDR**.
+* `zdr: false` with no published period → **No ZDR**.
 * `training: true` → **Yes**, with an opt-in note. Go blocks training endpoints by default; a workspace owner must
   enable *Allow paid endpoints that train on request data* before those models work.
 
-Model-specific caveats live in `config/privacy_notes.json` with the source sentence and URL. "Not ZDR" is not the
+Model-specific caveats live in `config/privacy_notes.json` with the source sentence and URL. "No ZDR" is not the
 same as training, and a retention period is not a promise about backups, subprocessors or legal compulsion.
 
 ## Allowed regions
@@ -212,6 +212,5 @@ OpenCode, deggo or any model provider.
 
 ## Unrated
 
-Some models have no deggo quality score. They are not zero, and they are not hidden by default: they appear with an
-em dash after the rated rows. Use **Hide unrated** to remove them, or sort by allowance to compare them on the
-subscription axis alone.
+Some models have no deggo quality score. They are not zero: they appear with an em dash after the rated rows. Sort by
+allowance to compare them on the subscription axis alone.
