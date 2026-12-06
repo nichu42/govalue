@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261206012850",
+      "date": "2026-12-06T01:28:50.387Z",
+      "events": [
+        {
+          "type": "unlimited",
+          "id": "subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "text": "SubQ Savant 1.4 Free: Go requests now unlimited"
+        }
+      ]
+    },
+    {
       "id": "c20261206004825",
       "date": "2026-12-06T00:48:25.116Z",
       "events": [
@@ -13,5 +25,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06T00:48:25.116Z"
+  "updatedAt": "2026-12-06T01:28:50.387Z"
 }

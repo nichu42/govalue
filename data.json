@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-06T00:48:25.116Z",
+  "updatedAt": "2026-12-06T01:28:50.387Z",
   "catalogHash": "884cc59ebfd46a3d8201e9b9e83b6b5aecc1c886f638b11d9a9152f0b6dc5c88",
   "sources": {
     "catalog": true,
-    "limits": false,
+    "limits": true,
     "deggo": true,
     "docs": true
   },
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-06T00:46:01.130Z"
+    "deggoUpdatedAt": "2026-12-06T01:25:21.516Z"
   },
   "plans": [
     {
@@ -60,7 +60,7 @@
     "ratedChat": 23,
     "free": 3,
     "freeChat": 3,
-    "unlimited": 2,
+    "unlimited": 3,
     "globalRequired": 3
   },
   "rows": [
@@ -4154,7 +4154,7 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false,
+          "unlimited": true,
           "stale": false
         },
         "go-plus": {
@@ -4162,7 +4162,7 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false,
+          "unlimited": true,
           "stale": false
         },
         "go-teams": {
@@ -4170,7 +4170,7 @@
           "est5h": null,
           "estMonth": null,
           "perRequest": null,
-          "unlimited": false,
+          "unlimited": true,
           "stale": false
         }
       },
@@ -4179,7 +4179,7 @@
         "zdr": false,
         "retentionDays": null,
         "retentionLabel": "No ZDR",
-        "retentionRaw": null,
+        "retentionRaw": "Not ZDR",
         "limitedRegions": false,
         "notes": null
       },
