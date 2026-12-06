@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-06T00:17:01.216Z",
-  "catalogHash": "0fbbff0d979d8a9f33e5905d073a2a9011ccb3a02fd762490a51698d9f81009e",
+  "updatedAt": "2026-12-06T00:48:25.116Z",
+  "catalogHash": "884cc59ebfd46a3d8201e9b9e83b6b5aecc1c886f638b11d9a9152f0b6dc5c88",
   "sources": {
     "catalog": true,
-    "limits": true,
+    "limits": false,
     "deggo": true,
     "docs": true
   },
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-06T00:17:00.787Z"
+    "deggoUpdatedAt": "2026-12-06T00:46:01.130Z"
   },
   "plans": [
     {
@@ -54,12 +54,12 @@
   },
   "limitsStaleIds": [],
   "counts": {
-    "models": 37,
-    "chat": 31,
+    "models": 38,
+    "chat": 32,
     "rated": 24,
     "ratedChat": 23,
-    "free": 2,
-    "freeChat": 2,
+    "free": 3,
+    "freeChat": 3,
     "unlimited": 2,
     "globalRequired": 3
   },
@@ -4097,6 +4097,107 @@
       "affordability": 0.7425,
       "api": {
         "protocol": "chat-completions",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
+      }
+    },
+    {
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "creator": "Subq Savant",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+      "family": "subq-savant",
+      "canonicalId": "subquadratic/subq-savant-1.4",
+      "type": "chat",
+      "openWeights": false,
+      "new": true,
+      "free": true,
+      "limitsStale": false,
+      "releaseDate": "2026-12-06",
+      "lastUpdated": "2026-12-06",
+      "knowledge": null,
+      "context": 4194304,
+      "maxOutput": 4194304,
+      "modalities": {
+        "input": [
+          "text",
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "application/pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": true,
+        "reasoning": true,
+        "effort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "structuredOutput": true,
+        "temperature": false
+      },
+      "pricing": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": null,
+        "cacheWriteTiers": null
+      },
+      "multipliers": null,
+      "allowance": {
+        "go": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-plus": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-teams": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": false,
+        "retentionDays": null,
+        "retentionLabel": "No ZDR",
+        "retentionRaw": null,
+        "limitedRegions": false,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": null,
+      "value": null,
+      "blended": 0,
+      "affordability": 1,
+      "api": {
+        "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
       }
     },

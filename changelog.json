@@ -1,4 +1,17 @@
 {
-  "entries": [],
-  "updatedAt": "2026-12-06T00:17:01.216Z"
+  "entries": [
+    {
+      "id": "c20261206004825",
+      "date": "2026-12-06T00:48:25.116Z",
+      "events": [
+        {
+          "type": "added",
+          "id": "subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "text": "SubQ Savant 1.4 Free by Subq Savant joined Go"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-06T00:48:25.116Z"
 }

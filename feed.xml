@@ -5,6 +5,13 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-06T00:17:01.216Z</updated>
+  <updated>2026-12-06T00:48:25.116Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>SubQ Savant 1.4 Free by Subq Savant joined Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261206004825" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261206004825</id>
+      <updated>2026-12-06T00:48:25.116Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 6 Dec 2026, 00:48 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;SubQ Savant 1.4 Free by Subq Savant joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
 </feed>
