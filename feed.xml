@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-07T08:33:49.380Z</updated>
+  <updated>2026-12-07T09:33:03.793Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Hy3 left Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207093303" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261207093303</id>
+      <updated>2026-12-07T09:33:03.793Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 7 Dec 2026, 09:33 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Hy3 left Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Hy4 preview left Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207053233" />

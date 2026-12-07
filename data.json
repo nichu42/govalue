@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T08:33:49.380Z",
-  "catalogHash": "1183d2b84c1e461414b8f5e6f560e852548921dae4664fe0dc9485b2437f1aaa",
+  "updatedAt": "2026-12-07T09:33:03.793Z",
+  "catalogHash": "ad19785cb9979a833ab231d88688c2dc2923544576519cc2f8fd45ed05a7a05f",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-07T08:33:41.190Z"
+    "deggoUpdatedAt": "2026-12-07T09:30:20.799Z"
   },
   "plans": [
     {
@@ -54,8 +54,8 @@
   },
   "limitsStaleIds": [],
   "counts": {
-    "models": 37,
-    "chat": 31,
+    "models": 36,
+    "chat": 30,
     "rated": 24,
     "ratedChat": 23,
     "free": 3,
@@ -1714,110 +1714,6 @@
       "affordability": 0.6661,
       "api": {
         "protocol": "responses",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
-      }
-    },
-    {
-      "id": "hy3",
-      "name": "Hy3",
-      "creator": "Tencent",
-      "description": "Tencent Hy reasoning model for coding, instruction following, and agent tasks",
-      "family": "hy",
-      "canonicalId": "tencent/hy3",
-      "type": "chat",
-      "openWeights": true,
-      "new": false,
-      "free": false,
-      "limitsStale": false,
-      "releaseDate": "2026-07-06",
-      "lastUpdated": "2026-07-06",
-      "knowledge": null,
-      "context": 256000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "tools": true,
-        "reasoning": true,
-        "effort": [
-          "none",
-          "low",
-          "high"
-        ],
-        "structuredOutput": false,
-        "temperature": true
-      },
-      "pricing": {
-        "input": 0.14,
-        "output": 0.58,
-        "cacheRead": 0.035,
-        "cacheWrite": null,
-        "cacheWriteTiers": null
-      },
-      "multipliers": null,
-      "allowance": {
-        "go": {
-          "monthly": 60,
-          "est5h": 4300,
-          "estMonth": 21500,
-          "perRequest": 0.002791,
-          "unlimited": false,
-          "stale": false
-        },
-        "go-plus": {
-          "monthly": 240,
-          "est5h": 17200,
-          "estMonth": 86000,
-          "perRequest": 0.002791,
-          "unlimited": false,
-          "stale": false
-        },
-        "go-teams": {
-          "monthly": 65,
-          "est5h": 4658,
-          "estMonth": 23290,
-          "perRequest": 0.002791,
-          "unlimited": false,
-          "stale": false
-        }
-      },
-      "privacy": {
-        "training": false,
-        "zdr": true,
-        "retentionDays": 0,
-        "retentionLabel": "ZDR",
-        "retentionRaw": "0 days",
-        "limitedRegions": false,
-        "notes": null
-      },
-      "region": {
-        "code": "US/EU",
-        "label": "Europe & United States",
-        "flags": "🇺🇸🇪🇺",
-        "globalRequired": false,
-        "derived": true,
-        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
-        "source": "https://opencode.ai/console/go"
-      },
-      "deggo": {
-        "slug": "hy3",
-        "variant": null,
-        "quality": null,
-        "value": null,
-        "blended": 0.1065,
-        "matchedBy": "slug"
-      },
-      "value": null,
-      "blended": 0.121,
-      "affordability": 0.8831,
-      "api": {
-        "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
       }
     },
