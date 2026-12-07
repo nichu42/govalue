@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-07T15:29:03.925Z</updated>
+  <updated>2026-12-07T16:29:53.274Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Monthly allowance (Step 5): Go $15 → $60; Go Plus $60 → $180; Go Teams $20 → $65</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207162953" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261207162953</id>
+      <updated>2026-12-07T16:29:53.274Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 7 Dec 2026, 16:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Monthly allowance (Step 5): Go $15 → $60; Go Plus $60 → $180; Go Teams $20 → $65&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Hy3 left Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207093303" />

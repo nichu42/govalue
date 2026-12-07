@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261207162953",
+      "date": "2026-12-07T16:29:53.274Z",
+      "events": [
+        {
+          "type": "monthly",
+          "id": "step-5",
+          "name": "Step 5",
+          "text": "Monthly allowance (Step 5): Go $15 → $60; Go Plus $60 → $180; Go Teams $20 → $65"
+        }
+      ]
+    },
+    {
       "id": "c20261207093303",
       "date": "2026-12-07T09:33:03.793Z",
       "events": [
@@ -49,5 +61,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-07T15:29:03.925Z"
+  "updatedAt": "2026-12-07T16:29:53.274Z"
 }
