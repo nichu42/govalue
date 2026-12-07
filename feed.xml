@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-07T04:33:44.425Z</updated>
+  <updated>2026-12-07T05:32:33.696Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Hy4 preview left Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207053233" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261207053233</id>
+      <updated>2026-12-07T05:32:33.696Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 7 Dec 2026, 05:32 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Hy4 preview left Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>SubQ Savant 1.4 Free: Go requests now unlimited</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261206012850" />
