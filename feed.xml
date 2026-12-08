@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-08T17:29:02.904Z</updated>
+  <updated>2026-12-08T18:32:14.982Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Privacy (SubQ Savant 1.4 Free): limited regions apply</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261208183214" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261208183214</id>
+      <updated>2026-12-08T18:32:14.982Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 8 Dec 2026, 18:32 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (SubQ Savant 1.4 Free): limited regions apply&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Monthly allowance (Step 5): Go $15 → $60; Go Plus $60 → $180; Go Teams $20 → $65</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261207162953" />

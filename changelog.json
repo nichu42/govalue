@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261208183214",
+      "date": "2026-12-08T18:32:14.982Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "text": "Privacy (SubQ Savant 1.4 Free): limited regions apply"
+        }
+      ]
+    },
+    {
       "id": "c20261207162953",
       "date": "2026-12-07T16:29:53.274Z",
       "events": [
@@ -61,5 +73,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-08T17:29:02.904Z"
+  "updatedAt": "2026-12-08T18:32:14.982Z"
 }
