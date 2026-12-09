@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-09T05:34:15.655Z",
-  "catalogHash": "05d696f8387b8cd89c659719b7534ff6562e7a71593fc0b17f83e57c3eef7130",
+  "updatedAt": "2026-12-09T06:45:16.848Z",
+  "catalogHash": "fa0fcbefe76ab1824e259cf89f99631f5bf9b68145564136447de84c030c8b8a",
   "sources": {
     "catalog": true,
-    "limits": true,
+    "limits": false,
     "deggo": true,
     "docs": true
   },
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-09T05:31:00.724Z"
+    "deggoUpdatedAt": "2026-12-09T06:40:23.125Z"
   },
   "plans": [
     {
@@ -54,12 +54,12 @@
   },
   "limitsStaleIds": [],
   "counts": {
-    "models": 36,
-    "chat": 30,
+    "models": 37,
+    "chat": 31,
     "rated": 24,
     "ratedChat": 23,
-    "free": 3,
-    "freeChat": 3,
+    "free": 4,
+    "freeChat": 4,
     "unlimited": 3,
     "globalRequired": 3
   },
@@ -3013,6 +3013,112 @@
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
+      }
+    },
+    {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "creator": "Meta",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+      "family": "muse-ember-free",
+      "canonicalId": "meta/muse-ember-1.1",
+      "type": "chat",
+      "openWeights": false,
+      "new": true,
+      "free": true,
+      "limitsStale": false,
+      "releaseDate": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "knowledge": null,
+      "context": 1048576,
+      "maxOutput": 270000,
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp",
+          "video/mp4",
+          "application/pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": true,
+        "reasoning": true,
+        "effort": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "structuredOutput": true,
+        "temperature": true
+      },
+      "pricing": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": null,
+        "cacheWriteTiers": null
+      },
+      "multipliers": null,
+      "allowance": {
+        "go": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-plus": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-teams": {
+          "monthly": null,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": false,
+        "retentionDays": null,
+        "retentionLabel": "No ZDR",
+        "retentionRaw": null,
+        "limitedRegions": true,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": null,
+      "value": null,
+      "blended": 0,
+      "affordability": 1,
+      "api": {
+        "protocol": "responses",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
       }
     },
     {
