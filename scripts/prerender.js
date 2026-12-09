@@ -181,7 +181,10 @@ function freeUsageCell(row) {
   const plan = row.allowance[PLAN];
   const unlimited = Boolean(plan && plan.unlimited);
   const noCap = !plan || plan.monthly === null;
-  if (unlimited && noCap) {
+  // Free promos never carry request estimates: with no monthly cap the usage
+  // is uncapped, even before OpenCode's limits table lists the row. A
+  // published finite estimate still wins when present.
+  if (noCap && (unlimited || row.free)) {
     return '<div class="allow-cell"><span class="num" title="Free — no request cap and no monthly cap on this plan">∞</span></div>';
   }
   const req = plan && plan.est5h !== null ? formatInt(plan.est5h) + ' / 5h' : (unlimited ? '∞' : '—');

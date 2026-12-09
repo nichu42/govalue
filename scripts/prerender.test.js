@@ -134,4 +134,11 @@ describe('prerender injection', () => {
     const withoutFree = prerender(data([row()]), shell()).html;
     assert.match(withoutFree, /id="free-models" aria-labelledby="free-title" hidden/);
   });
+  it('renders uncapped usage for a free model missing from the limits table', () => {
+    const allowance = { monthly: null, est5h: null, estMonth: null, perRequest: null, unlimited: false, stale: false };
+    const free = row({ id: 'f', free: true, allowance: { go: allowance, 'go-plus': allowance, 'go-teams': allowance } });
+    const { html } = prerender(data([free]), shell());
+    assert.match(html, /title="Free — no request cap and no monthly cap on this plan">∞</);
+    assert.doesNotMatch(html, /— · ∞/);
+  });
 });
