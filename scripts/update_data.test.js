@@ -163,6 +163,20 @@ describe('deggoLookup', () => {
     const find = deggoLookup(ambiguous, {});
     assert.equal(find({ id: 'pro' }), null);
   });
+  it('matches identifiers across separator styles', () => {
+    const find = deggoLookup([{ slug: 'qwen3-7-plus' }], {});
+    const hit = find({ id: 'qwen3.7-plus' });
+    assert.equal(hit.entry.slug, 'qwen3-7-plus');
+    assert.equal(hit.matchedBy, 'normalized');
+  });
+  it('keeps exact matches ahead of normalized ones', () => {
+    const find = deggoLookup([{ slug: 'exact-id' }, { slug: 'exact.id' }], {});
+    assert.equal(find({ id: 'exact-id' }).matchedBy, 'slug');
+  });
+  it('rejects normalized collisions instead of guessing', () => {
+    const find = deggoLookup([{ slug: 'ab-x' }, { slug: 'ab.x' }], {});
+    assert.equal(find({ id: 'ab_x' }), null);
+  });
   it('returns null when nothing matches', () => {
     assert.equal(deggoLookup(models, {})({ id: 'nope' }), null);
   });

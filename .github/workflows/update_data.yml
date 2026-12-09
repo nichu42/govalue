@@ -55,6 +55,8 @@ jobs:
           node --check scripts/build_methodology.js
           node --check scripts/prerender.js
           node --check scripts/prerender.test.js
+          node --check scripts/suggest_anchors.js
+          node --check scripts/suggest_anchors.test.js
           node --check scripts/serve.js
 
       - name: Config schema
@@ -70,6 +72,41 @@ jobs:
 
       - name: Build methodology page
         run: node scripts/build_methodology.js
+
+      - name: Suggest deggo mappings
+        # Fuzzy candidates for unrated models. Output goes to a tracking issue
+        # only — it never touches data. Suggester failure (e.g. deggo
+        # unreachable) must not fail the data build.
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! node scripts/suggest_anchors.js > /tmp/mapping.md; then
+            echo "::warning::suggester failed — leaving mapping issue untouched"
+            exit 0
+          fi
+          LABEL="deggo-mapping"
+          gh label create --repo "$REPO" "$LABEL" --description "Chat models waiting for a deggo quality mapping" --color "1d76db" 2>/dev/null || true
+          EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if grep -q '<!-- suggest-anchors:all-rated -->' /tmp/mapping.md; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment --repo "$REPO" "$EXISTING" --body "All chat models are rated — closing."
+              gh issue close --repo "$REPO" "$EXISTING" --reason completed
+            else
+              echo "all rated, no issue open."
+            fi
+          elif [ -z "$EXISTING" ]; then
+            gh issue create --repo "$REPO" --title "Unrated models need deggo anchors" --label "$LABEL" --body-file /tmp/mapping.md
+          else
+            CURRENT=$(gh issue view "$EXISTING" --repo "$REPO" --json body --jq .body)
+            NEW=$(cat /tmp/mapping.md)
+            if [ "$CURRENT" != "$NEW" ]; then
+              gh issue edit "$EXISTING" --repo "$REPO" --body-file /tmp/mapping.md
+            else
+              echo "mapping issue unchanged."
+            fi
+          fi
 
       - name: Commit snapshot
         if: github.event_name != 'pull_request'

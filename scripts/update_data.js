@@ -285,6 +285,15 @@ function deggoLookup(models, anchors) {
   for (const entry of models) {
     if (entry && entry.slug) bySlug.set(String(entry.slug), entry);
   }
+  // Separator-insensitive identifier index: `qwen3.7-plus` and `qwen3-7-plus`
+  // are the same identifier with different punctuation. Distinct slugs that
+  // collapse to one key stay ambiguous and never match.
+  const byNormalized = new Map();
+  for (const slug of bySlug.keys()) {
+    const key = normalizeName(slug);
+    if (byNormalized.has(key)) byNormalized.set(key, null);
+    else byNormalized.set(key, slug);
+  }
   return function find(model) {
     const anchor = anchors[model.id];
     if (anchor && anchor.slug) {
@@ -293,6 +302,8 @@ function deggoLookup(models, anchors) {
     }
     const clean = model.id.toLowerCase();
     if (bySlug.has(clean)) return { entry: bySlug.get(clean), variant: null, matchedBy: 'slug' };
+    const normHit = byNormalized.get(normalizeName(clean));
+    if (normHit) return { entry: bySlug.get(normHit), variant: null, matchedBy: 'normalized' };
     let fallback = null;
     for (const [slug, entry] of bySlug) {
       if (slug.endsWith(clean) || clean.endsWith(slug)) {
@@ -630,12 +641,22 @@ async function main() {
     }
   }
   // New/renamed models with no quality match stay visible but unrated.
+  // Matched-but-scoreless rows (deggo knows the model, no qualityValue yet)
+  // are reported separately: they need no anchor, just deggo's next update.
   const unmatched = [];
+  const unscored = [];
   for (const model of chatModels) {
-    if (!findDeggo(model)) unmatched.push(model.id);
+    const match = findDeggo(model);
+    if (!match) unmatched.push(model.id);
+    else if (!Number.isFinite(match.entry.qualityValue)) {
+      unscored.push(`${model.id} (matched ${match.entry.slug}, awaiting deggo score)`);
+    }
   }
   if (unmatched.length) {
     console.warn(`deggo: ${unmatched.length} chat model(s) with no anchor or fallback match (unrated until mapped): ${unmatched.join(', ')}`);
+  }
+  if (unscored.length) {
+    console.warn(`deggo: ${unscored.length} chat model(s) matched but scoreless (unrated until deggo publishes a score): ${unscored.join(', ')}`);
   }
   // New canonical prefixes fall back to family/Other; surface them for mapping.
   const unknownPrefix = [];

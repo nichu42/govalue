@@ -70,10 +70,13 @@ Matching is deliberate, not fuzzy:
 
 1. `config/deggo_anchors.json` maps a Go model id to a deggo slug and, where deggo stores reasoning effort as separate
    rows, to the variant used. Example: `glm-5.3 → glm-5-3`, variant `Max`.
-2. Fallback: exact clean-id match, then a unique `endsWith` match. Ambiguous matches are rejected.
-3. Every row records how it matched (`anchor`, `slug`, `suffix`), and the modal shows the slug and variant.
+2. Fallback: exact clean-id match, separator-insensitive identifier match (`qwen3.7-plus` is the same
+   identifier as `qwen3-7-plus`), then a unique `endsWith` match. Ambiguous matches are rejected.
+3. Every row records how it matched (`anchor`, `slug`, `normalized`, `suffix`), and the modal shows the slug and variant.
 4. **Unrated is not zero.** A model with no deggo score stays visible with an em dash, sorts last, and can be hidden
    with one checkbox. Nothing is imputed.
+5. **Fuzzy candidates never go live on their own.** A suggester lists similar deggo rows in the `deggo-mapping`
+   tracking issue; a human verifies the release is the same one and picks the variant before adding an anchor.
 
 {{coverage}}
 

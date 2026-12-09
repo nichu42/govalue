@@ -62,6 +62,8 @@ jobs:
           node --check scripts/build_methodology.js
           node --check scripts/prerender.js
           node --check scripts/prerender.test.js
+          node --check scripts/suggest_anchors.js
+          node --check scripts/suggest_anchors.test.js
           node --check scripts/serve.js
 
       - name: Config schema
