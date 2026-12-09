@@ -76,6 +76,10 @@
     "slug": "minimax-m3-1-flash",
     "variant": null
   },
+  "muse-ember-1.1-free": {
+    "slug": "aa-77d3633a-0341-4326-965b-6dd3fc23cb55",
+    "variant": "Max"
+  },
   "muse-spark-1.3-contributor": {
     "slug": "muse-spark-1-3-xhigh",
     "variant": "Xhigh"
