@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:57:06.511Z",
+  "updatedAt": "2026-12-09T10:16:17.252Z",
   "catalogHash": "fa0fcbefe76ab1824e259cf89f99631f5bf9b68145564136447de84c030c8b8a",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-09T09:50:21.522Z"
+    "deggoUpdatedAt": "2026-12-09T10:11:01.396Z"
   },
   "plans": [
     {
@@ -3546,7 +3546,14 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": null,
+      "deggo": {
+        "slug": "qwen3-7-plus",
+        "variant": null,
+        "quality": null,
+        "value": null,
+        "blended": 0.296,
+        "matchedBy": "normalized"
+      },
       "value": null,
       "blended": 0.3058,
       "affordability": 0.8053,
