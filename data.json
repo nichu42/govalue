@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T11:32:39.065Z",
+  "updatedAt": "2026-12-09T11:43:46.227Z",
   "catalogHash": "fa0fcbefe76ab1824e259cf89f99631f5bf9b68145564136447de84c030c8b8a",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-09T11:31:01.333Z"
+    "deggoUpdatedAt": "2026-12-09T11:39:04.116Z"
   },
   "plans": [
     {
@@ -56,8 +56,8 @@
   "counts": {
     "models": 37,
     "chat": 31,
-    "rated": 25,
-    "ratedChat": 23,
+    "rated": 26,
+    "ratedChat": 24,
     "free": 4,
     "freeChat": 4,
     "unlimited": 3,
@@ -2898,8 +2898,15 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": null,
-      "value": null,
+      "deggo": {
+        "slug": "aa-016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "variant": "Max",
+        "quality": 52.4,
+        "value": 39.9,
+        "blended": 0.5050000000000001,
+        "matchedBy": "anchor"
+      },
+      "value": 39.3,
       "blended": 0.562,
       "affordability": 0.7502,
       "api": {
@@ -3230,7 +3237,14 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": null,
+      "deggo": {
+        "slug": "muse-spark-1-2",
+        "variant": null,
+        "quality": null,
+        "value": null,
+        "blended": null,
+        "matchedBy": "anchor"
+      },
       "value": null,
       "blended": 0.0484,
       "affordability": 0.9398,
