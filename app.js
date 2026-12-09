@@ -35,6 +35,7 @@
     ret: '',
     region: '',
     ctx: '',
+    input: '',
     sort: 'value',
     dir: 'desc',
     otherSort: 'name',
@@ -48,6 +49,7 @@
     ret: document.getElementById('filter-ret'),
     region: document.getElementById('filter-region'),
     ctx: document.getElementById('filter-ctx'),
+    input: document.getElementById('filter-input'),
     reset: document.getElementById('reset'),
     rows: document.getElementById('model-rows'),
     freeSection: document.getElementById('free-models'),
@@ -160,6 +162,7 @@
     if (['zdr', 'le30', 'le60', 'le90'].includes(params.get('ret'))) next.ret = params.get('ret');
     if (params.has('region')) next.region = params.get('region');
     if (params.has('ctx')) next.ctx = params.get('ctx');
+    if (['image', 'pdf', 'video', 'audio'].includes(params.get('in'))) next.input = params.get('in');
     if (params.has('sort')) next.sort = params.get('sort');
     if (params.has('dir')) next.dir = params.get('dir') === 'asc' ? 'asc' : 'desc';
     if (params.has('osort')) next.otherSort = params.get('osort');
@@ -177,6 +180,7 @@
     if (state.ret) params.set('ret', state.ret);
     if (state.region) params.set('region', state.region);
     if (state.ctx) params.set('ctx', state.ctx);
+    if (state.input) params.set('in', state.input);
     if (state.sort !== DEFAULTS.sort) params.set('sort', state.sort);
     if (state.dir !== DEFAULTS.dir) params.set('dir', state.dir);
     if (state.otherSort !== DEFAULTS.otherSort) params.set('osort', state.otherSort);
@@ -236,6 +240,7 @@
     els.ret.value = state.ret;
     els.region.value = state.region;
     els.ctx.value = state.ctx;
+    els.input.value = state.input;
     document.querySelectorAll('.plan-switch button').forEach(button => {
       button.classList.toggle('is-active', button.dataset.plan === state.plan);
     });
@@ -255,6 +260,13 @@
     }
     if (state.region && row.region.code !== state.region) return false;
     if (state.ctx && (row.context || 0) < Number(state.ctx) * 1000) return false;
+    if (state.input) {
+      const inputs = (row.modalities && row.modalities.input) || [];
+      if (state.input === 'image' && !inputs.some(m => m.startsWith('image/'))) return false;
+      if (state.input === 'pdf' && !inputs.includes('application/pdf')) return false;
+      if (state.input === 'video' && !inputs.some(m => m.startsWith('video/'))) return false;
+      if (state.input === 'audio' && !inputs.some(m => m.startsWith('audio/'))) return false;
+    }
     if (state.q) {
       const q = state.q.toLowerCase();
       // Exact keywords: as substrings "ow" would match "knowledge" and
@@ -870,6 +882,7 @@
     els.ret.addEventListener('change', () => { state.ret = els.ret.value; render(); });
     els.region.addEventListener('change', () => { state.region = els.region.value; render(); });
     els.ctx.addEventListener('change', () => { state.ctx = els.ctx.value; render(); });
+    els.input.addEventListener('change', () => { state.input = els.input.value; render(); });
     els.reset.addEventListener('click', reset);
     els.theme.addEventListener('click', toggleTheme);
 
