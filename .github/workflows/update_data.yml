@@ -88,6 +88,11 @@ jobs:
           fi
           LABEL="deggo-mapping"
           gh label create --repo "$REPO" "$LABEL" --description "Chat models waiting for a deggo quality mapping" --color "1d76db" 2>/dev/null || true
+          # The suggester stamps a fresh timestamp every run, so strip it before
+          # comparing — otherwise every run looks "changed" and the open issue
+          # gets edited (and closed ones recreated) even when the model list is
+          # identical.
+          normalize() { sed -E 's/on [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.Z+-]+/on TIMESTAMP/'; }
           EXISTING=$(gh issue list --repo "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
           if grep -q '<!-- suggest-anchors:all-rated -->' /tmp/mapping.md; then
             if [ -n "$EXISTING" ]; then
@@ -96,16 +101,28 @@ jobs:
             else
               echo "all rated, no issue open."
             fi
-          elif [ -z "$EXISTING" ]; then
-            gh issue create --repo "$REPO" --title "Unrated models need deggo anchors" --label "$LABEL" --body-file /tmp/mapping.md
-          else
-            CURRENT=$(gh issue view "$EXISTING" --repo "$REPO" --json body --jq .body)
-            NEW=$(cat /tmp/mapping.md)
-            if [ "$CURRENT" != "$NEW" ]; then
+          elif [ -n "$EXISTING" ]; then
+            CURRENT=$(gh issue view "$EXISTING" --repo "$REPO" --json body --jq .body | normalize)
+            NEW_NORM=$(normalize < /tmp/mapping.md)
+            if [ "$CURRENT" != "$NEW_NORM" ]; then
               gh issue edit "$EXISTING" --repo "$REPO" --body-file /tmp/mapping.md
             else
               echo "mapping issue unchanged."
             fi
+          else
+            # No open issue. A human may have closed the last one as acknowledged
+            # (e.g. "stays unrated until deggo lists it"). Don't recreate an
+            # identical issue — only open when the model set actually changed.
+            CLOSED=$(gh issue list --repo "$REPO" --label "$LABEL" --state closed --limit 10 --json number,createdAt --jq 'sort_by(.createdAt) | reverse | .[0].number // empty')
+            if [ -n "$CLOSED" ]; then
+              CLOSED_BODY=$(gh issue view "$CLOSED" --repo "$REPO" --json body --jq .body | normalize)
+              NEW_NORM=$(normalize < /tmp/mapping.md)
+              if [ "$CLOSED_BODY" = "$NEW_NORM" ]; then
+                echo "mapping unchanged since closed #$CLOSED; not recreating."
+                exit 0
+              fi
+            fi
+            gh issue create --repo "$REPO" --title "Unrated models need deggo anchors" --label "$LABEL" --body-file /tmp/mapping.md
           fi
 
       - name: Commit snapshot
