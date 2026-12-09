@@ -12,6 +12,7 @@ const {
   normalizePlanKey,
   parseLabeledValues,
   parseConsole,
+  isFreeModel,
   validateLimits,
   guardAgainstDrift,
   deggoLookup,
@@ -91,7 +92,11 @@ describe('parseConsole', () => {
 });
 
 describe('validateLimits', () => {
-  const model = id => ({ id, go: { monthly_usage: { go: 100, 'go-plus': 200, 'go-teams': 105 } } });
+  const model = (id, free = false) => ({
+    id,
+    go: { monthly_usage: { go: 100, 'go-plus': 200, 'go-teams': 105 } },
+    ...(free ? { cost: { text: { input: { price: 0 }, output: { price: 0 } } } } : {})
+  });
   it('flags monthly mismatch and unknown rows', () => {
     const scraped = new Map([['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }]]);
     const issues = validateLimits([model('a'), model('b')], scraped);
@@ -103,6 +108,24 @@ describe('validateLimits', () => {
     // teamsMonthly 0 vs API 105: with the empty-means-null fix this input
     // cannot occur from the parser, but a real zero must still be caught.
     assert.ok(validateLimits([model('a')], scraped).some(i => i.includes('Teams')));
+  });
+  it('tolerates a missing free row (no estimates by design)', () => {
+    const scraped = new Map([['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }]]);
+    assert.deepEqual(validateLimits([model('a'), model('f', true)], scraped), []);
+  });
+  it('accepts scraped free rows but still rejects unknown ids', () => {
+    const scraped = new Map([
+      ['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }],
+      ['f', { go: null, plus: null, teams: null, goMonthly: null, plusMonthly: null, teamsMonthly: null, unlimited: true }]
+    ]);
+    assert.deepEqual(validateLimits([model('a'), model('f', true)], scraped), []);
+    const withUnknown = new Map([...scraped,
+      ['zzz', { go: 1, plus: 2, teams: null, goMonthly: 1, plusMonthly: 2, teamsMonthly: null }]]);
+    assert.ok(validateLimits([model('a'), model('f', true)], withUnknown).some(i => i.includes('unknown row zzz')));
+  });
+  it('detects $0 list price as free', () => {
+    assert.equal(isFreeModel(model('f', true)), true);
+    assert.equal(isFreeModel(model('a')), false);
   });
 });
 

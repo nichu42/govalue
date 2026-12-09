@@ -165,17 +165,29 @@ function checkRatio(id, label, reqA, reqB, priceA, priceB) {
   return null;
 }
 
+// Free promo models ($0 list price for input and output) never carry request
+// estimates, so the console limits table may lag behind the catalog for them
+// — or omit them — without invalidating the scrape. Only paid rows are
+// required; unknown ids are still always rejected.
+function isFreeModel(model) {
+  const input = model.cost && model.cost.text && model.cost.text.input
+    ? model.cost.text.input.price
+    : null;
+  const output = model.cost && model.cost.text && model.cost.text.output
+    ? model.cost.text.output.price
+    : null;
+  return input === 0 && output === 0;
+}
+
 function validateLimits(chatModels, scraped) {
   const issues = [];
-  const expected = new Set(chatModels.map(m => m.id));
-  if (scraped.size !== expected.size) {
-    issues.push(`row count ${scraped.size} != catalog chat count ${expected.size}`);
-  }
+  const expected = new Set(chatModels.filter(m => !isFreeModel(m)).map(m => m.id));
+  const known = new Set(chatModels.map(m => m.id));
   for (const id of expected) {
     if (!scraped.has(id)) issues.push(`missing row ${id}`);
   }
   for (const id of scraped.keys()) {
-    if (!expected.has(id)) issues.push(`unknown row ${id}`);
+    if (!known.has(id)) issues.push(`unknown row ${id}`);
   }
   for (const model of chatModels) {
     const s = scraped.get(model.id);
@@ -728,6 +740,7 @@ module.exports = {
   normalizePlanKey,
   parseLabeledValues,
   parseConsole,
+  isFreeModel,
   validateLimits,
   guardAgainstDrift,
   deggoLookup,

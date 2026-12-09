@@ -97,8 +97,9 @@ requestsMonth  = estRequests5h × 5
 server-rendered table at <https://opencode.ai/console/go#limits>. The scraper reads each row's `data-model`
 (or `data-id`) attribute and its typed allowance cells (`data-allowance-type="requests|usage"`), parsing each
 cell as generic `Plan: value` pairs so a new plan column is picked up instead of breaking the parse. It then
-validates the result against the API: row count, id set, monthly limits, and the Go Plus ÷ Go ratio must all
-agree. A drift guard compares per-request cost with the previous snapshot; if more than half the rows move
+validates the result against the API: every paid chat model must have a row, scraped ids must all exist in the
+catalog, monthly limits, and the Go Plus ÷ Go ratio must all agree. Free ($0) models never carry estimates, so a
+console table that lags behind the catalog for them does not fail the build. A drift guard compares per-request cost with the previous snapshot; if more than half the rows move
 outside 0.5×–2×, the scrape is treated as bad. In both cases the build keeps going: rows the scrape missed are
 backfilled per model from the previous snapshot's estimates (recombined with the fresh monthly limits) and the
 banner names how many models show last-good numbers.
