@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261209232917",
+      "date": "2026-12-09T23:29:17.360Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "muse-ember-1.1-free",
+          "name": "Muse Ember 1.1 Free",
+          "text": "Privacy (Muse Ember 1.1 Free): retention No ZDR → 30 days"
+        }
+      ]
+    },
+    {
       "id": "c20261209064516",
       "date": "2026-12-09T06:45:16.848Z",
       "events": [
@@ -85,5 +97,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-09T22:29:13.379Z"
+  "updatedAt": "2026-12-09T23:29:17.360Z"
 }
