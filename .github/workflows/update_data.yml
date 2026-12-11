@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: update-go-data
@@ -125,18 +126,19 @@ jobs:
             gh issue create --repo "$REPO" --title "Unrated models need deggo anchors" --label "$LABEL" --body-file /tmp/mapping.md
           fi
 
-      - name: Commit snapshot
+      - name: Commit snapshot (App bypass or PR fallback)
         if: github.event_name != 'pull_request'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js data.json methodology.html changelog.json changelog.html feed.xml index.html sitemap.xml
-          if git diff --cached --quiet; then
-            echo "No data changes."
-          else
-            git commit -m "Auto-update Go model data"
-            git push
-          fi
+        uses: nichu42/shared-workflows/actions/auto-commit@v2
+        with:
+          paths: data.js data.json methodology.html changelog.json changelog.html feed.xml index.html sitemap.xml
+          commit-message: Auto-update Go model data
+          update-branch: auto-update/go-data
+          pr-title: Auto-update Go model data
+          pr-body: Automated Go data refresh (main is protected — App bypass missing or failed, so this PR fallback carries the snapshot).
+          pr-label: auto-update
+          app-id: ${{ vars.APP_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
   report-failure:
     # Auto-open (or comment on) an issue when the refresh fails hard, so a
