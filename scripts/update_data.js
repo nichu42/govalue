@@ -48,6 +48,29 @@ function round1(value) {
   return Math.round(value * 10) / 10;
 }
 
+// Text content of a <td> cell. The docs table is trusted build-time input and
+// the extracted text is escaped with escapeHtml() at render, but strip tags
+// with a character scanner (not a /<[^>]+>/g replace) so a nested or
+// unterminated "<script" cannot survive the strip.
+function stripTags(html) {
+  const s = String(html || '');
+  let out = '';
+  let inTag = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '<') {
+      inTag = true;
+      continue;
+    }
+    if (c === '>') {
+      inTag = false;
+      continue;
+    }
+    if (!inTag) out += c;
+  }
+  return out;
+}
+
 function parseNumberCell(text) {
   const raw = String(text || '').trim();
   if (!raw) return { value: null, unlimited: false };
@@ -326,8 +349,8 @@ function parseRetention(html) {
   const slice = html.slice(start, end > 0 ? end : undefined);
   const out = new Map();
   for (const row of slice.matchAll(/<tr[^>]*>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi)) {
-    const name = row[1].replace(/<[^>]+>/g, '').trim();
-    const value = row[2].replace(/<[^>]+>/g, '').trim();
+    const name = stripTags(row[1]).trim();
+    const value = stripTags(row[2]).trim();
     if (!name) continue;
     const days = value.match(/(\d+)\s*days?/i);
     out.set(normalizeName(name), {
@@ -768,5 +791,6 @@ module.exports = {
   parseRetention,
   retentionFor,
   normalizeName,
-  round1
+  round1,
+  stripTags
 };

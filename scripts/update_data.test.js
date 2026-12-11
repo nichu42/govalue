@@ -19,7 +19,8 @@ const {
   parseRetention,
   retentionFor,
   normalizeName,
-  round1
+  round1,
+  stripTags
 } = require('./update_data');
 const { fingerprintCatalog } = require('./catalog');
 
@@ -200,6 +201,15 @@ describe('retention docs', () => {
     const hit = retentionFor({ name: 'DeepSeek V4 Pro 1017' }, map);
     assert.equal(hit.days, 0);
     assert.equal(retentionFor({ name: 'Unknown' }, map), null);
+  });
+  it('strips nested markup without leaving angle brackets', () => {
+    assert.equal(stripTags('<b>30 <i>days</i></b>'), '30 days');
+    assert.equal(stripTags('<<script>script>30 days').includes('<'), false);
+    assert.equal(stripTags('<<script>script>30 days').includes('>'), false);
+  });
+  it('drops an unterminated tag instead of keeping "<script"', () => {
+    assert.equal(stripTags('<script src=x').includes('<'), false);
+    assert.equal(stripTags('<script src=x 30 days').trim(), '');
   });
 });
 
