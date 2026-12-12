@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261212103045",
+      "date": "2026-12-12T10:30:45.836Z",
+      "events": [
+        {
+          "type": "removed",
+          "id": "deepseek-v4.1-flash-fast",
+          "name": "DeepSeek V4.1 Flash Fast",
+          "text": "DeepSeek V4.1 Flash Fast left Go"
+        }
+      ]
+    },
+    {
       "id": "c20261212033633",
       "date": "2026-12-12T03:36:33.339Z",
       "events": [
@@ -109,5 +121,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-12T09:32:28.151Z"
+  "updatedAt": "2026-12-12T10:30:45.836Z"
 }

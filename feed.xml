@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-12T09:32:28.151Z</updated>
+  <updated>2026-12-12T10:30:45.836Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>DeepSeek V4.1 Flash Fast left Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261212103045" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261212103045</id>
+      <updated>2026-12-12T10:30:45.836Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 12 Dec 2026, 10:30 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;DeepSeek V4.1 Flash Fast left Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>DeepSeek V4.1 Flash Fast by DeepSeek joined Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261212033633" />
