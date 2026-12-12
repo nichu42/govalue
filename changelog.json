@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261212033633",
+      "date": "2026-12-12T03:36:33.339Z",
+      "events": [
+        {
+          "type": "added",
+          "id": "deepseek-v4.1-flash-fast",
+          "name": "DeepSeek V4.1 Flash Fast",
+          "text": "DeepSeek V4.1 Flash Fast by DeepSeek joined Go"
+        }
+      ]
+    },
+    {
       "id": "c20261209232917",
       "date": "2026-12-09T23:29:17.360Z",
       "events": [
@@ -97,5 +109,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-12T02:36:09.319Z"
+  "updatedAt": "2026-12-12T03:36:33.339Z"
 }

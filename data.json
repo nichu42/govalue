@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-12T02:36:09.319Z",
-  "catalogHash": "697c9c2380fd37a3dc6999060b994458cabc021a1ba2df40d5f9c61e19ffa43e",
+  "updatedAt": "2026-12-12T03:36:33.339Z",
+  "catalogHash": "4b271b211a80d693df66072415be9b7dba8729dda1d3f2b6712933b533cf0c48",
   "sources": {
     "catalog": true,
-    "limits": false,
+    "limits": true,
     "deggo": true,
     "docs": true
   },
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-12T02:35:59.207Z"
+    "deggoUpdatedAt": "2026-12-12T03:36:21.829Z"
   },
   "plans": [
     {
@@ -54,8 +54,8 @@
   },
   "limitsStaleIds": [],
   "counts": {
-    "models": 37,
-    "chat": 31,
+    "models": 38,
+    "chat": 32,
     "rated": 26,
     "ratedChat": 24,
     "free": 4,
@@ -594,6 +594,152 @@
       "value": 37.1,
       "blended": 0.1027,
       "affordability": 0.8951,
+      "api": {
+        "protocol": "chat-completions",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash Fast",
+      "creator": "DeepSeek",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+      "family": "deepseek-flash",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1017",
+      "type": "chat",
+      "openWeights": true,
+      "new": true,
+      "free": false,
+      "limitsStale": false,
+      "releaseDate": "2026-12-12",
+      "lastUpdated": "2026-12-12",
+      "knowledge": "2025-05",
+      "context": 1000000,
+      "maxOutput": 384000,
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": true,
+        "reasoning": true,
+        "effort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "structuredOutput": true,
+        "temperature": true
+      },
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "cacheWriteTiers": null
+      },
+      "multipliers": [
+        {
+          "when": {
+            "utc_days": {
+              "in": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri"
+              ]
+            },
+            "any": [
+              {
+                "all": [
+                  {
+                    "utc_hours": {
+                      "gte": "01:00"
+                    }
+                  },
+                  {
+                    "utc_hours": {
+                      "lt": "04:00"
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "utc_hours": {
+                      "gte": "06:00"
+                    }
+                  },
+                  {
+                    "utc_hours": {
+                      "lt": "10:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "factor": 2
+        }
+      ],
+      "allowance": {
+        "go": {
+          "monthly": 20,
+          "est5h": 4330,
+          "estMonth": 21650,
+          "perRequest": 0.000924,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-plus": {
+          "monthly": 80,
+          "est5h": 17320,
+          "estMonth": 86600,
+          "perRequest": 0.000924,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-teams": {
+          "monthly": 25,
+          "est5h": 5413,
+          "estMonth": 27065,
+          "perRequest": 0.000924,
+          "unlimited": false,
+          "stale": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": true,
+        "retentionDays": 0,
+        "retentionLabel": "ZDR",
+        "retentionRaw": "0 days",
+        "limitedRegions": false,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": null,
+      "value": null,
+      "blended": 0.2053,
+      "affordability": 0.8404,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"

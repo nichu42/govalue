@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-12T02:36:09.319Z</updated>
+  <updated>2026-12-12T03:36:33.339Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>DeepSeek V4.1 Flash Fast by DeepSeek joined Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261212033633" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261212033633</id>
+      <updated>2026-12-12T03:36:33.339Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 12 Dec 2026, 03:36 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;DeepSeek V4.1 Flash Fast by DeepSeek joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Privacy (Muse Ember 1.1 Free): retention No ZDR → 30 days</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261209232917" />
