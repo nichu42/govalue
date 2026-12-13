@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "id": "c20261213172956",
+      "date": "2026-12-13T17:29:56.243Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "gpt-6-luna-decision",
+          "name": "GPT-6 Luna Decision",
+          "text": "Privacy (GPT-6 Luna Decision): limited regions apply"
+        },
+        {
+          "type": "privacy",
+          "id": "text-embedding-3-small",
+          "name": "text-embedding-3-small",
+          "text": "Privacy (text-embedding-3-small): limited regions apply"
+        }
+      ]
+    },
+    {
       "id": "c20261212103045",
       "date": "2026-12-12T10:30:45.836Z",
       "events": [
@@ -121,5 +139,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-13T16:32:33.598Z"
+  "updatedAt": "2026-12-13T17:29:56.243Z"
 }

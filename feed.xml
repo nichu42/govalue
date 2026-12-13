@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-13T16:32:33.598Z</updated>
+  <updated>2026-12-13T17:29:56.243Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>2 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261213172956" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261213172956</id>
+      <updated>2026-12-13T17:29:56.243Z</updated>
+      <content type="html">&lt;p&gt;2 changes detected 13 Dec 2026, 17:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (GPT-6 Luna Decision): limited regions apply&lt;/li&gt;&lt;li&gt;Privacy (text-embedding-3-small): limited regions apply&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>DeepSeek V4.1 Flash Fast left Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261212103045" />
