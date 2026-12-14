@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-14T02:37:56.272Z</updated>
+  <updated>2026-12-14T06:57:53.421Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>15 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214065753" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261214065753</id>
+      <updated>2026-12-14T06:57:53.421Z</updated>
+      <content type="html">&lt;p&gt;15 changes detected 14 Dec 2026, 06:57 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (DeepSeek V4 Pro): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (DeepSeek V4.1 Flash 1017): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (Gemini 4 Argon): now trains on your data (opt-in)&lt;/li&gt;&lt;li&gt;Privacy (Gemini Decision 1): now trains on your data (opt-in)&lt;/li&gt;&lt;li&gt;Privacy (Gemini Embedding 2): now trains on your data (opt-in)&lt;/li&gt;&lt;li&gt;Privacy (GLM-5.3): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (GLM-5.3-Flash): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (GLM-5.4): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (Hy4): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (Hy4 flash): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (Kimi K3.1 Pro): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (MiniMax M3.1 Flash): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (MiniMax M4): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (MiniMax-M3): no longer zero retention&lt;/li&gt;&lt;li&gt;Privacy (Muse Ember 1.1 Free): now trains on your data (opt-in)&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>2 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261213172956" />
