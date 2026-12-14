@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-14T06:57:53.421Z</updated>
+  <updated>2026-12-14T11:33:43.456Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>6 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214113343" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261214113343</id>
+      <updated>2026-12-14T11:33:43.456Z</updated>
+      <content type="html">&lt;p&gt;6 changes detected 14 Dec 2026, 11:33 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (Gemini 4 Argon): no longer trains on your data&lt;/li&gt;&lt;li&gt;Privacy (Gemini Decision 1): no longer trains on your data&lt;/li&gt;&lt;li&gt;Privacy (Gemini Embedding 2): no longer trains on your data&lt;/li&gt;&lt;li&gt;Privacy (Muse Ember 1.1 Free): no longer trains on your data&lt;/li&gt;&lt;li&gt;Privacy (Muse Spark 1.2 Contributor): no longer trains on your data&lt;/li&gt;&lt;li&gt;Privacy (Muse Spark 1.3 Contributor): no longer trains on your data&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>15 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214065753" />

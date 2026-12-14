@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T06:57:53.421Z",
-  "catalogHash": "8a19e04638ad6d18345866cf30c1faaec73071828b66f886710e55e5d5828f1d",
+  "updatedAt": "2026-12-14T11:33:43.456Z",
+  "catalogHash": "6ad030e8b14c95e7d716017b07ede843e45491923208f23752c8c3874af2b081",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -698,7 +698,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": 55,
         "retentionLabel": "55 days",
@@ -831,7 +831,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": null,
         "retentionLabel": "No ZDR",
@@ -924,7 +924,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": null,
         "retentionLabel": "No ZDR",
@@ -3102,7 +3102,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": 30,
         "retentionLabel": "30 days",
@@ -3216,7 +3216,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": null,
         "retentionLabel": "No ZDR",
@@ -3334,7 +3334,7 @@
         }
       },
       "privacy": {
-        "training": true,
+        "training": false,
         "zdr": false,
         "retentionDays": null,
         "retentionLabel": "No ZDR",
