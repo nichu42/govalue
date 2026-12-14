@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261214163349",
+      "date": "2026-12-14T16:33:49.887Z",
+      "events": [
+        {
+          "type": "renamed",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "“DeepSeek V4.1 Flash 1017” renamed to “DeepSeek V4.1 Flash 1214”"
+        }
+      ]
+    },
+    {
       "id": "c20261214120220",
       "date": "2026-12-14T12:02:20.218Z",
       "events": [
@@ -361,5 +373,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-14T12:35:04.947Z"
+  "updatedAt": "2026-12-14T16:33:49.887Z"
 }
