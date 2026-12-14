@@ -194,6 +194,9 @@ The scoring versions are read from deggo's `scoring` metadata at build time and 
 Every refresh diffs the new snapshot against the previous one. Added and removed models, renames, token-price
 changes, monthly-allowance changes, free flips, and changes to training, retention, region gates and context windows
 become one digest entry on the [changelog page](./changelog.html), newest first, with 90 days of history kept.
+When the API flags and the docs disagree, the onset and resolution of the contradiction get their own entries;
+open contradictions are listed once as a correction entry — history is never rewritten, so feed entry ids stay
+stable.
 Scraped request estimates and deggo scores are excluded by design: estimates jitter between scrapes and score
 rescales land in batches, so neither would make a trustworthy per-model feed.
 

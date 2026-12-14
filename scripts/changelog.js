@@ -7,6 +7,7 @@
 // Scope (major changes only, by design): model added / removed / renamed,
 // token price changes, monthly allowance changes, free flips, unlimited flips,
 // privacy changes (training, ZDR, retention, limited regions, caveats),
+// API-vs-docs contradictions (onset and resolution, for retention and training),
 // region-gate changes and context / max-output changes. Deliberately ignored:
 // scraped est-requests (jittery), deggo scores (separate source, batched
 // rescores would flood the feed), descriptions and other display metadata.
@@ -100,6 +101,20 @@ function samePrice(a, b) {
 function sameMonthly(a, b) {
   const norm = v => (v === null || v === undefined ? null : Math.round(v * 100));
   return norm(a) === norm(b);
+}
+
+// Contradiction predicates — the same rules as the board badges in app.js
+// (retentionCell fails closed on !zdr + docs "0 days"; trainCell on a training
+// caveat + training=false). Flag flips are reported as privacy events above;
+// the onset/resolution of the disagreement itself gets its own event below.
+function retentionConflicted(row) {
+  const privacy = (row || {}).privacy || {};
+  return !privacy.zdr && privacy.retentionDays === 0;
+}
+
+function trainingConflicted(row) {
+  const privacy = (row || {}).privacy || {};
+  return !privacy.training && Boolean(privacy.notes && privacy.notes.training);
 }
 
 // ---------------------------------------------------------------------------
@@ -252,6 +267,26 @@ function diffRows(prevRows, nextRows, plans) {
       events.push({ type: 'privacy', id: row.id, name, text: `Privacy (${name}): ${privacyParts.join('; ')}` });
     }
 
+    const conflictParts = [];
+    const hadRetConflict = retentionConflicted(before);
+    const hasRetConflict = retentionConflicted(row);
+    if (!hadRetConflict && hasRetConflict) {
+      const raw = (row.privacy || {}).retentionRaw || '0 days';
+      conflictParts.push(`API reports no ZDR but docs still list “${raw}” — badge shows No ZDR ⚠`);
+    } else if (hadRetConflict && !hasRetConflict) {
+      conflictParts.push('retention contradiction resolved — API and docs agree again');
+    }
+    const hadTrainConflict = trainingConflicted(before);
+    const hasTrainConflict = trainingConflicted(row);
+    if (!hadTrainConflict && hasTrainConflict) {
+      conflictParts.push('API reports no training but docs still describe an opt-in — badge shows Yes ⚠');
+    } else if (hadTrainConflict && !hasTrainConflict) {
+      conflictParts.push('training contradiction resolved — API and docs agree again');
+    }
+    if (conflictParts.length) {
+      events.push({ type: 'conflict', id: row.id, name, text: `Contradiction (${name}): ${conflictParts.join('; ')}` });
+    }
+
     const regionBefore = before.region || {};
     const regionAfter = row.region || {};
     if (Boolean(regionBefore.globalRequired) !== Boolean(regionAfter.globalRequired)
@@ -279,7 +314,7 @@ function diffRows(prevRows, nextRows, plans) {
     }
   }
 
-  const rank = { added: 0, removed: 1, renamed: 2, price: 3, monthly: 4, free: 5, unlimited: 6, privacy: 7, region: 8, context: 9 };
+  const rank = { added: 0, removed: 1, renamed: 2, price: 3, monthly: 4, free: 5, unlimited: 6, privacy: 7, conflict: 8, region: 9, context: 10 };
   events.sort((a, b) => (rank[a.type] ?? 99) - (rank[b.type] ?? 99) || a.name.localeCompare(b.name));
   return events;
 }
@@ -515,6 +550,8 @@ if (require.main === module) {
 
 module.exports = {
   diffRows,
+  retentionConflicted,
+  trainingConflicted,
   pruneEntries,
   updateChangelog,
   renderChangelogHtml,

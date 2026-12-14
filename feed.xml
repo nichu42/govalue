@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-14T11:56:33.600Z</updated>
+  <updated>2026-12-14T12:02:20.218Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>13 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214120220" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261214120220</id>
+      <updated>2026-12-14T12:02:20.218Z</updated>
+      <content type="html">&lt;p&gt;13 changes detected 14 Dec 2026, 12:02 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Contradiction (DeepSeek V4 Pro): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days*” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (DeepSeek V4.1 Flash 1017): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days*” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (GLM-5.3): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (GLM-5.3-Flash): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (GLM-5.4): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (Hy4): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (Hy4 flash): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (Kimi K3.1 Pro): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax M3.1 Flash): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax M4): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax-M3): API has reported no ZDR since 14 Dec 2026 while docs still list “0 days” — badge shows No ZDR ⚠&lt;/li&gt;&lt;li&gt;Contradiction (Muse Spark 1.2 Contributor): API has reported no training since 14 Dec 2026 while docs still describe an opt-in — badge shows Yes ⚠&lt;/li&gt;&lt;li&gt;Contradiction (Muse Spark 1.3 Contributor): API has reported no training since 14 Dec 2026 while docs still describe an opt-in — badge shows Yes ⚠&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>6 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214113343" />

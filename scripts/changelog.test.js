@@ -9,6 +9,8 @@ const assert = require('node:assert/strict');
 
 const {
   diffRows,
+  retentionConflicted,
+  trainingConflicted,
   pruneEntries,
   renderChangelogHtml,
   renderAtomFeed
@@ -97,6 +99,40 @@ describe('diffRows field changes', () => {
     after.deggo = { quality: 9.9 };
     before.deggo = { quality: 1.1 };
     assert.deepEqual(diffRows([before], [after]), []);
+  });
+});
+
+describe('diffRows contradictions', () => {
+  it('logs retention contradiction onset alongside the privacy flip', () => {
+    const before = row({ privacy: { training: false, zdr: true, retentionDays: 0, retentionLabel: 'ZDR', retentionRaw: '0 days', limitedRegions: false, notes: null } });
+    const after = row({ privacy: { training: false, zdr: false, retentionDays: 0, retentionLabel: 'ZDR', retentionRaw: '0 days', limitedRegions: false, notes: null } });
+    const types = diffRows([before], [after]).map(e => e.type);
+    assert.ok(types.includes('privacy'), 'flag flip still reported');
+    assert.ok(types.includes('conflict'), 'contradiction onset reported');
+    const conflict = diffRows([before], [after]).find(e => e.type === 'conflict');
+    assert.match(conflict.text, /No ZDR/);
+  });
+  it('logs training contradiction onset when the flag drops but the caveat stays', () => {
+    const notes = { training: 'in exchange for permission to train' };
+    const before = row({ privacy: { training: true, zdr: false, retentionDays: null, retentionLabel: 'No ZDR', retentionRaw: 'Not ZDR', limitedRegions: false, notes } });
+    const after = row({ privacy: { training: false, zdr: false, retentionDays: null, retentionLabel: 'No ZDR', retentionRaw: 'Not ZDR', limitedRegions: false, notes } });
+    const conflict = diffRows([before], [after]).find(e => e.type === 'conflict');
+    assert.ok(conflict, 'contradiction onset reported');
+    assert.match(conflict.text, /Yes ⚠/);
+  });
+  it('logs resolution and stays silent when nothing changes', () => {
+    const conflicted = row({ privacy: { training: false, zdr: false, retentionDays: 0, retentionLabel: 'ZDR', retentionRaw: '0 days', limitedRegions: false, notes: null } });
+    const clean = row();
+    const resolved = diffRows([conflicted], [clean]).find(e => e.type === 'conflict');
+    assert.ok(resolved, 'resolution reported');
+    assert.match(resolved.text, /resolved/);
+    assert.deepEqual(diffRows([conflicted], [conflicted]).filter(e => e.type === 'conflict'), []);
+    assert.deepEqual(diffRows([clean], [clean]).filter(e => e.type === 'conflict'), []);
+  });
+  it('predicates mirror the board badges', () => {
+    assert.equal(retentionConflicted(row()), false);
+    assert.equal(retentionConflicted(row({ privacy: { ...row().privacy, retentionDays: 0 } })), true);
+    assert.equal(trainingConflicted(row()), false);
   });
 });
 
