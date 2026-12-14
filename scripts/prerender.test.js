@@ -135,6 +135,15 @@ describe('prerender injection', () => {
     assert.match(html, /API reports no ZDR/);
     assert.doesNotMatch(html, />ZDR</);
   });
+  it('fails closed when the API flag and docs disagree on training', () => {
+    const notes = { training: 'in exchange for permission to train' };
+    const conflict = row({ id: 't', privacy: { training: false, zdr: false, retentionDays: 30, retentionLabel: '30 days', retentionRaw: '30 days', limitedRegions: false, notes } });
+    const { html } = prerender(data([conflict]), shell());
+    assert.match(html, /Yes ⚠/);
+    assert.match(html, /API reports no training/);
+    const plain = row({ id: 'p' });
+    assert.match(prerender(data([plain]), shell()).html, />No</);
+  });
   it('hides the free section only when no free model exists', () => {
     const withFree = prerender(data([row({ id: 'f', free: true })]), shell()).html;
     assert.doesNotMatch(withFree, /id="free-models" aria-labelledby="free-title" hidden/);

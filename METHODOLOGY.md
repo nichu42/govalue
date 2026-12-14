@@ -123,9 +123,11 @@ Display rules:
 * `zdr: true` → **ZDR** (OpenCode's "0 days": requests are not stored or used for training).
 * `zdr: false` with a documented period → **30 days**, **55 days**, and so on.
 * `zdr: false` with no published period → **No ZDR**.
-* API and docs disagree (`zdr: false` but the docs still list `0 days`, or the reverse) → the board
-  fails closed: the badge reads **No ZDR ⚠** and the row modal names both claims. The API flag wins
-  for the guarantee; the documented period is shown as-is until the sources agree.
+* API and docs disagree (`zdr: false` but the docs still list `0 days`, a `training` caveat
+  while `training` is false, or the reverse) → the board fails closed: the retention badge reads
+  **No ZDR ⚠**, the training badge reads **Yes ⚠**, and the row modal names both claims. The API
+  flag wins for the guarantee; the documented period and docs quotes are shown as-is until the
+  sources agree.
 * `training: true` → **Yes**, with an opt-in note. Go blocks training endpoints by default; a workspace owner must
   enable *Allow paid endpoints that train on request data* before those models work.
 

@@ -142,8 +142,14 @@ function monthlyCell(row) {
 }
 
 function trainCell(row) {
-  if (row.privacy.training) {
+  const privacy = row.privacy;
+  if (privacy.training) {
     return '<span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span>';
+  }
+  if (privacy.notes && privacy.notes.training) {
+    // Docs still describe a training opt-in (e.g. Contributor terms) while the
+    // API flag says otherwise. Fail closed: warn instead of a green "No".
+    return '<span class="flag flag-bad" title="Conflict: the OpenCode API reports no training, but the docs still describe a training opt-in. Treated as trains until the sources agree — verify before sending sensitive data.">Yes ⚠</span>';
   }
   return '<span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span>';
 }

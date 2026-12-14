@@ -251,7 +251,7 @@
   // -------------------------------------------------------------------------
 
   function matches(row) {
-    if (state.train === 'no' && row.privacy.training) return false;
+    if (state.train === 'no' && (row.privacy.training || trainsDisputed(row.privacy))) return false;
     if (state.ret === 'zdr' && !row.privacy.zdr) return false;
     if (state.ret.startsWith('le')) {
       // Upper bound includes ZDR (0 days); unknown periods ("No ZDR") never match.
@@ -299,7 +299,7 @@
       case 'monthly': return row.allowance[state.plan] ? row.allowance[state.plan].monthly : null;
       case 'context': return row.context;
       case 'release': return row.releaseDate ? Date.parse(row.releaseDate) : null;
-      case 'train': return row.privacy.training ? 1 : 0;
+      case 'train': return (row.privacy.training || trainsDisputed(row.privacy)) ? 1 : 0;
       case 'retention': return row.privacy.retentionDays;
       case 'name': return row.name.toLowerCase();
       default: return row.value;
@@ -420,10 +420,22 @@
   }
 
   function trainCell(row) {
-    if (row.privacy.training) {
+    const privacy = row.privacy;
+    if (privacy.training) {
       return '<span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span>';
     }
+    if (trainsDisputed(privacy)) {
+      // Docs still describe a training opt-in (e.g. Contributor terms) while the
+      // API flag says otherwise. Fail closed: warn instead of a green "No".
+      return '<span class="flag flag-bad" title="Conflict: the OpenCode API reports no training, but the docs still describe a training opt-in. Treated as trains until the sources agree — verify before sending sensitive data.">Yes ⚠</span>';
+    }
     return '<span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span>';
+  }
+
+  // Docs still describe a training opt-in while the API flag says otherwise.
+  // Fail closed everywhere: badge, filter and sort treat these rows as trains.
+  function trainsDisputed(privacy) {
+    return Boolean(privacy) && !privacy.training && Boolean(privacy.notes && privacy.notes.training);
   }
 
   // Committed snapshots still carry the docs wording ("0 days", "Not ZDR");
@@ -739,7 +751,7 @@
     // Static docs quotes can contradict the live API flags (same rules as
     // findStalePrivacyNotes in scripts/update_data.js, which warns at build
     // time). Label them instead of letting either claim silently win.
-    const trainingNoteStale = Boolean(note && note.training) && !privacy.training;
+    const trainingNoteStale = trainsDisputed(privacy);
     const retentionNoteStale = Boolean(note && note.retention) && /zdr agreement/i.test(note.retention) && !privacy.zdr;
     if (note && note.training) parts.push(`<p class="note warn"><strong>Training${trainingNoteStale ? ' (docs claim, contradicted by API)' : ''}:</strong> ${escapeHtml(note.training)}</p>`);
     if (note && note.retention) parts.push(`<p class="note"><strong>Retention${retentionNoteStale ? ' (docs claim, contradicted by API)' : ''}:</strong> ${escapeHtml(note.retention)}</p>`);
@@ -759,6 +771,12 @@
     const conflictNote = retentionConflict
       ? '<p class="note warn"><strong>Retention conflict:</strong> the OpenCode API currently reports no ZDR for this model, but the docs still list “0 days”. The board treats it as no ZDR until the sources agree.</p>'
       : '';
+    const trainsConflictNote = trainingNoteStale
+      ? '<p class="note warn"><strong>Training conflict:</strong> the OpenCode API currently reports no training for this model, but the docs still describe a training opt-in. The board treats it as trains until the sources agree.</p>'
+      : '';
+    const trainsRow = privacy.training
+      ? 'Yes (opt-in required)'
+      : (trainingNoteStale ? 'Yes ⚠ (disputed — API reports no, docs describe an opt-in)' : 'No');
     const regionGate = privacy.limitedRegions
       ? '<p class="note warn">Availability is limited by region. Check your workspace region settings before relying on it.</p>'
       : '';
@@ -776,13 +794,13 @@
 
     return `
       ${kv([
-        ['Trains on your data', privacy.training ? 'Yes (opt-in required)' : 'No'],
+        ['Trains on your data', trainsRow],
         ['Zero data retention', privacy.zdr ? 'Yes' : 'No'],
         ['Retention period', retentionPeriod],
         ['Limited regions', privacy.limitedRegions ? 'Yes' : 'No'],
         regionRow
       ])}
-      ${conflictNote}${gate}${regionGate}${regionNote}
+      ${conflictNote}${trainsConflictNote}${gate}${regionGate}${regionNote}
       ${parts.join('')}
       <p class="note">These are OpenCode's published summary and API flags, not an audit. "No ZDR" is not the same as training. Verify the provider's terms before sending sensitive data.</p>
     `;
