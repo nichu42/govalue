@@ -173,7 +173,7 @@ The build fetches four sources and records a status per source:
 | Source | Used for |
 | --- | --- |
 | `opencode.ai/inference/go/v1/models` | catalog, prices, context, capabilities, release dates, privacy flags, monthly limits |
-| `opencode.ai/console/go` | estimated requests per 5 hours |
+| `opencode.ai/console/go` | estimated requests per 5 hours — published only as rendered numbers (the catalog API carries no `requests` field; confirmed Dec 2026), hence the only scrape |
 | `models.deggo.fyi/api/models` | Quality (Value and blended price shown for reference only) |
 | `opencode.ai/docs/console/go/` | documented retention days |
 
