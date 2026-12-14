@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T16:33:49.887Z",
-  "catalogHash": "c140438a6381362a64759648e9154f8402d323312258f0c35cde97f1949fbcfd",
+  "updatedAt": "2026-12-14T17:31:43.673Z",
+  "catalogHash": "77cce825ca1c67cb93e02301e257329bbc0a1412e6ce46435578096ee1d69183",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -2827,7 +2827,11 @@
           "image/jpeg",
           "image/png",
           "image/gif",
-          "image/webp"
+          "image/webp",
+          "video/mp4",
+          "video/x-msvideo",
+          "video/quicktime",
+          "video/x-matroska"
         ],
         "output": [
           "text"
