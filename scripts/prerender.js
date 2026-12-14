@@ -156,6 +156,12 @@ function displayRetentionLabel(privacy) {
 
 function retentionCell(row) {
   const privacy = row.privacy;
+  if (!privacy.zdr && privacy.retentionDays === 0) {
+    // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
+    // Fail closed: never a green ZDR badge in this state.
+    const raw = privacy.retentionRaw || '0 days';
+    return `<span class="flag flag-bad" title="Conflict: the OpenCode API reports no ZDR, but the docs still list &quot;${escapeHtml(raw)}&quot;. Treated as no ZDR until the sources agree — verify before sending sensitive data.">No ZDR ⚠</span>`;
+  }
   if (privacy.retentionDays === 0) {
     return '<span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span>';
   }

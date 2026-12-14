@@ -128,6 +128,13 @@ describe('prerender injection', () => {
   it('fails loudly when markers are missing instead of clobbering', () => {
     assert.throws(() => prerender(data([row()]), '<p>no markers</p>'), /markers missing/);
   });
+  it('fails closed when the API flag and docs disagree on ZDR', () => {
+    const conflict = row({ id: 'c', privacy: { training: false, zdr: false, retentionDays: 0, retentionLabel: 'ZDR', retentionRaw: '0 days*', limitedRegions: false, notes: null } });
+    const { html } = prerender(data([conflict]), shell());
+    assert.match(html, /No ZDR ⚠/);
+    assert.match(html, /API reports no ZDR/);
+    assert.doesNotMatch(html, />ZDR</);
+  });
   it('hides the free section only when no free model exists', () => {
     const withFree = prerender(data([row({ id: 'f', free: true })]), shell()).html;
     assert.doesNotMatch(withFree, /id="free-models" aria-labelledby="free-title" hidden/);

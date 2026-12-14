@@ -437,6 +437,12 @@
 
   function retentionCell(row) {
     const privacy = row.privacy;
+    if (!privacy.zdr && privacy.retentionDays === 0) {
+      // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
+      // Fail closed: never a green ZDR badge in this state.
+      const raw = privacy.retentionRaw || '0 days';
+      return `<span class="flag flag-bad" title="Conflict: the OpenCode API reports no ZDR, but the docs still list &quot;${escapeHtml(raw)}&quot;. Treated as no ZDR until the sources agree — verify before sending sensitive data.">No ZDR ⚠</span>`;
+    }
     if (privacy.retentionDays === 0) {
       return '<span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span>';
     }
@@ -730,14 +736,28 @@
     const privacy = row.privacy;
     const note = privacy.notes;
     const parts = [];
-    if (note && note.training) parts.push(`<p class="note warn"><strong>Training:</strong> ${escapeHtml(note.training)}</p>`);
-    if (note && note.retention) parts.push(`<p class="note"><strong>Retention:</strong> ${escapeHtml(note.retention)}</p>`);
+    // Static docs quotes can contradict the live API flags (same rules as
+    // findStalePrivacyNotes in scripts/update_data.js, which warns at build
+    // time). Label them instead of letting either claim silently win.
+    const trainingNoteStale = Boolean(note && note.training) && !privacy.training;
+    const retentionNoteStale = Boolean(note && note.retention) && /zdr agreement/i.test(note.retention) && !privacy.zdr;
+    if (note && note.training) parts.push(`<p class="note warn"><strong>Training${trainingNoteStale ? ' (docs claim, contradicted by API)' : ''}:</strong> ${escapeHtml(note.training)}</p>`);
+    if (note && note.retention) parts.push(`<p class="note"><strong>Retention${retentionNoteStale ? ' (docs claim, contradicted by API)' : ''}:</strong> ${escapeHtml(note.retention)}</p>`);
     if (note && note.regions) parts.push(`<p class="note"><strong>Regions:</strong> ${escapeHtml(note.regions)}</p>`);
     if (note && note.source) parts.push(`<p class="note">Source: <a href="${escapeHtml(note.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(note.source)}</a></p>`);
     if (!parts.length) parts.push('<p class="note">No model-specific caveats are documented beyond the flags above.</p>');
 
     const gate = privacy.training
       ? '<p class="note warn">Training endpoints are blocked by default. A workspace owner must enable <strong>Allow paid endpoints that train on request data</strong> in Settings › Privacy before this model can be used.</p>'
+      : '';
+    // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
+    // Name both claims instead of letting one silently win.
+    const retentionConflict = !privacy.zdr && privacy.retentionDays === 0;
+    const retentionPeriod = retentionConflict
+      ? escapeHtml(privacy.retentionRaw || '0 days') + ' (docs; API reports no ZDR)'
+      : escapeHtml(displayRetentionLabel(privacy)) + (privacy.retentionRaw && privacy.retentionRaw !== privacy.retentionLabel ? ' · docs: ' + escapeHtml(privacy.retentionRaw) : '');
+    const conflictNote = retentionConflict
+      ? '<p class="note warn"><strong>Retention conflict:</strong> the OpenCode API currently reports no ZDR for this model, but the docs still list “0 days”. The board treats it as no ZDR until the sources agree.</p>'
       : '';
     const regionGate = privacy.limitedRegions
       ? '<p class="note warn">Availability is limited by region. Check your workspace region settings before relying on it.</p>'
@@ -758,11 +778,11 @@
       ${kv([
         ['Trains on your data', privacy.training ? 'Yes (opt-in required)' : 'No'],
         ['Zero data retention', privacy.zdr ? 'Yes' : 'No'],
-        ['Retention period', escapeHtml(displayRetentionLabel(privacy)) + (privacy.retentionRaw && privacy.retentionRaw !== privacy.retentionLabel ? ' · docs: ' + escapeHtml(privacy.retentionRaw) : '')],
+        ['Retention period', retentionPeriod],
         ['Limited regions', privacy.limitedRegions ? 'Yes' : 'No'],
         regionRow
       ])}
-      ${gate}${regionGate}${regionNote}
+      ${conflictNote}${gate}${regionGate}${regionNote}
       ${parts.join('')}
       <p class="note">These are OpenCode's published summary and API flags, not an audit. "No ZDR" is not the same as training. Verify the provider's terms before sending sensitive data.</p>
     `;

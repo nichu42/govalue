@@ -371,6 +371,26 @@ function retentionFor(model, docMap) {
   return null;
 }
 
+// Static docs quotes in privacy_notes.json go stale when the API flags flip
+// (e.g. a training caveat while go.training is false). The row modal labels
+// such notes (see app.js); the build only warns so the config gets fixed.
+// The ZDR check is deliberately narrow (/zdr agreement/): generic explainer
+// text that merely mentions ZDR (e.g. Grok's feature-gating note) is not a
+// status claim and must not warn.
+function findStalePrivacyNotes(models, privacyNotes) {
+  const byId = new Map((models || []).map(m => [m.id, m]));
+  const stale = [];
+  for (const [id, note] of Object.entries(privacyNotes || {})) {
+    if (id.startsWith('_') || !note || typeof note !== 'object') continue;
+    const go = ((byId.get(id) || {}).go) || {};
+    if (note.training && go.training !== true) stale.push(`${id}: training caveat but API training=false`);
+    if (note.retention && /zdr agreement/i.test(note.retention) && go.zdr !== true) {
+      stale.push(`${id}: ZDR-agreement note but API zdr=false`);
+    }
+  }
+  return stale;
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -651,6 +671,9 @@ async function main() {
     if (id.startsWith('_')) continue;
     if (!catalogIds.has(id)) console.warn(`privacy_notes.json: no catalog model for ${id}`);
   }
+  for (const line of findStalePrivacyNotes(models, privacyNotes)) {
+    console.warn(`privacy_notes.json: possibly stale — ${line}`);
+  }
   const creatorPrefixes = new Set(Object.keys(creators.canonicalPrefix || {}));
   for (const id of Object.keys(creators.byId || {})) {
     if (!catalogIds.has(id)) console.warn(`creators.json byId: no catalog model for ${id}`);
@@ -790,6 +813,7 @@ module.exports = {
   deggoLookup,
   parseRetention,
   retentionFor,
+  findStalePrivacyNotes,
   normalizeName,
   round1,
   stripTags

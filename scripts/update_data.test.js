@@ -18,6 +18,7 @@ const {
   deggoLookup,
   parseRetention,
   retentionFor,
+  findStalePrivacyNotes,
   normalizeName,
   round1,
   stripTags
@@ -228,5 +229,29 @@ describe('helpers', () => {
   it('round1 and normalizeName', () => {
     assert.equal(round1(42.26), 42.3);
     assert.equal(normalizeName('MiMo-V2.6 Pro'), 'mimov26pro');
+  });
+});
+
+describe('stale privacy notes', () => {
+  it('flags training and ZDR-agreement notes contradicted by API flags', () => {
+    const models = [
+      { id: 'a', go: { training: false, zdr: false } },
+      { id: 'b', go: { training: true, zdr: true } },
+      { id: 'c', go: { training: false, zdr: false } }
+    ];
+    const notes = {
+      a: { training: 'permission to use prompts to train' },
+      b: { training: 'permission to use prompts to train', retention: 'ZDR agreement is renewed monthly' },
+      c: { retention: 'ZDR disables API features that depend on stored data' }
+    };
+    assert.deepEqual(findStalePrivacyNotes(models, notes), [
+      'a: training caveat but API training=false'
+    ]);
+  });
+  it('ignores helper keys and models without flags', () => {
+    assert.deepEqual(findStalePrivacyNotes([{ id: 'a' }], { _help: 'x', a: { training: 't' } }), [
+      'a: training caveat but API training=false'
+    ]);
+    assert.deepEqual(findStalePrivacyNotes([], {}), []);
   });
 });
