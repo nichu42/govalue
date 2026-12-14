@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-14T17:31:43.673Z</updated>
+  <updated>2026-12-14T22:31:47.374Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Privacy (Qwen3 Embedding 8B): zero data retention (ZDR); retention No ZDR → ZDR</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214223147" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261214223147</id>
+      <updated>2026-12-14T22:31:47.374Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 14 Dec 2026, 22:31 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (Qwen3 Embedding 8B): zero data retention (ZDR); retention No ZDR → ZDR&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>“DeepSeek V4.1 Flash 1017” renamed to “DeepSeek V4.1 Flash 1214”</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214163349" />

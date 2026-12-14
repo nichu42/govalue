@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T17:31:43.673Z",
-  "catalogHash": "77cce825ca1c67cb93e02301e257329bbc0a1412e6ce46435578096ee1d69183",
+  "updatedAt": "2026-12-14T22:31:47.374Z",
+  "catalogHash": "c1f5d21bc4086f37eca61d451ac5cf4e60e60294b3f2f136da4884b93e08d116",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -3443,9 +3443,9 @@
       },
       "privacy": {
         "training": false,
-        "zdr": false,
-        "retentionDays": null,
-        "retentionLabel": "No ZDR",
+        "zdr": true,
+        "retentionDays": 0,
+        "retentionLabel": "ZDR",
         "retentionRaw": null,
         "limitedRegions": false,
         "notes": null

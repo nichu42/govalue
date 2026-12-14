@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261214223147",
+      "date": "2026-12-14T22:31:47.374Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "qwen3-embedding-8b",
+          "name": "Qwen3 Embedding 8B",
+          "text": "Privacy (Qwen3 Embedding 8B): zero data retention (ZDR); retention No ZDR → ZDR"
+        }
+      ]
+    },
+    {
       "id": "c20261214163349",
       "date": "2026-12-14T16:33:49.887Z",
       "events": [
@@ -373,5 +385,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-14T17:31:43.673Z"
+  "updatedAt": "2026-12-14T22:31:47.374Z"
 }
