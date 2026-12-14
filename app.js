@@ -768,11 +768,12 @@
     const retentionPeriod = retentionConflict
       ? escapeHtml(privacy.retentionRaw || '0 days') + ' (docs; API reports no ZDR)'
       : escapeHtml(displayRetentionLabel(privacy)) + (privacy.retentionRaw && privacy.retentionRaw !== privacy.retentionLabel ? ' · docs: ' + escapeHtml(privacy.retentionRaw) : '');
+    const docsPrivacyLink = '<a href="https://opencode.ai/docs/console/go/#privacy" target="_blank" rel="noopener noreferrer">the docs</a>';
     const conflictNote = retentionConflict
-      ? '<p class="note warn"><strong>Retention conflict:</strong> the OpenCode API currently reports no ZDR for this model, but the docs still list “0 days”. The board treats it as no ZDR until the sources agree.</p>'
+      ? `<p class="note warn"><strong>Retention conflict:</strong> the OpenCode API currently reports no ZDR for this model, but ${docsPrivacyLink} still list “0 days”. The board treats it as no ZDR until the sources agree.</p>`
       : '';
     const trainsConflictNote = trainingNoteStale
-      ? '<p class="note warn"><strong>Training conflict:</strong> the OpenCode API currently reports no training for this model, but the docs still describe a training opt-in. The board treats it as trains until the sources agree.</p>'
+      ? `<p class="note warn"><strong>Training conflict:</strong> the OpenCode API currently reports no training for this model, but ${docsPrivacyLink} still describe a training opt-in. The board treats it as trains until the sources agree.</p>`
       : '';
     const trainsRow = privacy.training
       ? 'Yes (opt-in required)'
