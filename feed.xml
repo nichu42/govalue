@@ -5,7 +5,7 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-14T22:31:47.374Z</updated>
+  <updated>2026-12-15T00:19:27.302Z</updated>
   <author><name>GoValue</name></author>
     <entry>
       <title>Privacy (Qwen3 Embedding 8B): zero data retention (ZDR); retention No ZDR → ZDR</title>
