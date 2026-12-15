@@ -1,6 +1,36 @@
 {
   "entries": [
     {
+      "id": "c20261215023652",
+      "date": "2026-12-15T02:36:52.359Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "text": "Privacy (DeepSeek V4 Pro): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "text": "Privacy (Kimi K3.1 Pro): zero data retention (ZDR)"
+        },
+        {
+          "type": "conflict",
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "text": "Contradiction (DeepSeek V4 Pro): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "text": "Contradiction (Kimi K3.1 Pro): retention contradiction resolved — API and docs agree again"
+        }
+      ]
+    },
+    {
       "id": "c20261215013348",
       "date": "2026-12-15T01:33:48.428Z",
       "events": [
@@ -445,5 +475,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-15T01:33:48.428Z"
+  "updatedAt": "2026-12-15T02:36:52.359Z"
 }

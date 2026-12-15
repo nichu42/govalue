@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-15T01:33:48.428Z</updated>
+  <updated>2026-12-15T02:36:52.359Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>4 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215023652" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261215023652</id>
+      <updated>2026-12-15T02:36:52.359Z</updated>
+      <content type="html">&lt;p&gt;4 changes detected 15 Dec 2026, 02:36 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (DeepSeek V4 Pro): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (Kimi K3.1 Pro): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Contradiction (DeepSeek V4 Pro): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (Kimi K3.1 Pro): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>4 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215013348" />
