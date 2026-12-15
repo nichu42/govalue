@@ -1,6 +1,60 @@
 {
   "entries": [
     {
+      "id": "c20261215073513",
+      "date": "2026-12-15T07:35:13.833Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Privacy (DeepSeek V4.1 Flash 1214): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "text": "Privacy (GLM-5.4): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "hy4",
+          "name": "Hy4",
+          "text": "Privacy (Hy4): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "hy4-flash",
+          "name": "Hy4 flash",
+          "text": "Privacy (Hy4 flash): zero data retention (ZDR)"
+        },
+        {
+          "type": "conflict",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Contradiction (DeepSeek V4.1 Flash 1214): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "text": "Contradiction (GLM-5.4): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "hy4",
+          "name": "Hy4",
+          "text": "Contradiction (Hy4): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "hy4-flash",
+          "name": "Hy4 flash",
+          "text": "Contradiction (Hy4 flash): retention contradiction resolved — API and docs agree again"
+        }
+      ]
+    },
+    {
       "id": "c20261215023652",
       "date": "2026-12-15T02:36:52.359Z",
       "events": [
@@ -475,5 +529,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-15T02:36:52.359Z"
+  "updatedAt": "2026-12-15T07:35:13.833Z"
 }

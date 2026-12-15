@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-15T02:36:52.359Z</updated>
+  <updated>2026-12-15T07:35:13.833Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>8 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215073513" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261215073513</id>
+      <updated>2026-12-15T07:35:13.833Z</updated>
+      <content type="html">&lt;p&gt;8 changes detected 15 Dec 2026, 07:35 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (DeepSeek V4.1 Flash 1214): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (GLM-5.4): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (Hy4): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (Hy4 flash): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Contradiction (DeepSeek V4.1 Flash 1214): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (GLM-5.4): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (Hy4): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (Hy4 flash): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>4 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215023652" />

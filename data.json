@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T02:36:52.359Z",
-  "catalogHash": "619cca65cc33c874000bf652f1b8dca895fb977c60eaf3f58d6c07d0bf9bdf8d",
+  "updatedAt": "2026-12-15T07:35:13.833Z",
+  "catalogHash": "a989cf190bbf9ee465adb07bb7c6c7e5b025f9e75c5fc46ad460002e2023408e",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -562,7 +562,7 @@
       },
       "privacy": {
         "training": false,
-        "zdr": false,
+        "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "ZDR",
         "retentionRaw": "0 days*",
@@ -1238,7 +1238,7 @@
       },
       "privacy": {
         "training": false,
-        "zdr": false,
+        "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "ZDR",
         "retentionRaw": "0 days",
@@ -1792,7 +1792,7 @@
       },
       "privacy": {
         "training": false,
-        "zdr": false,
+        "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "ZDR",
         "retentionRaw": "0 days",
@@ -1899,7 +1899,7 @@
       },
       "privacy": {
         "training": false,
-        "zdr": false,
+        "zdr": true,
         "retentionDays": 0,
         "retentionLabel": "ZDR",
         "retentionRaw": "0 days",
