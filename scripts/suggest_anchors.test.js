@@ -7,7 +7,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 
-const { tokenize, suggestFor, renderMarkdown } = require('./suggest_anchors');
+const { tokenize, releaseStamps, suggestFor, renderMarkdown } = require('./suggest_anchors');
 
 const minimax = { id: 'minimax-m4', name: 'MiniMax M4', canonicalId: 'minimax/MiniMax-M4', releaseDate: '2026-12-03' };
 const uuidRow = {
@@ -23,6 +23,14 @@ describe('tokenize', () => {
   it('drops generic tokens but keeps version fragments', () => {
     assert.deepEqual(tokenize('Muse Ember 1.1 Free'), ['muse', 'ember', '1', '1']);
     assert.ok(tokenize('MiniMax-M4').includes('m4'));
+  });
+});
+
+describe('releaseStamps', () => {
+  it('extracts valid MMDD stamps and ignores other numbers', () => {
+    assert.deepEqual([...releaseStamps('DeepSeek V4.1 Flash 1214', 'deepseek/deepseek-v4.1-flash-1214')], ['1214']);
+    assert.deepEqual([...releaseStamps('DeepSeek V4.1 Flash 1017 (Max)')], ['1017']);
+    assert.deepEqual([...releaseStamps('DeepSeek V4 Pro', 'deepseek/deepseek-v4-pro 236B 2026')], []);
   });
 });
 
@@ -52,6 +60,44 @@ describe('suggestFor', () => {
   });
   it('returns [] when nothing is similar', () => {
     assert.deepEqual(suggestFor(minimax, [{ slug: 'ernie-flash', name: 'ERNIE Flash' }]), []);
+  });
+  it('requires the same DeepSeek release stamp', () => {
+    const deepseek = {
+      id: 'deepseek-v4.1-flash',
+      name: 'DeepSeek V4.1 Flash 1214',
+      canonicalId: 'deepseek/deepseek-v4.1-flash-1214',
+      releaseDate: '2026-12-14'
+    };
+    const older = {
+      slug: 'deepseek-v4-1-flash-1017',
+      name: 'DeepSeek V4.1 Flash 1017 (Max)',
+      provider: 'DeepSeek',
+      archived: false,
+      qualityValue: 41.42,
+      releaseDate: '2026-10-17'
+    };
+    const unstamped = {
+      slug: 'deepseek-v4-1-flash',
+      name: 'DeepSeek V4.1 Flash',
+      provider: 'DeepSeek',
+      archived: false,
+      qualityValue: 42,
+      releaseDate: '2026-12-14'
+    };
+    const current = {
+      slug: 'deepseek-v4-1-flash-1214',
+      name: 'DeepSeek V4.1 Flash 1214 (Max)',
+      provider: 'DeepSeek',
+      archived: false,
+      qualityValue: 45,
+      releaseDate: '2026-12-14'
+    };
+    assert.deepEqual(suggestFor(deepseek, [older, unstamped, current]).map(c => c.slug), [current.slug]);
+  });
+  it('does not apply the DeepSeek stamp rule to other providers', () => {
+    const other = { id: 'other-1.0', name: 'Other 1.0 1214', canonicalId: 'other/other-1.0-1214' };
+    const row = { slug: 'other-1-0-1017', name: 'Other 1.0 1017', archived: false, qualityValue: 40 };
+    assert.equal(suggestFor(other, [row]).length, 1);
   });
   it('caps the list', () => {
     const many = Array.from({ length: 10 }, (_, i) => ({

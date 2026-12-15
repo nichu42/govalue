@@ -34,6 +34,28 @@ function parseDate(value) {
   return Number.isNaN(ms) ? null : ms;
 }
 
+// DeepSeek ships several releases under the same model name, separated only
+// by a trailing MMDD stamp (e.g. V4.1 Flash 1017 vs 1214). Never suggest a
+// different stamped release as an anchor for a stamped DeepSeek model.
+function isDeepSeek(model) {
+  const canonical = String(model.canonicalId || '').toLowerCase();
+  const identity = `${model.id || ''} ${model.name || ''}`.toLowerCase();
+  return canonical.startsWith('deepseek/') || /\bdeepseek\b/.test(identity);
+}
+
+function releaseStamps(...values) {
+  const stamps = new Set();
+  for (const value of values) {
+    for (const token of String(value || '').toLowerCase().split(/[^a-z0-9]+/)) {
+      if (!/^\d{4}$/.test(token)) continue;
+      const month = Number(token.slice(0, 2));
+      const day = Number(token.slice(2));
+      if (month >= 1 && month <= 12 && day >= 1 && day <= 31) stamps.add(token);
+    }
+  }
+  return stamps;
+}
+
 function providerOf(model) {
   if (model.canonicalId && String(model.canonicalId).includes('/')) {
     return String(model.canonicalId).split('/')[0].toLowerCase();
@@ -61,9 +83,16 @@ function suggestFor(model, deggoModels, limit = 4) {
   const mTokens = new Set(tokenize(`${model.id} ${model.name} ${model.canonicalId || ''}`));
   const mDate = parseDate(model.releaseDate);
   const mProvider = providerOf(model);
+  const mDeepSeekStamps = isDeepSeek(model)
+    ? releaseStamps(model.id, model.name, model.canonicalId)
+    : new Set();
   const out = [];
   for (const entry of deggoModels || []) {
     if (!entry || !entry.slug) continue;
+    if (mDeepSeekStamps.size > 0) {
+      const eStamps = releaseStamps(entry.slug, entry.name, entry.modelsDev && entry.modelsDev.id);
+      if (![...mDeepSeekStamps].every(stamp => eStamps.has(stamp))) continue;
+    }
     const eTokens = new Set(tokenize(`${entry.slug} ${entry.name || ''}`));
     const shared = [...mTokens].filter(t => eTokens.has(t));
     if (shared.length < 2) continue;
@@ -190,4 +219,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { tokenize, suggestFor, renderMarkdown };
+module.exports = { tokenize, releaseStamps, suggestFor, renderMarkdown };
