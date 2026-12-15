@@ -305,14 +305,21 @@ function guardAgainstDrift(chatModels, scraped, previous) {
 
 function deggoLookup(models, anchors) {
   const bySlug = new Map();
+  const activeBySlug = new Map();
   for (const entry of models) {
-    if (entry && entry.slug) bySlug.set(String(entry.slug), entry);
+    if (!entry || !entry.slug) continue;
+    const slug = String(entry.slug);
+    bySlug.set(slug, entry);
+    // Explicit anchors may point at an archived row (the verified release is
+    // still the right one), but automatic fallback must not resurrect an
+    // archived release by identifier match alone.
+    if (entry.archived !== true) activeBySlug.set(slug, entry);
   }
   // Separator-insensitive identifier index: `qwen3.7-plus` and `qwen3-7-plus`
   // are the same identifier with different punctuation. Distinct slugs that
   // collapse to one key stay ambiguous and never match.
   const byNormalized = new Map();
-  for (const slug of bySlug.keys()) {
+  for (const slug of activeBySlug.keys()) {
     const key = normalizeName(slug);
     if (byNormalized.has(key)) byNormalized.set(key, null);
     else byNormalized.set(key, slug);
@@ -320,15 +327,21 @@ function deggoLookup(models, anchors) {
   return function find(model) {
     const anchor = anchors[model.id];
     if (anchor && anchor.slug) {
+      const canonical = model.canonicalId || model.canonical_id || null;
+      if (anchor.canonicalId && canonical !== anchor.canonicalId) {
+        // Fail closed: the configured anchor was verified against another
+        // release, and fallback matching must not guess a replacement.
+        return null;
+      }
       const hit = bySlug.get(anchor.slug);
       if (hit) return { entry: hit, variant: anchor.variant || null, matchedBy: 'anchor' };
     }
     const clean = model.id.toLowerCase();
-    if (bySlug.has(clean)) return { entry: bySlug.get(clean), variant: null, matchedBy: 'slug' };
+    if (activeBySlug.has(clean)) return { entry: activeBySlug.get(clean), variant: null, matchedBy: 'slug' };
     const normHit = byNormalized.get(normalizeName(clean));
-    if (normHit) return { entry: bySlug.get(normHit), variant: null, matchedBy: 'normalized' };
+    if (normHit) return { entry: activeBySlug.get(normHit), variant: null, matchedBy: 'normalized' };
     let fallback = null;
-    for (const [slug, entry] of bySlug) {
+    for (const [slug, entry] of activeBySlug) {
       if (slug.endsWith(clean) || clean.endsWith(slug)) {
         if (fallback) return null; // ambiguous
         fallback = entry;
@@ -679,10 +692,14 @@ async function main() {
     if (!catalogIds.has(id)) console.warn(`creators.json byId: no catalog model for ${id}`);
   }
   const deggoSlugs = new Set(deggoModels.map(e => e && e.slug).filter(Boolean));
+  const catalogById = new Map(models.map(m => [m.id, m]));
   for (const [id, anchor] of Object.entries(anchors)) {
     if (id.startsWith('_')) continue;
-    if (!catalogIds.has(id)) console.warn(`deggo_anchors.json: no catalog model for ${id}`);
-    else if (anchor && anchor.slug && deggoSlugs.size && !deggoSlugs.has(anchor.slug)) {
+    const catalogModel = catalogById.get(id);
+    if (!catalogModel) console.warn(`deggo_anchors.json: no catalog model for ${id}`);
+    else if (anchor && anchor.canonicalId && anchor.canonicalId !== (catalogModel.canonical_id || null)) {
+      console.warn(`deggo_anchors.json: anchor for ${id} pinned to ${anchor.canonicalId} but catalog now has ${catalogModel.canonical_id || 'none'}; anchor ignored (release changed?)`);
+    } else if (anchor && anchor.slug && deggoSlugs.size && !deggoSlugs.has(anchor.slug)) {
       console.warn(`deggo_anchors.json: anchor slug ${anchor.slug} for ${id} not in deggo response (stale anchor?)`);
     }
   }

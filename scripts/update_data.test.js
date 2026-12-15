@@ -160,6 +160,29 @@ describe('deggoLookup', () => {
     assert.equal(hit.entry.slug, 'exact-id');
     assert.equal(hit.matchedBy, 'slug');
   });
+  it('fails closed on a pinned anchor when OpenCode reuses the id for a new release', () => {
+    const find = deggoLookup(
+      [
+        { slug: 'old-release', qualityValue: 50 },
+        { slug: 'glm-5-3', qualityValue: 10 }
+      ],
+      { 'glm-5.3': { slug: 'old-release', variant: 'Max', canonicalId: 'zhipuai/glm-5.3-old' } }
+    );
+    // The fallback would match glm-5-3 by normalized id, but the stale pin
+    // must stop it from borrowing the old release's score.
+    assert.equal(find({ id: 'glm-5.3', canonical_id: 'zhipuai/glm-5.3-new' }), null);
+    const hit = find({ id: 'glm-5.3', canonical_id: 'zhipuai/glm-5.3-old' });
+    assert.equal(hit.entry.slug, 'old-release');
+    assert.equal(hit.matchedBy, 'anchor');
+  });
+  it('ignores archived rows in fallback matching but allows explicit anchors', () => {
+    const archived = [{ slug: 'deepseek-v4-1-flash', archived: true, qualityValue: 99 }];
+    assert.equal(deggoLookup(archived, {})({ id: 'deepseek-v4.1-flash' }), null);
+    const find = deggoLookup(archived, {
+      'deepseek-v4.1-flash': { slug: 'deepseek-v4-1-flash', variant: null, canonicalId: 'acme/old' }
+    });
+    assert.equal(find({ id: 'deepseek-v4.1-flash', canonical_id: 'acme/old' }).entry.slug, 'deepseek-v4-1-flash');
+  });
   it('rejects ambiguous suffix matches', () => {
     const ambiguous = [{ slug: 'a-pro' }, { slug: 'b-pro' }];
     const find = deggoLookup(ambiguous, {});

@@ -69,9 +69,12 @@ sub-scores: that would redistribute a third-party blend we do not own.
 Matching is deliberate, not fuzzy:
 
 1. `config/deggo_anchors.json` maps a Go model id to a deggo slug and, where deggo stores reasoning effort as separate
-   rows, to the variant used. Example: `glm-5.3 → glm-5-3`, variant `Max`.
+   rows, to the variant used, pinned to the OpenCode canonical id of the release it was verified against. Example:
+   `glm-5.3 → glm-5-3`, variant `Max`. If OpenCode reuses a model id for a different release, the canonical id no
+   longer matches and the anchor is ignored rather than borrowing the old release's score.
 2. Fallback: exact clean-id match, separator-insensitive identifier match (`qwen3.7-plus` is the same
-   identifier as `qwen3-7-plus`), then a unique `endsWith` match. Ambiguous matches are rejected.
+   identifier as `qwen3-7-plus`), then a unique `endsWith` match; archived deggo rows are ignored by fallback.
+   Ambiguous matches are rejected.
 3. Every row records how it matched (`anchor`, `slug`, `normalized`, `suffix`), and the modal shows the slug and variant.
 4. **Unrated is not zero.** A model with no deggo score stays visible with an em dash, sorts last, and can be hidden
    with one checkbox. Nothing is imputed.

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:35:13.833Z",
+  "updatedAt": "2026-12-15T09:09:32.840Z",
   "catalogHash": "a989cf190bbf9ee465adb07bb7c6c7e5b025f9e75c5fc46ad460002e2023408e",
   "sources": {
     "catalog": true,
@@ -56,8 +56,8 @@
   "counts": {
     "models": 37,
     "chat": 31,
-    "rated": 26,
-    "ratedChat": 24,
+    "rated": 25,
+    "ratedChat": 23,
     "free": 4,
     "freeChat": 4,
     "unlimited": 3,
@@ -583,15 +583,8 @@
         "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
         "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
       },
-      "deggo": {
-        "slug": "deepseek-v4-1-flash-1017",
-        "variant": "Max",
-        "quality": 41.4,
-        "value": 35.2,
-        "blended": 0.1842,
-        "matchedBy": "anchor"
-      },
-      "value": 37.1,
+      "deggo": null,
+      "value": null,
       "blended": 0.1027,
       "affordability": 0.8951,
       "api": {

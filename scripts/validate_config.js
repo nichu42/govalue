@@ -62,7 +62,8 @@ function isSorted(keys) {
   }
 }
 
-// deggo_anchors.json: sorted A–Z, non-empty slugs, variant present-or-null.
+// deggo_anchors.json: sorted A–Z, non-empty slugs, variant present-or-null,
+// canonicalId pins the anchor to the release it was verified against.
 {
   const anchors = readJson('deggo_anchors.json');
   if (anchors) {
@@ -75,6 +76,9 @@ function isSorted(keys) {
       }
       if ('variant' in anchor && !(typeof anchor.variant === 'string' || anchor.variant === null)) {
         fail(`deggo_anchors.json: ${key} variant must be a string or null`);
+      }
+      if (typeof anchor.canonicalId !== 'string' || !anchor.canonicalId) {
+        fail(`deggo_anchors.json: ${key} needs a non-empty canonicalId pin`);
       }
     }
   }
