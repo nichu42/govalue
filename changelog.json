@@ -1,6 +1,36 @@
 {
   "entries": [
     {
+      "id": "c20261215005244",
+      "date": "2026-12-15T00:52:44.623Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Privacy (DeepSeek V4.1 Flash 1214): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "text": "Privacy (GLM-5.3): zero data retention (ZDR)"
+        },
+        {
+          "type": "conflict",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Contradiction (DeepSeek V4.1 Flash 1214): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "glm-5.3",
+          "name": "GLM-5.3",
+          "text": "Contradiction (GLM-5.3): retention contradiction resolved — API and docs agree again"
+        }
+      ]
+    },
+    {
       "id": "c20261214223147",
       "date": "2026-12-14T22:31:47.374Z",
       "events": [
@@ -385,5 +415,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-15T00:19:27.302Z"
+  "updatedAt": "2026-12-15T00:52:44.623Z"
 }

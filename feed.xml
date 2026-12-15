@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-15T00:19:27.302Z</updated>
+  <updated>2026-12-15T00:52:44.623Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>4 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215005244" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261215005244</id>
+      <updated>2026-12-15T00:52:44.623Z</updated>
+      <content type="html">&lt;p&gt;4 changes detected 15 Dec 2026, 00:52 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (DeepSeek V4.1 Flash 1214): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (GLM-5.3): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Contradiction (DeepSeek V4.1 Flash 1214): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (GLM-5.3): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Privacy (Qwen3 Embedding 8B): zero data retention (ZDR); retention No ZDR → ZDR</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261214223147" />
