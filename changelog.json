@@ -1,6 +1,36 @@
 {
   "entries": [
     {
+      "id": "c20261215013348",
+      "date": "2026-12-15T01:33:48.428Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Privacy (DeepSeek V4.1 Flash 1214): no longer zero retention"
+        },
+        {
+          "type": "privacy",
+          "id": "glm-5.3-flash",
+          "name": "GLM-5.3-Flash",
+          "text": "Privacy (GLM-5.3-Flash): zero data retention (ZDR)"
+        },
+        {
+          "type": "conflict",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "text": "Contradiction (DeepSeek V4.1 Flash 1214): API reports no ZDR but docs still list “0 days*” — badge shows No ZDR ⚠"
+        },
+        {
+          "type": "conflict",
+          "id": "glm-5.3-flash",
+          "name": "GLM-5.3-Flash",
+          "text": "Contradiction (GLM-5.3-Flash): retention contradiction resolved — API and docs agree again"
+        }
+      ]
+    },
+    {
       "id": "c20261215005244",
       "date": "2026-12-15T00:52:44.623Z",
       "events": [
@@ -415,5 +445,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-15T00:52:44.623Z"
+  "updatedAt": "2026-12-15T01:33:48.428Z"
 }
