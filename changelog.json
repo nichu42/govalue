@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261215120104",
+      "date": "2026-12-15T12:01:04.805Z",
+      "events": [
+        {
+          "type": "unlimited",
+          "id": "muse-ember-1.1-free",
+          "name": "Muse Ember 1.1 Free",
+          "text": "Muse Ember 1.1 Free: Go requests now unlimited"
+        }
+      ]
+    },
+    {
       "id": "c20261215073513",
       "date": "2026-12-15T07:35:13.833Z",
       "events": [
@@ -529,5 +541,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-15T09:30:44.477Z"
+  "updatedAt": "2026-12-15T12:01:04.805Z"
 }
