@@ -133,6 +133,13 @@
     if (!value) return '—';
     const date = new Date(value);
     if (Number.isNaN(date.valueOf())) return value;
+    return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  }
+
+  function formatUtcTimestamp(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    if (Number.isNaN(date.valueOf())) return value;
     return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
   }
 
@@ -626,7 +633,9 @@
   function renderMeta() {
     const openCodeTime = escapeHtml(formatTimestamp(DATA.updatedAt));
     const deggoTime = escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt));
-    els.boardMeta.innerHTML = `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
+    const openCodeUtc = escapeHtml(formatUtcTimestamp(DATA.updatedAt));
+    const deggoUtc = escapeHtml(formatUtcTimestamp(DATA.scoring.deggoUpdatedAt));
+    els.boardMeta.innerHTML = `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time (${openCodeUtc})">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update (${deggoUtc})"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
   }
 
   function render() {
