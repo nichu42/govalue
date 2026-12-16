@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:38:47.582Z",
+  "updatedAt": "2026-12-16T11:47:29.442Z",
   "catalogHash": "1dcdd16732c02f90c65acd4daa3b61f01306f6636478fcc5f98d66f2648f86bb",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-16T11:33:39.802Z"
+    "deggoUpdatedAt": "2026-12-16T11:45:26.613Z"
   },
   "plans": [
     {
