@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T11:07:19.858Z",
-  "catalogHash": "c696a9585f939a08cbcf3befe492a19f5d81e637f18b14444512685856c000ca",
+  "updatedAt": "2026-12-16T11:18:49.894Z",
+  "catalogHash": "1dcdd16732c02f90c65acd4daa3b61f01306f6636478fcc5f98d66f2648f86bb",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-14T01:46:00.977Z"
+    "deggoUpdatedAt": "2026-12-16T11:18:35.000Z"
   },
   "plans": [
     {
@@ -54,7 +54,7 @@
   },
   "limitsStaleIds": [],
   "counts": {
-    "models": 38,
+    "models": 39,
     "chat": 32,
     "rated": 25,
     "ratedChat": 24,
@@ -887,6 +887,129 @@
       "limitsStale": false,
       "releaseDate": "2026-11-11",
       "lastUpdated": "2026-11-11",
+      "knowledge": null,
+      "context": 262144,
+      "maxOutput": null,
+      "modalities": {
+        "input": [
+          "text",
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "image/heic",
+          "image/heif",
+          "image/gif",
+          "image/bmp",
+          "image/tiff",
+          "audio/wav",
+          "audio/mp3",
+          "audio/mpeg",
+          "audio/aiff",
+          "audio/aac",
+          "audio/ogg",
+          "audio/flac",
+          "audio/m4a",
+          "audio/opus",
+          "audio/webm",
+          "audio/l16",
+          "audio/alaw",
+          "audio/mulaw",
+          "video/mp4",
+          "video/mpeg",
+          "video/mov",
+          "video/avi",
+          "video/webm",
+          "video/wmv",
+          "video/x-flv",
+          "video/3gpp",
+          "application/pdf"
+        ],
+        "output": [
+          "decision"
+        ]
+      },
+      "capabilities": {
+        "tools": false,
+        "reasoning": false,
+        "effort": [],
+        "structuredOutput": false,
+        "temperature": false
+      },
+      "pricing": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "cacheWriteTiers": null
+      },
+      "multipliers": null,
+      "allowance": {
+        "go": {
+          "monthly": 10,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-plus": {
+          "monthly": 40,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        },
+        "go-teams": {
+          "monthly": 15,
+          "est5h": null,
+          "estMonth": null,
+          "perRequest": null,
+          "unlimited": false,
+          "stale": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": false,
+        "retentionDays": null,
+        "retentionLabel": "No ZDR",
+        "retentionRaw": null,
+        "limitedRegions": false,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": null,
+      "value": null,
+      "blended": 0.099,
+      "affordability": 0.8977,
+      "api": {
+        "protocol": "systemone",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1"
+      }
+    },
+    {
+      "id": "gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "creator": "Google",
+      "description": "Google's multimodal decision model that returns calibrated probabilities for up to 1,000 yes/no, choice and score questions over shared text, images, audio, video and PDFs",
+      "family": "gemini-decision",
+      "canonicalId": "google/gemini-decision-2",
+      "type": "decision",
+      "openWeights": false,
+      "new": true,
+      "free": false,
+      "limitsStale": false,
+      "releaseDate": "2026-12-15",
+      "lastUpdated": "2026-12-15",
       "knowledge": null,
       "context": 262144,
       "maxOutput": null,

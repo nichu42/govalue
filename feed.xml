@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-16T11:07:19.858Z</updated>
+  <updated>2026-12-16T11:18:49.894Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Gemini Decision 2 by Google joined Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261216111849" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261216111849</id>
+      <updated>2026-12-16T11:18:49.894Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 16 Dec 2026, 11:18 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gemini Decision 2 by Google joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>“Muse Ember 1.1 Free” renamed to “Muse Ember 1.1”</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261216083238" />
