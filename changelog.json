@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261216083238",
+      "date": "2026-12-16T08:32:38.040Z",
+      "events": [
+        {
+          "type": "renamed",
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "text": "“Muse Ember 1.1 Free” renamed to “Muse Ember 1.1”"
+        }
+      ]
+    },
+    {
       "id": "c20261215223230",
       "date": "2026-12-15T22:32:30.636Z",
       "events": [
@@ -553,5 +565,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-16T00:18:16.202Z"
+  "updatedAt": "2026-12-16T08:32:38.040Z"
 }

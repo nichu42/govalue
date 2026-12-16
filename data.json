@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T00:18:16.202Z",
-  "catalogHash": "190ee0bd4f1c46fa8a36ec3849987472636d44d27c99cc004793a2a7a1915eb5",
+  "updatedAt": "2026-12-16T08:32:38.040Z",
+  "catalogHash": "c696a9585f939a08cbcf3befe492a19f5d81e637f18b14444512685856c000ca",
   "sources": {
     "catalog": true,
     "limits": false,
@@ -56,11 +56,11 @@
   "counts": {
     "models": 38,
     "chat": 32,
-    "rated": 25,
+    "rated": 24,
     "ratedChat": 23,
-    "free": 4,
-    "freeChat": 4,
-    "unlimited": 4,
+    "free": 3,
+    "freeChat": 3,
+    "unlimited": 3,
     "globalRequired": 3
   },
   "rows": [
@@ -3166,19 +3166,19 @@
       }
     },
     {
-      "id": "muse-ember-1.1-free",
-      "name": "Muse Ember 1.1 Free",
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
       "creator": "Meta",
-      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
-      "family": "muse-ember-free",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
+      "family": "muse-ember",
       "canonicalId": "meta/muse-ember-1.1",
       "type": "chat",
       "openWeights": false,
       "new": true,
-      "free": true,
+      "free": false,
       "limitsStale": false,
-      "releaseDate": "2026-12-09",
-      "lastUpdated": "2026-12-09",
+      "releaseDate": "2026-12-16",
+      "lastUpdated": "2026-12-16",
       "knowledge": null,
       "context": 1048576,
       "maxOutput": 270000,
@@ -3211,36 +3211,36 @@
         "temperature": true
       },
       "pricing": {
-        "input": 0,
-        "output": 0,
-        "cacheRead": 0,
+        "input": 0.07,
+        "output": 0.35,
+        "cacheRead": 0.002,
         "cacheWrite": null,
         "cacheWriteTiers": null
       },
       "multipliers": null,
       "allowance": {
         "go": {
-          "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
+          "monthly": 60,
+          "est5h": 41200,
+          "estMonth": 206000,
+          "perRequest": 0.000291,
+          "unlimited": false,
           "stale": false
         },
         "go-plus": {
-          "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
+          "monthly": 240,
+          "est5h": 164800,
+          "estMonth": 824000,
+          "perRequest": 0.000291,
+          "unlimited": false,
           "stale": false
         },
         "go-teams": {
-          "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
+          "monthly": 65,
+          "est5h": 44633,
+          "estMonth": 223165,
+          "perRequest": 0.000291,
+          "unlimited": false,
           "stale": false
         }
       },
@@ -3262,17 +3262,10 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": {
-        "slug": "aa-77d3633a-0341-4326-965b-6dd3fc23cb55",
-        "variant": "Max",
-        "quality": 47.1,
-        "value": 44.2,
-        "blended": 0.0504,
-        "matchedBy": "anchor"
-      },
-      "value": 47.1,
-      "blended": 0,
-      "affordability": 1,
+      "deggo": null,
+      "value": null,
+      "blended": 0.0553,
+      "affordability": 0.9332,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"

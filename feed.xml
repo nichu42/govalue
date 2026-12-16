@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-16T00:18:16.202Z</updated>
+  <updated>2026-12-16T08:32:38.040Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>“Muse Ember 1.1 Free” renamed to “Muse Ember 1.1”</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261216083238" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261216083238</id>
+      <updated>2026-12-16T08:32:38.040Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 16 Dec 2026, 08:32 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;“Muse Ember 1.1 Free” renamed to “Muse Ember 1.1”&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>DeepSeek V4.1 Flash 1214 Fast by DeepSeek joined Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261215223230" />
