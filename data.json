@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:18:49.894Z",
+  "updatedAt": "2026-12-16T11:23:34.141Z",
   "catalogHash": "1dcdd16732c02f90c65acd4daa3b61f01306f6636478fcc5f98d66f2648f86bb",
   "sources": {
     "catalog": true,
@@ -56,8 +56,8 @@
   "counts": {
     "models": 39,
     "chat": 32,
-    "rated": 25,
-    "ratedChat": 24,
+    "rated": 27,
+    "ratedChat": 26,
     "free": 3,
     "freeChat": 3,
     "unlimited": 3,
@@ -583,8 +583,15 @@
         "reason": "Requires Global under Regions. OpenCode's RegionError vendor wording for this model is \"only available hosted in China and requires explicit opt in\"; shown here only as a Global gate, not as an independent hosting finding.",
         "supportingSource": "https://github.com/anomalyco/opencode/issues/39872"
       },
-      "deggo": null,
-      "value": null,
+      "deggo": {
+        "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+        "variant": "Max",
+        "quality": 45.2,
+        "value": 38.4,
+        "blended": 0.1842,
+        "matchedBy": "anchor"
+      },
+      "value": 40.4,
       "blended": 0.1027,
       "affordability": 0.8951,
       "api": {
@@ -729,8 +736,15 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": null,
-      "value": null,
+      "deggo": {
+        "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+        "variant": "Max",
+        "quality": 45.2,
+        "value": 38.4,
+        "blended": 0.1842,
+        "matchedBy": "anchor"
+      },
+      "value": 38,
       "blended": 0.2053,
       "affordability": 0.8404,
       "api": {
