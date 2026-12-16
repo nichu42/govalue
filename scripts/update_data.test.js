@@ -321,6 +321,98 @@ describe('deggoLookup', () => {
   it('returns null when nothing matches', () => {
     assert.equal(deggoLookup(models, {})({ id: 'nope' }), null);
   });
+  it('matches by canonical id when deggo links modelsDev (UUID slugs)', () => {
+    const deggo = [{
+      slug: 'aa-uuid', name: 'DeepSeek V4.1 Flash 1214 (Max)', qualityValue: 45.2,
+      modelsDev: { id: 'deepseek/deepseek-v4.1-flash-1214' }
+    }];
+    const find = deggoLookup(deggo, {});
+    const hit = find({ id: 'deepseek-v4.1-flash', canonical_id: 'deepseek/deepseek-v4.1-flash-1214' });
+    assert.equal(hit.entry.slug, 'aa-uuid');
+    assert.equal(hit.matchedBy, 'canonical');
+    assert.equal(hit.variant, 'Max');
+  });
+  it('skips the canonical tier when deggo links several live rows to one canonical id', () => {
+    const deggo = [
+      { slug: 'aa-1', name: 'One (Max)', qualityValue: 40, modelsDev: { id: 'acme/x' } },
+      { slug: 'aa-2', name: 'Two (Max)', qualityValue: 41, modelsDev: { id: 'acme/x' } }
+    ];
+    assert.equal(deggoLookup(deggo, {})({ id: 'other', canonical_id: 'acme/x' }), null);
+  });
+  it('matches by exact name for a unique live Max row with equal context', () => {
+    const deggo = [{
+      slug: 'aa-80', name: 'DeepSeek V4.1 Flash 1214 (Max)', qualityValue: 45.2,
+      contextWindowTokens: 1000000
+    }];
+    const find = deggoLookup(deggo, {});
+    const hit = find({ id: 'deepseek-v4.1-flash', name: 'DeepSeek V4.1 Flash 1214', limit: { context: 1000000 } });
+    assert.equal(hit.entry.slug, 'aa-80');
+    assert.equal(hit.matchedBy, 'name');
+    assert.equal(hit.variant, 'Max');
+  });
+  it('prefers the Max row when several effort variants are live', () => {
+    const deggo = [
+      { slug: 'm-high', name: 'Grok 4.7 (High)', qualityValue: 40, contextWindowTokens: 1000000 },
+      { slug: 'm-max', name: 'Grok 4.7 (Max)', qualityValue: 44, contextWindowTokens: 1000000 },
+      { slug: 'm-low', name: 'Grok 4.7 (Low)', qualityValue: 35, contextWindowTokens: 1000000 }
+    ];
+    const hit = deggoLookup(deggo, {})({ id: 'grok-4.7', name: 'Grok 4.7', limit: { context: 1000000 } });
+    assert.equal(hit.entry.slug, 'm-max');
+    assert.equal(hit.matchedBy, 'name');
+  });
+  it('does not name-match when only non-Max variants exist', () => {
+    const deggo = [
+      { slug: 'g-xhigh', name: 'Grok 4.7 (Xhigh)', qualityValue: 44, contextWindowTokens: 1000000 },
+      { slug: 'g-high', name: 'Grok 4.7 (High)', qualityValue: 40, contextWindowTokens: 1000000 }
+    ];
+    assert.equal(deggoLookup(deggo, {})({ id: 'grok-4.7', name: 'Grok 4.7', limit: { context: 1000000 } }), null);
+  });
+  it('does not name-match across different context windows', () => {
+    const deggo = [{
+      slug: 'aa-80', name: 'DeepSeek V4.1 Flash 1214 (Max)', qualityValue: 45.2,
+      contextWindowTokens: 524288
+    }];
+    const model = { id: 'deepseek-v4.1-flash', name: 'DeepSeek V4.1 Flash 1214', limit: { context: 1000000 } };
+    assert.equal(deggoLookup(deggo, {})(model), null);
+  });
+  it('propagates a strong match to same-canonical siblings (fast tier)', () => {
+    const deggo = [{
+      slug: 'aa-80', name: 'DeepSeek V4.1 Flash 1214 (Max)', qualityValue: 45.2,
+      contextWindowTokens: 1000000
+    }];
+    const flash = { id: 'deepseek-v4.1-flash', canonical_id: 'deepseek/deepseek-v4.1-flash-1214', name: 'DeepSeek V4.1 Flash 1214', limit: { context: 1000000 } };
+    const fast = { id: 'deepseek-v4.1-flash-fast', canonical_id: 'deepseek/deepseek-v4.1-flash-1214', name: 'DeepSeek V4.1 Flash 1214 Fast', limit: { context: 1000000 } };
+    const find = deggoLookup(deggo, {}, [flash, fast]);
+    assert.equal(find(flash).matchedBy, 'name');
+    const inherited = find(fast);
+    assert.equal(inherited.entry.slug, 'aa-80');
+    assert.equal(inherited.matchedBy, 'canonical-sibling');
+    assert.equal(inherited.variant, 'Max');
+  });
+  it('does not propagate suffix matches to siblings', () => {
+    const deggo = [{ slug: 'z-deepseek-v4.1-flash', qualityValue: 40 }];
+    const flash = { id: 'deepseek-v4.1-flash', canonical_id: 'deepseek/deepseek-v4.1-flash-1214' };
+    const fast = { id: 'deepseek-v4.1-flash-fast', canonical_id: 'deepseek/deepseek-v4.1-flash-1214' };
+    const find = deggoLookup(deggo, {}, [flash, fast]);
+    assert.equal(find(flash).matchedBy, 'suffix');
+    assert.equal(find(fast), null);
+  });
+  it('refuses sibling inheritance when siblings matched different rows', () => {
+    const deggo = [
+      { slug: 'aa-a', name: 'Other X (Max)', qualityValue: 40, contextWindowTokens: 100 },
+      { slug: 'aa-b', name: 'Shared Name (Max)', qualityValue: 41, contextWindowTokens: 100 }
+    ];
+    const anchors = { 'm-one': { slug: 'aa-a', variant: 'Max', canonicalId: 'acme/shared' } };
+    const catalog = [
+      { id: 'm-one', canonical_id: 'acme/shared', name: 'Other X', limit: { context: 100 } },
+      { id: 'm-two', canonical_id: 'acme/shared', name: 'Shared Name', limit: { context: 100 } },
+      { id: 'm-three', canonical_id: 'acme/shared', name: 'No Match Name', limit: { context: 100 } }
+    ];
+    const find = deggoLookup(deggo, anchors, catalog);
+    assert.equal(find(catalog[0]).matchedBy, 'anchor');
+    assert.equal(find(catalog[1]).matchedBy, 'name');
+    assert.equal(find(catalog[2]), null);
+  });
 });
 
 describe('retention docs', () => {
