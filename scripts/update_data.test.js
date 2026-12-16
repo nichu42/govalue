@@ -12,6 +12,10 @@ const {
   normalizePlanKey,
   parseLabeledValues,
   parseConsole,
+  parseConsoleMixes,
+  consoleBundleUrls,
+  formulaEstimates,
+  compareFormulaToScrape,
   isFreeModel,
   validateLimits,
   guardAgainstDrift,
@@ -128,6 +132,118 @@ describe('validateLimits', () => {
   it('detects $0 list price as free', () => {
     assert.equal(isFreeModel(model('f', true)), true);
     assert.equal(isFreeModel(model('a')), false);
+  });
+});
+
+describe('parseConsoleMixes', () => {
+  const mixEntries = n => Array.from({ length: n }, (_, i) => `"m${i}":{input:1,cached:2,output:3}`).join(',');
+  it('parses the generic mix and per-model mixes (quoted and bare keys, e-notation)', () => {
+    const js = `oi={input:800,cached:65e3,output:250},si={"grok-4.7":{input:390,cached:32500,output:120},hy4:{input:830,cached:71500,output:295},${mixEntries(8)}}`;
+    const mixes = parseConsoleMixes(js);
+    assert.deepEqual(mixes.generic, { input: 800, cached: 65000, output: 250 });
+    assert.deepEqual(mixes.perModel.get('grok-4.7'), { input: 390, cached: 32500, output: 120 });
+    assert.deepEqual(mixes.perModel.get('hy4'), { input: 830, cached: 71500, output: 295 });
+    assert.equal(mixes.perModel.size, 10);
+  });
+  it('returns null without a generic mix or with too few per-model entries', () => {
+    assert.equal(parseConsoleMixes(`si={"a":{input:1,cached:2,output:3}}`), null);
+    assert.equal(parseConsoleMixes(`oi={input:800,cached:65e3,output:250},si={"a":{input:1,cached:2,output:3}}`), null);
+    assert.equal(parseConsoleMixes(''), null);
+    assert.equal(parseConsoleMixes(null), null);
+  });
+});
+
+describe('consoleBundleUrls', () => {
+  it('finds go bundle assets (deduped, landing chunks excluded)', () => {
+    const html = '<link href="/console/_build/assets/go-AbC123.js">'
+      + '<script src="/console/_build/assets/go-AbC123.js"></script>'
+      + '<link href="/console/_build/assets/landing-go-hero-XyZ.js">';
+    assert.deepEqual(consoleBundleUrls(html), ['https://opencode.ai/console/_build/assets/go-AbC123.js']);
+    assert.deepEqual(consoleBundleUrls('<p>nothing</p>'), []);
+  });
+});
+
+describe('formulaEstimates', () => {
+  const mixes = {
+    generic: { input: 800, cached: 65000, output: 250 },
+    perModel: new Map([['deepseek-v4.1-flash', { input: 410, cached: 71300, output: 310 }]])
+  };
+  const priced = (id, monthly, pin, pout, read) => ({
+    id,
+    go: { monthly_usage: monthly },
+    cost: { text: { input: { price: pin, cache: { read } }, output: { price: pout } } }
+  });
+  it('reproduces the console figures for an own-mix model (flash 43300/86700)', () => {
+    const { map, issues } = formulaEstimates(
+      [priced('deepseek-v4.1-flash', { go: 100, 'go-plus': 200, 'go-teams': 105 }, 0.15, 0.6, 0.003)],
+      mixes, 0.2
+    );
+    assert.deepEqual(issues, []);
+    assert.equal(map.get('deepseek-v4.1-flash').go, 43300);
+    assert.equal(map.get('deepseek-v4.1-flash').plus, 86700);
+    assert.equal(map.get('deepseek-v4.1-flash')['go-plus'], 86700);
+  });
+  it('falls back to the generic mix for unmapped models (fast 4300/17200)', () => {
+    const { map, issues } = formulaEstimates(
+      [priced('deepseek-v4.1-flash-fast', { go: 20, 'go-plus': 80, 'go-teams': 25 }, 0.3, 1.2, 0.006)],
+      mixes, 0.2
+    );
+    assert.deepEqual(issues, []);
+    assert.equal(map.get('deepseek-v4.1-flash-fast').go, 4300);
+    assert.equal(map.get('deepseek-v4.1-flash-fast').plus, 17200);
+  });
+  it('uses the input price when no cache-read price is published', () => {
+    const model = priced('x', { go: 10, 'go-plus': 40 }, 0.1, 0.2, undefined);
+    delete model.cost.text.input.cache;
+    const { map, issues } = formulaEstimates([model], mixes, 0.2);
+    assert.deepEqual(issues, []);
+    // generic mix at input price: blended (80+6500+50)/1e6 = $0.00663 → 2/0.00663 ≈ 302
+    assert.equal(map.get('x').go, 302);
+  });
+  it('treats a missing monthly allowance as unlimited, with no estimates', () => {
+    const model = { id: 'freebie', go: {}, cost: { text: { input: { price: 0 }, output: { price: 0 } } } };
+    const { map, issues } = formulaEstimates([model], mixes, 0.2);
+    assert.deepEqual(issues, []);
+    const entry = map.get('freebie');
+    assert.equal(entry.go, null);
+    assert.equal(entry.unlimited, true);
+  });
+  it('scales a catalog-published requests figure instead of pricing the mix', () => {
+    const model = priced('pub', { go: 100, 'go-plus': 300 }, 5, 9, 9);
+    model.go.requests = 1000;
+    const { map, issues } = formulaEstimates([model], mixes, 0.2);
+    assert.deepEqual(issues, []);
+    assert.equal(map.get('pub').go, 1000);
+    assert.equal(map.get('pub').plus, 3000);
+  });
+  it('reports an issue when a paid model cannot be priced', () => {
+    const model = { id: 'broken', go: { monthly_usage: { go: 10 } } };
+    const { issues } = formulaEstimates([model], mixes, 0.2);
+    assert.equal(issues.length, 1);
+    assert.ok(issues[0].includes('broken'));
+  });
+});
+
+describe('compareFormulaToScrape', () => {
+  const cells = (n, go, plus) => new Map(
+    Array.from({ length: n }, (_, i) => [`m${i}`, { go, plus }])
+  );
+  it('accepts identical maps and maps with only tiny SSR-lag diffs', () => {
+    const a = cells(8, 1000, 2000);
+    const laggy = cells(8, 1005, 1990); // ≤0.5% apart, like the stale SSR snapshot
+    assert.deepEqual(compareFormulaToScrape(a, laggy), { compared: 16, divergent: 0, ok: true });
+  });
+  it('rejects when many cells diverge by more than 2%', () => {
+    const a = cells(8, 1000, 2000);
+    const wrong = cells(8, 5000, 9000);
+    const result = compareFormulaToScrape(a, wrong);
+    assert.equal(result.ok, false);
+    assert.ok(result.divergent > result.compared * 0.1);
+  });
+  it('cannot convict on fewer than 10 comparable cells', () => {
+    const result = compareFormulaToScrape(cells(2, 1000, 2000), cells(2, 1, 1));
+    assert.equal(result.compared, 4);
+    assert.equal(result.ok, true);
   });
 });
 

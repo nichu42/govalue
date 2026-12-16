@@ -99,16 +99,23 @@ costPerRequest = (monthlyLimit × 0.20) / estRequests5h
 requestsMonth  = estRequests5h × 5
 ```
 
-`estRequests5h` is the only value on this site that is scraped rather than fetched from an API. It lives in the
-server-rendered table at <https://opencode.ai/console/go#limits>. The scraper reads each row's `data-model`
-(or `data-id`) attribute and its typed allowance cells (`data-allowance-type="requests|usage"`), parsing each
-cell as generic `Plan: value` pairs so a new plan column is picked up instead of breaking the parse. It then
-validates the result against the API: every paid chat model must have a row, scraped ids must all exist in the
-catalog, monthly limits, and the Go Plus ÷ Go ratio must all agree. Free ($0) models never carry estimates, so a
-console table that lags behind the catalog for them does not fail the build. A drift guard compares per-request cost with the previous snapshot; if more than half the rows move
-outside 0.5×–2×, the scrape is treated as bad. In both cases the build keeps going: rows the scrape missed are
-backfilled per model from the previous snapshot's estimates (recombined with the fresh monthly limits) and the
-banner names how many models show last-good numbers.
+`estRequests5h` is computed, not scraped. OpenCode publishes no estimate through an API; the console page derives
+it in the browser from the same catalog above. Each model carries an assumed token mix per request (input /
+cached / output tokens, hardcoded in the console's JS bundle with a generic fallback mix for models without an
+entry), priced at catalog token prices — cache reads only; cache writes and price multipliers do not enter — and
+requests per 5 hours are `monthly × 0.20 ÷ blended cost per request`, rounded to three significant figures. The
+build replicates that formula, parsing the mixes out of the bundle it links from <https://opencode.ai/console/go>
+at build time. As a safety net it also scrapes the server-rendered table (each row's `data-model` attribute and
+typed allowance cells, parsed as generic `Plan: value` pairs) and cross-checks: if formula and scrape disagree
+by more than 2% on many rows — meaning the console's math changed structurally — the scrape wins instead. The
+scrape path validates against the API as before (every paid chat model must have a row, ids must exist in the
+catalog, monthly limits and the Go Plus ÷ Go ratio must agree); free ($0) models have no monthly allowance and
+show as unlimited either way. A drift guard compares per-request cost with the previous snapshot; if more than
+half the rows move outside 0.5×–2×, the source is treated as bad. In both cases the build keeps going: rows the
+active source missed are backfilled per model from the previous snapshot's estimates (recombined with the fresh
+monthly limits) and the banner names how many models show last-good numbers. Because the formula reads the live
+catalog, a newly added model gets estimates immediately, even while the console's server-rendered table still
+lags behind the catalog.
 
 Go Teams counts are derived until OpenCode publishes its own estimates: Teams requests are scaled from its
 monthly allowance. If the console ever publishes a `Go Teams` column, the scraper uses it directly. The
@@ -176,7 +183,7 @@ The build fetches four sources and records a status per source:
 | Source | Used for |
 | --- | --- |
 | `opencode.ai/inference/go/v1/models` | catalog, prices, context, capabilities, release dates, privacy flags, monthly limits |
-| `opencode.ai/console/go` | estimated requests per 5 hours — published only as rendered numbers (the catalog API carries no `requests` field; confirmed Dec 2026), hence the only scrape |
+| `opencode.ai/console/go` | estimated requests per 5 hours — replicated from the console page's own client-side formula (per-model token mixes parsed from its JS bundle, priced from the catalog); the server-rendered table is scraped only as fallback and cross-check |
 | `models.deggo.fyi/api/models` | Quality (Value and blended price shown for reference only) |
 | `opencode.ai/docs/console/go/` | documented retention days |
 
@@ -184,8 +191,8 @@ The catalog fingerprint and the deggo score timestamp are polled hourly; a chang
 refresh. The twice-daily full run stays as a safety net for changes to request estimates and retention docs (the
 docs table has no version endpoint to poll).
 
-If the console scrape fails or is discarded, the site backfills per-model estimates from the last good snapshot
-and shows a banner naming the count. If deggo fails, every model renders unrated and the banner says so. If the
+If both the console formula and the scrape fail or are discarded, the site backfills per-model estimates from the
+last good snapshot and shows a banner naming the count. If deggo fails, every model renders unrated and the banner says so. If the
 docs table fails, only the ZDR flag is current. If the catalog itself fails, the build fails hard and a
 `auto-update-failure` issue is opened automatically — a failed refresh never looks like a fresh one.
 
@@ -200,8 +207,8 @@ become one digest entry on the [changelog page](./changelog.html), newest first,
 When the API flags and the docs disagree, the onset and resolution of the contradiction get their own entries;
 open contradictions are listed once as a correction entry — history is never rewritten, so feed entry ids stay
 stable.
-Scraped request estimates and deggo scores are excluded by design: estimates jitter between scrapes and score
-rescales land in batches, so neither would make a trustworthy per-model feed.
+Request estimates and deggo scores are excluded by design: estimates move with prices and mixes in batches and
+score rescales land the same way, so neither would make a trustworthy per-model feed.
 
 The same digest is published as an [Atom feed](./feed.xml), auto-discoverable from every page header.
 

@@ -173,6 +173,157 @@ function parseConsole(html) {
   return out;
 }
 
+// ---------------------------------------------------------------------------
+// Console estimates, replicated from the page's own client-side formula.
+//
+// opencode.ai/console/go publishes no request estimates through its API; the
+// browser computes them from the same catalog this build fetches. Each model
+// has an assumed token mix per request (input/cached/output tokens, hardcoded
+// in the page's JS bundle with a generic fallback mix for models without an
+// entry), priced at catalog prices — cache reads only, cache writes and price
+// multipliers do not enter — and requests/5h = monthly × 5h share ÷ blended
+// cost, rounded to 3 significant figures. The SSR table parseConsole() reads
+// is rendered from an older embedded snapshot and lags the catalog (it has
+// no deepseek-v4.1-flash-fast row while the hydrated page shows 4300/17200),
+// so the formula is primary and the scrape is fallback + cross-check.
+// Verified against the live console Dec 2026: reproduces every figure the
+// hydrated page publishes.
+// ---------------------------------------------------------------------------
+
+const MIX_NUM = String.raw`\d+(?:\.\d+)?(?:e[+-]?\d+)?`;
+
+function parseConsoleMixes(js) {
+  if (!js) return null;
+  const genericMatch = String(js).match(new RegExp(
+    `=\\{input:(${MIX_NUM}),cached:(${MIX_NUM}),output:(${MIX_NUM})\\},[A-Za-z_$][\\w$]*=\\{`
+  ));
+  if (!genericMatch) return null;
+  const generic = {
+    input: Number(genericMatch[1]),
+    cached: Number(genericMatch[2]),
+    output: Number(genericMatch[3])
+  };
+  const perModel = new Map();
+  const entryRe = new RegExp(
+    `(?:\"([a-z0-9.\\-]+)\"|([A-Za-z_$][\\w$]*)):\\{input:(${MIX_NUM}),cached:(${MIX_NUM}),output:(${MIX_NUM})\\}`,
+    'g'
+  );
+  for (const m of String(js).matchAll(entryRe)) {
+    perModel.set(m[1] || m[2], {
+      input: Number(m[3]),
+      cached: Number(m[4]),
+      output: Number(m[5])
+    });
+  }
+  // A restructured bundle that yields almost nothing must not silently
+  // produce generic-mix estimates for every mapped model.
+  if (perModel.size < 10) return null;
+  return { generic, perModel };
+}
+
+function consoleBundleUrls(html) {
+  const urls = [];
+  for (const m of String(html).matchAll(/(?:href|src)="(\/console\/_build\/assets\/go-[A-Za-z0-9_-]+\.js)"/g)) {
+    const url = new URL(m[1], CONSOLE_URL).href;
+    if (!urls.includes(url)) urls.push(url);
+  }
+  return urls.slice(0, 3);
+}
+
+function round3Sig(x) {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 2);
+  return Math.round(x / step) * step;
+}
+
+// Blended dollars per request under the console's mix: cache reads only,
+// falling back to the input price when a model publishes no read price
+// (their `cacheRead ?? input` rule).
+function consolePerRequest(model, mix) {
+  const text = model.cost && model.cost.text;
+  const input = text && text.input ? text.input.price : null;
+  const output = text && text.output ? text.output.price : null;
+  if (!Number.isFinite(input) || !Number.isFinite(output)) return null;
+  const cacheRead = text.input.cache && Number.isFinite(text.input.cache.read)
+    ? text.input.cache.read
+    : input;
+  return (mix.input * input + mix.cached * cacheRead + mix.output * output) / 1e6;
+}
+
+// Estimates in the parseConsole() entry shape, so downstream allowance
+// building, drift guard and backfill treat both sources identically.
+// Go Plus is keyed twice ('plus' for the scrape's shape, 'go-plus' for the
+// plan's requestsKey) so the formula's exact Plus figures are used instead
+// of re-deriving them from Go.
+function formulaEstimates(chatModels, mixes, share) {
+  const out = new Map();
+  const issues = [];
+  for (const model of chatModels) {
+    const monthly = model.go && model.go.monthly_usage ? model.go.monthly_usage : null;
+    const entry = {
+      go: null, plus: null, 'go-plus': null, teams: null,
+      goUnlimited: false, plusUnlimited: false, teamsUnlimited: false, unlimited: false,
+      goMonthly: monthly && Number.isFinite(monthly.go) ? monthly.go : null,
+      plusMonthly: monthly && Number.isFinite(monthly['go-plus']) ? monthly['go-plus'] : null,
+      teamsMonthly: monthly && Number.isFinite(monthly['go-teams']) ? monthly['go-teams'] : null
+    };
+    if (!monthly) {
+      // No monthly allowance: the console treats the model as unlimited.
+      entry.goUnlimited = true;
+      entry.plusUnlimited = true;
+      entry.teamsUnlimited = true;
+      entry.unlimited = true;
+      out.set(model.id, entry);
+      continue;
+    }
+    const published = model.go && Number.isFinite(model.go.requests) ? model.go.requests : null;
+    if (published !== null && Number.isFinite(monthly.go) && monthly.go > 0) {
+      // Catalog-published branch (their "fi"): Go verbatim, Plus scaled by
+      // the monthly ratio; plan 5h shares are equal.
+      entry.go = published;
+      entry.plus = entry['go-plus'] = Number.isFinite(monthly['go-plus'])
+        ? round3Sig(published * (monthly['go-plus'] / monthly.go))
+        : null;
+    } else {
+      const mix = mixes.perModel.get(model.id) || mixes.generic;
+      const perRequest = consolePerRequest(model, mix);
+      if (!(perRequest > 0)) {
+        issues.push(`${model.id}: cannot price token mix`);
+      } else if (!Number.isFinite(monthly.go)) {
+        issues.push(`${model.id}: paid model without Go monthly`);
+      } else {
+        entry.go = round3Sig((share * monthly.go) / perRequest);
+        entry.plus = entry['go-plus'] = Number.isFinite(monthly['go-plus'])
+          ? round3Sig((share * monthly['go-plus']) / perRequest)
+          : null;
+      }
+    }
+    out.set(model.id, entry);
+  }
+  return { map: out, issues };
+}
+
+// Formula vs SSR scrape agreement. Genuine SSR lag observed Dec 2026 was
+// ≤0.5% on every comparable cell; structural divergence (the console
+// changing its math) shows up as many cells off by far more.
+function compareFormulaToScrape(formula, scraped) {
+  let compared = 0;
+  let divergent = 0;
+  for (const [id, f] of formula) {
+    const s = scraped.get(id);
+    if (!s) continue;
+    for (const key of ['go', 'plus']) {
+      const a = f[key];
+      const b = s[key];
+      if (Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0) {
+        compared += 1;
+        if (Math.abs(a - b) / b > 0.02) divergent += 1;
+      }
+    }
+  }
+  const ok = compared < 10 || divergent <= compared * 0.1;
+  return { compared, divergent, ok };
+}
+
 function monthlyFor(model, key) {
   return model.go && model.go.monthly_usage && model.go.monthly_usage[key];
 }
@@ -421,29 +572,58 @@ async function main() {
   const models = catalog.models.map(m => ({ ...m })).sort((a, b) => a.name.localeCompare(b.name));
   const chatModels = models.filter(m => m.type === 'chat');
 
-  // Console scrape. Partial results are kept: rows the scrape missed are
-  // backfilled from the previous snapshot below, so a redesign or a single
-  // new model degrades to a banner + last-good numbers, never to blank all
-  // allowances.
+  // Console estimates: replicated client-side formula (primary), SSR table
+  // scrape (fallback + cross-check). Partial results are kept either way:
+  // rows a source missed are backfilled from the previous snapshot below,
+  // so a redesign or a single new model degrades to a banner + last-good
+  // numbers, never to blank all allowances.
   let scraped = new Map();
   let limitIssues = [];
   let limitsFresh = false;
+  let consoleHtml = null;
   try {
-    const html = await fetchWithRetry(CONSOLE_URL, { as: 'text' });
-    scraped = parseConsole(html);
-    limitIssues = validateLimits(chatModels, scraped);
-    if (limitIssues.length) {
-      console.warn(`Console table validation: ${limitIssues.length} issue(s)`);
-      limitIssues.slice(0, 10).forEach(issue => console.warn(`  - ${issue}`));
-      console.warn('Continuing with partial scrape; missing rows backfill from the previous snapshot.');
-    } else {
-      limitsFresh = true;
-    }
-    status.limits = limitIssues.length === 0;
+    consoleHtml = await fetchWithRetry(CONSOLE_URL, { as: 'text' });
   } catch (err) {
     console.warn(`Console limits unavailable, backfilling from previous snapshot: ${err.message}`);
-    status.limits = false;
-    scraped = new Map();
+  }
+  if (consoleHtml) {
+    scraped = parseConsole(consoleHtml);
+    limitIssues = validateLimits(chatModels, scraped);
+    let formula = null;
+    for (const bundleUrl of consoleBundleUrls(consoleHtml)) {
+      try {
+        const mixes = parseConsoleMixes(await fetchWithRetry(bundleUrl, { as: 'text' }));
+        if (mixes) {
+          formula = formulaEstimates(chatModels, mixes, plansConfig.rules.rollingShare);
+          break;
+        }
+      } catch (err) {
+        console.warn(`Console bundle unavailable (${bundleUrl}): ${err.message}`);
+      }
+    }
+    if (formula && !formula.issues.length) {
+      const check = compareFormulaToScrape(formula.map, scraped);
+      if (check.ok) {
+        console.log(`Console formula: estimates for ${formula.map.size} models (cross-check vs SSR scrape: ${check.divergent}/${check.compared} cells >2% apart)`);
+        scraped = formula.map;
+        limitIssues = [];
+        limitsFresh = true;
+      } else {
+        console.warn(`Console formula diverges from SSR scrape (${check.divergent}/${check.compared} cells >2% apart): using scrape`);
+      }
+    } else if (formula) {
+      console.warn(`Console formula incomplete (${formula.issues.slice(0, 3).join('; ')}): using scrape`);
+    }
+    if (!limitsFresh) {
+      if (limitIssues.length) {
+        console.warn(`Console table validation: ${limitIssues.length} issue(s)`);
+        limitIssues.slice(0, 10).forEach(issue => console.warn(`  - ${issue}`));
+        console.warn('Continuing with partial estimates; missing rows backfill from the previous snapshot.');
+      } else {
+        limitsFresh = true;
+      }
+    }
+    status.limits = limitsFresh;
   }
 
   // Drift guard: a bad scrape backfills instead of publishing.
@@ -824,6 +1004,10 @@ module.exports = {
   normalizePlanKey,
   parseLabeledValues,
   parseConsole,
+  parseConsoleMixes,
+  consoleBundleUrls,
+  formulaEstimates,
+  compareFormulaToScrape,
   isFreeModel,
   validateLimits,
   guardAgainstDrift,
