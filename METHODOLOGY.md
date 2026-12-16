@@ -104,13 +104,36 @@ costPerRequest = (monthlyLimit × 0.20) / estRequests5h
 requestsMonth  = estRequests5h × 5
 ```
 
-`estRequests5h` is computed, not scraped. OpenCode publishes no estimate through an API; the console page derives
-it in the browser from the same catalog above. Each model carries an assumed token mix per request (input /
-cached / output tokens, hardcoded in the console's JS bundle with a generic fallback mix for models without an
-entry), priced at catalog token prices — cache reads only; cache writes and price multipliers do not enter — and
-requests per 5 hours are `monthly × 0.20 ÷ blended cost per request`, rounded to three significant figures. The
-build replicates that formula, parsing the mixes out of the bundle it links from <https://opencode.ai/console/go>
-at build time. As a safety net it also scrapes the server-rendered table (each row's `data-model` attribute and
+**How OpenCode estimates requests — their math, replicated.** OpenCode publishes no estimate through an API. The
+console page computes one in the browser from the same catalog above, using an assumed token mix per request — how
+many input, cached and output tokens a *typical* request to that model uses. The mixes are hardcoded in the page's
+JS bundle: a per-model table (currently 29 entries; e.g. DeepSeek V4.1 Flash at 410 input / 71,300 cached / 310
+output) plus a generic fallback (800 / 65,000 / 250) for models without an entry. Each mix is priced at catalog
+list prices — cache reads only; cache writes and time-of-day price multipliers do not enter — and divided into the
+allowance:
+
+```
+perRequest    = (mix.input·input + mix.cached·cacheRead + mix.output·output) / 1,000,000   # USD per request
+estRequests5h = monthlyLimit × 5hShare ÷ perRequest                                       # 3 significant figures
+```
+
+`5hShare` is the 5-hour fraction of the monthly allowance from the console's plan limits (0.20 for Go and Go Plus,
+the published rule above). Worked examples against the live console (Dec 2026):
+
+* **DeepSeek V4.1 Flash (Go)** — own mix: (410×$0.15 + 71,300×$0.003 + 310×$0.60) = $461.40 per 1M mix-tokens,
+  i.e. $0.0004614 per request; $100 × 0.20 ÷ $0.0004614 ≈ **43,300**.
+* **DeepSeek V4.1 Flash Fast (Go)** — no own entry, generic mix: (800×$0.30 + 65,000×$0.006 + 250×$1.20) = $930,
+  i.e. $0.00093 per request; $20 × 0.20 ÷ $0.00093 ≈ **4,300** (Go Plus: $80 × 0.20 ÷ $0.00093 ≈ **17,200**).
+
+This is OpenCode's estimate of typical usage reproduced, not a GoValue model: we choose none of the mixes, shares
+or rounding. The build parses the mixes from the bundle it links from <https://opencode.ai/console/go> at build
+time, so the numbers track the live page even when only the catalog changes. (Not to be confused with Go Value's
+blend above: that is our fixed-weight heuristic *including* cache writes; this is per-model mixes with cache writes
+ignored, and exists only to reproduce the published request counts.) If the catalog ever publishes its own
+`requests` figure, the console uses it verbatim for Go and scales it by the monthly ratio for the other plans; the
+build mirrors that branch too. Models with no monthly allowance are unlimited in their math and show as such here.
+
+As a safety net the build also scrapes the server-rendered table (each row's `data-model` attribute and
 typed allowance cells, parsed as generic `Plan: value` pairs) and cross-checks: if formula and scrape disagree
 by more than 2% on many rows — meaning the console's math changed structurally — the scrape wins instead. The
 scrape path validates against the API as before (every paid chat model must have a row, ids must exist in the
