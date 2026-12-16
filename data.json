@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:29:16.399Z",
+  "updatedAt": "2026-12-16T11:38:47.582Z",
   "catalogHash": "1dcdd16732c02f90c65acd4daa3b61f01306f6636478fcc5f98d66f2648f86bb",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-16T11:28:38.258Z"
+    "deggoUpdatedAt": "2026-12-16T11:33:39.802Z"
   },
   "plans": [
     {
@@ -56,7 +56,7 @@
   "counts": {
     "models": 39,
     "chat": 32,
-    "rated": 27,
+    "rated": 28,
     "ratedChat": 26,
     "free": 3,
     "freeChat": 3,
@@ -1873,8 +1873,15 @@
         "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
         "source": "https://opencode.ai/console/go"
       },
-      "deggo": null,
-      "value": null,
+      "deggo": {
+        "slug": "gpt-6-luna",
+        "variant": "Max",
+        "quality": 36.9,
+        "value": 33.7,
+        "blended": 0.077,
+        "matchedBy": "canonical"
+      },
+      "value": 35.1,
       "blended": 0.0364,
       "affordability": 0.9524,
       "api": {
