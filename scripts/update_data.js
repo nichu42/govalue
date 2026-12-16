@@ -454,7 +454,7 @@ function guardAgainstDrift(chatModels, scraped, previous) {
 // 3. deggo quality
 // ---------------------------------------------------------------------------
 
-function deggoLookup(models, anchors) {
+function deggoLookup(models, anchors, catalogModels) {
   const bySlug = new Map();
   const activeBySlug = new Map();
   for (const entry of models) {
@@ -475,10 +475,43 @@ function deggoLookup(models, anchors) {
     if (byNormalized.has(key)) byNormalized.set(key, null);
     else byNormalized.set(key, slug);
   }
-  return function find(model) {
+  // deggo rows for AA-benchmarked releases often carry a UUID slug with no
+  // model identity in it, so identifier tiers miss them. Two structured
+  // tiers cover those cases without fuzzy name guessing: deggo's own
+  // models.dev link (canonical id equality), and an exact name match
+  // (variant parenthetical stripped) that is unique among live scored
+  // rows, restricted to Max/plain variants with equal context windows.
+  // Anything ambiguous falls through to the suggester, never to a guess.
+  const nameVariant = name => {
+    const m = String(name || '').match(/\(([^)]+)\)\s*$/);
+    return m ? m[1].trim() : null;
+  };
+  const baseName = name => normalizeName(String(name || '').replace(/\s*\([^)]*\)\s*$/, ''));
+  const byCanonical = new Map();
+  const byExactName = new Map();
+  for (const entry of activeBySlug.values()) {
+    const canonicalId = entry.modelsDev && entry.modelsDev.id;
+    if (canonicalId) {
+      if (!byCanonical.has(canonicalId)) byCanonical.set(canonicalId, []);
+      byCanonical.get(canonicalId).push(entry);
+    }
+    if (Number.isFinite(entry.qualityValue)) {
+      const key = baseName(entry.name);
+      if (key) {
+        if (!byExactName.has(key)) byExactName.set(key, []);
+        byExactName.get(key).push(entry);
+      }
+    }
+  }
+  const catalogContext = model => {
+    if (Number.isFinite(model.context)) return model.context;
+    if (model.limit && Number.isFinite(model.limit.context)) return model.limit.context;
+    return null;
+  };
+  function findOne(model) {
     const anchor = anchors[model.id];
+    const canonical = model.canonicalId || model.canonical_id || null;
     if (anchor && anchor.slug) {
-      const canonical = model.canonicalId || model.canonical_id || null;
       if (anchor.canonicalId && canonical !== anchor.canonicalId) {
         // Fail closed: the configured anchor was verified against another
         // release, and fallback matching must not guess a replacement.
@@ -491,6 +524,27 @@ function deggoLookup(models, anchors) {
     if (activeBySlug.has(clean)) return { entry: activeBySlug.get(clean), variant: null, matchedBy: 'slug' };
     const normHit = byNormalized.get(normalizeName(clean));
     if (normHit) return { entry: activeBySlug.get(normHit), variant: null, matchedBy: 'normalized' };
+    if (canonical) {
+      const candidates = byCanonical.get(canonical) || [];
+      if (candidates.length === 1) {
+        return { entry: candidates[0], variant: nameVariant(candidates[0].name), matchedBy: 'canonical' };
+      }
+    }
+    const wanted = baseName(model.name);
+    if (wanted) {
+      const context = catalogContext(model);
+      const candidates = (byExactName.get(wanted) || []).filter(entry => {
+        const variant = nameVariant(entry.name);
+        // Effort choice is editorial: only Max rows (or variant-less rows)
+        // may link automatically; anything else needs a human anchor.
+        if (variant !== null && !/^max$/i.test(variant)) return false;
+        if (!Number.isFinite(entry.contextWindowTokens)) return false;
+        return context === null || entry.contextWindowTokens === context;
+      });
+      if (candidates.length === 1) {
+        return { entry: candidates[0], variant: nameVariant(candidates[0].name), matchedBy: 'name' };
+      }
+    }
     let fallback = null;
     for (const [slug, entry] of activeBySlug) {
       if (slug.endsWith(clean) || clean.endsWith(slug)) {
@@ -499,6 +553,41 @@ function deggoLookup(models, anchors) {
       }
     }
     return fallback ? { entry: fallback, variant: null, matchedBy: 'suffix' } : null;
+  }
+  // Same-canonical siblings (e.g. a paid id and its free/fast tier) are the
+  // same release: if one id matched by a strong tier, siblings inherit that
+  // row. Suffix matches are too weak to propagate, and a canonical group
+  // whose members matched different rows is left alone.
+  const siblingByCanonical = new Map();
+  if (Array.isArray(catalogModels) && catalogModels.length) {
+    const strong = new Map();
+    for (const model of catalogModels) {
+      const hit = findOne(model);
+      if (!hit || hit.matchedBy === 'suffix') continue;
+      const canonical = model.canonicalId || model.canonical_id || null;
+      if (!canonical) continue;
+      if (!strong.has(canonical)) {
+        strong.set(canonical, { entry: hit.entry, variant: hit.variant, sourceId: model.id });
+      } else {
+        const prev = strong.get(canonical);
+        if (prev && prev.entry.slug !== hit.entry.slug) strong.set(canonical, null);
+      }
+    }
+    for (const [canonical, hit] of strong) {
+      if (hit) siblingByCanonical.set(canonical, hit);
+    }
+  }
+  return function find(model) {
+    const anchor = anchors[model.id];
+    const canonical = model.canonicalId || model.canonical_id || null;
+    if (anchor && anchor.canonicalId && canonical !== anchor.canonicalId) return null;
+    const hit = findOne(model);
+    if (hit) return hit;
+    const inherited = canonical ? siblingByCanonical.get(canonical) : null;
+    if (inherited && inherited.sourceId !== model.id) {
+      return { entry: inherited.entry, variant: inherited.variant, matchedBy: 'canonical-sibling' };
+    }
+    return hit;
   };
 }
 
@@ -659,7 +748,7 @@ async function main() {
   } catch (err) {
     console.warn(`deggo unavailable: ${err.message}`);
   }
-  const findDeggo = deggoLookup(deggoModels, anchors);
+  const findDeggo = deggoLookup(deggoModels, anchors, chatModels);
 
   // Retention docs
   let docMap = new Map();

@@ -72,10 +72,15 @@ Matching is deliberate, not fuzzy:
    rows, to the variant used, pinned to the OpenCode canonical id of the release it was verified against. Example:
    `glm-5.3 → glm-5-3`, variant `Max`. If OpenCode reuses a model id for a different release, the canonical id no
    longer matches and the anchor is ignored rather than borrowing the old release's score.
-2. Fallback: exact clean-id match, separator-insensitive identifier match (`qwen3.7-plus` is the same
-   identifier as `qwen3-7-plus`), then a unique `endsWith` match; archived deggo rows are ignored by fallback.
-   Ambiguous matches are rejected.
-3. Every row records how it matched (`anchor`, `slug`, `normalized`, `suffix`), and the modal shows the slug and variant.
+2. Automatic fallback tiers, every one fail-closed (archived deggo rows ignored, ambiguous matches rejected):
+   exact clean-id match; separator-insensitive identifier match (`qwen3.7-plus` is the same identifier as
+   `qwen3-7-plus`); a unique live row whose models.dev link equals the model's canonical id; a unique live
+   scored row whose name matches the catalog name exactly (effort-variant label stripped) at the same context
+   window, restricted to Max or variant-less rows — effort choice stays editorial otherwise; then a unique
+   `endsWith` match. Models sharing a canonical id (a paid id and its free/fast tier are the same release)
+   inherit a sibling's match from any tier except `endsWith`.
+3. Every row records how it matched (`anchor`, `slug`, `normalized`, `canonical`, `name`, `canonical-sibling`,
+   `suffix`), and the modal shows the slug and variant.
 4. **Unrated is not zero.** A model with no deggo score stays visible with an em dash, sorts last, and can be hidden
    with one checkbox. Nothing is imputed.
 5. **Fuzzy candidates never go live on their own.** A suggester lists similar deggo rows in the `deggo-mapping`
