@@ -10,6 +10,16 @@
     "variant": "Max",
     "canonicalId": "anthropic/claude-haiku-5-5"
   },
+  "deepseek-v4.1-flash": {
+    "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+    "variant": "Max",
+    "canonicalId": "deepseek/deepseek-v4.1-flash-1214"
+  },
+  "deepseek-v4.1-flash-fast": {
+    "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+    "variant": "Max",
+    "canonicalId": "deepseek/deepseek-v4.1-flash-1214"
+  },
   "deepseek-v4-pro": {
     "slug": "deepseek-v4-pro",
     "variant": "Max",
