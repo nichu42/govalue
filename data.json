@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-16T09:07:23.493Z",
+  "updatedAt": "2026-12-16T11:07:19.858Z",
   "catalogHash": "c696a9585f939a08cbcf3befe492a19f5d81e637f18b14444512685856c000ca",
   "sources": {
     "catalog": true,
-    "limits": false,
+    "limits": true,
     "deggo": true,
     "docs": true
   },
@@ -387,9 +387,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 4160,
-          "estMonth": 20800,
-          "perRequest": 0.002885,
+          "est5h": 4180,
+          "estMonth": 20900,
+          "perRequest": 0.002871,
           "unlimited": false,
           "stale": false
         },
@@ -545,9 +545,9 @@
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 86600,
-          "estMonth": 433000,
-          "perRequest": 0.000462,
+          "est5h": 86700,
+          "estMonth": 433500,
+          "perRequest": 0.000461,
           "unlimited": false,
           "stale": false
         },
@@ -688,25 +688,25 @@
       "allowance": {
         "go": {
           "monthly": 20,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
+          "est5h": 4300,
+          "estMonth": 21500,
+          "perRequest": 0.00093,
           "unlimited": false,
           "stale": false
         },
         "go-plus": {
           "monthly": 80,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
+          "est5h": 17200,
+          "estMonth": 86000,
+          "perRequest": 0.00093,
           "unlimited": false,
           "stale": false
         },
         "go-teams": {
           "monthly": 25,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
+          "est5h": 5375,
+          "estMonth": 26875,
+          "perRequest": 0.00093,
           "unlimited": false,
           "stale": false
         }
@@ -821,9 +821,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 568,
-          "estMonth": 2840,
-          "perRequest": 0.021127,
+          "est5h": 566,
+          "estMonth": 2830,
+          "perRequest": 0.021201,
           "unlimited": false,
           "stale": false
         },
@@ -1253,9 +1253,9 @@
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 18960,
-          "estMonth": 94800,
-          "perRequest": 0.001899,
+          "est5h": 18900,
+          "estMonth": 94500,
+          "perRequest": 0.001905,
           "unlimited": false,
           "stale": false
         },
@@ -1593,9 +1593,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 16920,
-          "estMonth": 84600,
-          "perRequest": 0.000709,
+          "est5h": 16900,
+          "estMonth": 84500,
+          "perRequest": 0.00071,
           "unlimited": false,
           "stale": false
         },
@@ -1914,9 +1914,9 @@
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 10840,
-          "estMonth": 54200,
-          "perRequest": 0.004428,
+          "est5h": 10800,
+          "estMonth": 54000,
+          "perRequest": 0.004444,
           "unlimited": false,
           "stale": false
         },
@@ -2021,9 +2021,9 @@
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 121400,
-          "estMonth": 607000,
-          "perRequest": 0.000329,
+          "est5h": 121000,
+          "estMonth": 605000,
+          "perRequest": 0.000331,
           "unlimited": false,
           "stale": false
         },
@@ -2450,9 +2450,9 @@
         },
         "go-plus": {
           "monthly": 120,
-          "est5h": 1176,
-          "estMonth": 5880,
-          "perRequest": 0.020408,
+          "est5h": 1180,
+          "estMonth": 5900,
+          "perRequest": 0.020339,
           "unlimited": false,
           "stale": false
         },
@@ -2554,9 +2554,9 @@
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 45600,
-          "estMonth": 228000,
-          "perRequest": 0.001053,
+          "est5h": 45700,
+          "estMonth": 228500,
+          "perRequest": 0.00105,
           "unlimited": false,
           "stale": false
         },
@@ -2780,9 +2780,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 13040,
-          "estMonth": 65200,
-          "perRequest": 0.00092,
+          "est5h": 13000,
+          "estMonth": 65000,
+          "perRequest": 0.000923,
           "unlimited": false,
           "stale": false
         },
@@ -2894,9 +2894,9 @@
         },
         "go-plus": {
           "monthly": 80,
-          "est5h": 15520,
-          "estMonth": 77600,
-          "perRequest": 0.001031,
+          "est5h": 15500,
+          "estMonth": 77500,
+          "perRequest": 0.001032,
           "unlimited": false,
           "stale": false
         },
@@ -3116,9 +3116,9 @@
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 9630,
-          "estMonth": 48150,
-          "perRequest": 0.003738,
+          "est5h": 9620,
+          "estMonth": 48100,
+          "perRequest": 0.003742,
           "unlimited": false,
           "stale": false
         },
@@ -3229,8 +3229,8 @@
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 164800,
-          "estMonth": 824000,
+          "est5h": 165000,
+          "estMonth": 825000,
           "perRequest": 0.000291,
           "unlimited": false,
           "stale": false
@@ -3670,9 +3670,9 @@
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 12930,
-          "estMonth": 64650,
-          "perRequest": 0.002784,
+          "est5h": 12900,
+          "estMonth": 64500,
+          "perRequest": 0.002791,
           "unlimited": false,
           "stale": false
         },
@@ -3902,9 +3902,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 648,
-          "estMonth": 3240,
-          "perRequest": 0.018519,
+          "est5h": 647,
+          "estMonth": 3235,
+          "perRequest": 0.018547,
           "unlimited": false,
           "stale": false
         },
@@ -4021,9 +4021,9 @@
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 1852,
-          "estMonth": 9260,
-          "perRequest": 0.006479,
+          "est5h": 1850,
+          "estMonth": 9250,
+          "perRequest": 0.006486,
           "unlimited": false,
           "stale": false
         },
@@ -4134,9 +4134,9 @@
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 5100,
-          "estMonth": 25500,
-          "perRequest": 0.007059,
+          "est5h": 5110,
+          "estMonth": 25550,
+          "perRequest": 0.007045,
           "unlimited": false,
           "stale": false
         },
