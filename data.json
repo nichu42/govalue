@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T22:29:41.703Z",
-  "catalogHash": "f4245988ff7e58c7f5f61bc48b9a7d7c65a559d24dd5263b5020c2d4871c2fd7",
+  "updatedAt": "2026-12-17T23:29:05.945Z",
+  "catalogHash": "8b3516840350f0f4003b6cf8c70b60bef82d0630c46ae6bf15417e84a2ba2c9e",
   "sources": {
     "catalog": true,
     "limits": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-17T22:25:40.446Z"
+    "deggoUpdatedAt": "2026-12-17T23:28:29.854Z"
   },
   "plans": [
     {
@@ -2229,7 +2229,7 @@
       "releaseDate": "2026-10-24",
       "lastUpdated": "2026-10-24",
       "knowledge": null,
-      "context": 262144,
+      "context": 1048576,
       "maxOutput": 131072,
       "modalities": {
         "input": [

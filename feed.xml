@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-17T22:29:41.703Z</updated>
+  <updated>2026-12-17T23:29:05.945Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Iceman Contributor Free: context 256k → 1M</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261217232905" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261217232905</id>
+      <updated>2026-12-17T23:29:05.945Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 17 Dec 2026, 23:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Iceman Contributor Free: context 256k → 1M&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>2 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261216162913" />

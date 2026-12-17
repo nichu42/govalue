@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261217232905",
+      "date": "2026-12-17T23:29:05.945Z",
+      "events": [
+        {
+          "type": "context",
+          "id": "iceman-contributor-free",
+          "name": "Iceman Contributor Free",
+          "text": "Iceman Contributor Free: context 256k → 1M"
+        }
+      ]
+    },
+    {
       "id": "c20261216162913",
       "date": "2026-12-16T16:29:13.953Z",
       "events": [
@@ -595,5 +607,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-17T22:29:41.703Z"
+  "updatedAt": "2026-12-17T23:29:05.945Z"
 }
