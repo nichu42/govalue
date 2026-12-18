@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261218172915",
+      "date": "2026-12-18T17:29:15.015Z",
+      "events": [
+        {
+          "type": "added",
+          "id": "jev-1.16",
+          "name": "Jev 1.16",
+          "text": "Jev 1.16 by Typesafe joined Go"
+        }
+      ]
+    },
+    {
       "id": "c20261218151500",
       "date": "2026-12-18T15:15:00.000Z",
       "title": "Site update: plan-adjusted Go Value, Pareto frontier & Est. tokens / 5h",
@@ -638,5 +650,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-18T16:27:17.606Z"
+  "updatedAt": "2026-12-18T17:29:15.015Z"
 }

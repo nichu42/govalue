@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-18T16:27:17.606Z</updated>
+  <updated>2026-12-18T17:29:15.015Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Jev 1.16 by Typesafe joined Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261218172915" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261218172915</id>
+      <updated>2026-12-18T17:29:15.015Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 18 Dec 2026, 17:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Jev 1.16 by Typesafe joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Site update: plan-adjusted Go Value, Pareto frontier &amp; Est. tokens / 5h</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261218151500" />
