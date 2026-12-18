@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:29:04.744Z",
+  "updatedAt": "2026-12-18T14:29:15.390Z",
   "catalogHash": "8b3516840350f0f4003b6cf8c70b60bef82d0630c46ae6bf15417e84a2ba2c9e",
   "sources": {
     "catalog": true,
@@ -17,7 +17,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-18T13:28:50.952Z"
+    "deggoUpdatedAt": "2026-12-18T14:28:57.794Z"
   },
   "plans": [
     {
@@ -56,8 +56,8 @@
   "counts": {
     "models": 37,
     "chat": 30,
-    "rated": 27,
-    "ratedChat": 25,
+    "rated": 22,
+    "ratedChat": 20,
     "free": 3,
     "freeChat": 3,
     "unlimited": 3,
@@ -161,12 +161,12 @@
       "deggo": {
         "slug": "reflection-beam",
         "variant": null,
-        "quality": 34.4,
-        "value": 28.6,
+        "quality": 33.3,
+        "value": 27.7,
         "blended": 0.22800000000000004,
         "matchedBy": "anchor"
       },
-      "value": 34.4,
+      "value": 33.3,
       "blended": 0,
       "affordability": 1,
       "api": {
@@ -275,12 +275,12 @@
       "deggo": {
         "slug": "claude-haiku-5-5",
         "variant": "Max",
-        "quality": 46.3,
-        "value": 42.4,
+        "quality": 45.1,
+        "value": 41.2,
         "blended": 0.077,
         "matchedBy": "anchor"
       },
-      "value": 42,
+      "value": 40.9,
       "blended": 0.0864,
       "affordability": 0.9068,
       "api": {
@@ -428,12 +428,12 @@
       "deggo": {
         "slug": "deepseek-v4-pro",
         "variant": "Max",
-        "quality": 34.9,
-        "value": 25.6,
+        "quality": null,
+        "value": null,
         "blended": 0.6908,
         "matchedBy": "anchor"
       },
-      "value": 27.4,
+      "value": null,
       "blended": 0.392,
       "affordability": 0.7828,
       "api": {
@@ -586,12 +586,12 @@
       "deggo": {
         "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
         "variant": "Max",
-        "quality": 45.2,
-        "value": 38.4,
+        "quality": 43.7,
+        "value": 37.1,
         "blended": 0.1842,
         "matchedBy": "anchor"
       },
-      "value": 40.4,
+      "value": 39.1,
       "blended": 0.1027,
       "affordability": 0.8951,
       "api": {
@@ -739,12 +739,12 @@
       "deggo": {
         "slug": "aa-80ecf181-9035-4955-b4b1-5fe885ebeb1d",
         "variant": "Max",
-        "quality": 45.2,
-        "value": 38.4,
+        "quality": 43.7,
+        "value": 37.1,
         "blended": 0.1842,
         "matchedBy": "anchor"
       },
-      "value": 38,
+      "value": 36.7,
       "blended": 0.2053,
       "affordability": 0.8404,
       "api": {
@@ -874,12 +874,12 @@
       "deggo": {
         "slug": "gemini-4-argon",
         "variant": "High",
-        "quality": 61.8,
-        "value": 38,
+        "quality": null,
+        "value": null,
         "blended": 2.94,
         "matchedBy": "anchor"
       },
-      "value": 37.6,
+      "value": null,
       "blended": 3.224,
       "affordability": 0.6088,
       "api": {
@@ -1426,12 +1426,12 @@
       "deggo": {
         "slug": "glm-5-3-flash",
         "variant": "Max",
-        "quality": 39,
-        "value": 35,
+        "quality": 38.1,
+        "value": 34.2,
         "blended": 0.101,
         "matchedBy": "anchor"
       },
-      "value": 34.7,
+      "value": 33.9,
       "blended": 0.1121,
       "affordability": 0.8888,
       "api": {
@@ -1533,12 +1533,12 @@
       "deggo": {
         "slug": "aa-fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
         "variant": "Max",
-        "quality": 50.1,
-        "value": 35.5,
+        "quality": 47.9,
+        "value": 33.9,
         "blended": 0.9019999999999999,
         "matchedBy": "anchor"
       },
-      "value": 35.1,
+      "value": 33.5,
       "blended": 1.0052,
       "affordability": 0.6991,
       "api": {
@@ -1769,12 +1769,12 @@
       "deggo": {
         "slug": "gpt-6-luna",
         "variant": "Max",
-        "quality": 36.9,
-        "value": 33.7,
+        "quality": 35.1,
+        "value": 32.1,
         "blended": 0.077,
         "matchedBy": "anchor"
       },
-      "value": 33.4,
+      "value": 31.9,
       "blended": 0.0864,
       "affordability": 0.9068,
       "api": {
@@ -1876,12 +1876,12 @@
       "deggo": {
         "slug": "gpt-6-luna",
         "variant": "Max",
-        "quality": 36.9,
-        "value": 33.7,
+        "quality": 35.1,
+        "value": 32.1,
         "blended": 0.077,
         "matchedBy": "canonical"
       },
-      "value": 35.1,
+      "value": 33.5,
       "blended": 0.0364,
       "affordability": 0.9524,
       "api": {
@@ -1987,12 +1987,12 @@
       "deggo": {
         "slug": "grok-4-7",
         "variant": "Xhigh",
-        "quality": 50.5,
-        "value": 34.1,
+        "quality": 49.8,
+        "value": 33.6,
         "blended": 1.35,
         "matchedBy": "anchor"
       },
-      "value": 33.6,
+      "value": 33.2,
       "blended": 1.5,
       "affordability": 0.6661,
       "api": {
@@ -2094,12 +2094,12 @@
       "deggo": {
         "slug": "tencent-hy4",
         "variant": null,
-        "quality": 43.6,
-        "value": 33.6,
+        "quality": 42.5,
+        "value": 32.7,
         "blended": 0.44630000000000003,
         "matchedBy": "anchor"
       },
-      "value": 33.2,
+      "value": 32.3,
       "blended": 0.5055,
       "affordability": 0.7597,
       "api": {
@@ -2201,12 +2201,12 @@
       "deggo": {
         "slug": "aa-a6f93165-e4d1-4fee-a20b-eb0e966e4478",
         "variant": null,
-        "quality": 31,
-        "value": 29.3,
+        "quality": 30,
+        "value": 28.3,
         "blended": 0.0442,
         "matchedBy": "anchor"
       },
-      "value": 29.1,
+      "value": 28.1,
       "blended": 0.0492,
       "affordability": 0.9391,
       "api": {
@@ -2630,12 +2630,12 @@
       "deggo": {
         "slug": "kimi-k3-1-pro",
         "variant": null,
-        "quality": 55.7,
-        "value": 37,
+        "quality": 54,
+        "value": 35.9,
         "blended": 1.54,
         "matchedBy": "anchor"
       },
-      "value": 36.6,
+      "value": 35.5,
       "blended": 1.684,
       "affordability": 0.6569,
       "api": {
@@ -2846,12 +2846,12 @@
       "deggo": {
         "slug": "mimo-v2-6-flash",
         "variant": null,
-        "quality": 35.7,
-        "value": 33.2,
+        "quality": null,
+        "value": null,
         "blended": 0.05796000000000001,
         "matchedBy": "anchor"
       },
-      "value": 32.9,
+      "value": null,
       "blended": 0.0678,
       "affordability": 0.9219,
       "api": {
@@ -2960,12 +2960,12 @@
       "deggo": {
         "slug": "mimo-v2-6-pro",
         "variant": null,
-        "quality": 38.9,
-        "value": 33.1,
+        "quality": 37.6,
+        "value": 32.1,
         "blended": 0.17652,
         "matchedBy": "anchor"
       },
-      "value": 32.6,
+      "value": 31.6,
       "blended": 0.2071,
       "affordability": 0.8397,
       "api": {
@@ -3074,12 +3074,12 @@
       "deggo": {
         "slug": "minimax-m3-1-flash",
         "variant": null,
-        "quality": 37.9,
-        "value": 34,
+        "quality": null,
+        "value": null,
         "blended": 0.10049999999999999,
         "matchedBy": "anchor"
       },
-      "value": 33.7,
+      "value": null,
       "blended": 0.1113,
       "affordability": 0.8893,
       "api": {
@@ -3188,12 +3188,12 @@
       "deggo": {
         "slug": "aa-016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
         "variant": "Max",
-        "quality": 52.4,
-        "value": 39.9,
+        "quality": 50.5,
+        "value": 38.3,
         "blended": 0.5050000000000001,
         "matchedBy": "anchor"
       },
-      "value": 39.3,
+      "value": 37.9,
       "blended": 0.562,
       "affordability": 0.7502,
       "api": {
@@ -3409,12 +3409,12 @@
       "deggo": {
         "slug": "aa-77d3633a-0341-4326-965b-6dd3fc23cb55",
         "variant": "Max",
-        "quality": 47.1,
-        "value": 44.2,
+        "quality": 45.3,
+        "value": 42.4,
         "blended": 0.0504,
         "matchedBy": "anchor"
       },
-      "value": 43.9,
+      "value": 42.2,
       "blended": 0.0553,
       "affordability": 0.9332,
       "api": {
@@ -3730,12 +3730,12 @@
       "deggo": {
         "slug": "qwen3-8-flash-next",
         "variant": null,
-        "quality": 36.2,
-        "value": 32.8,
+        "quality": null,
+        "value": null,
         "blended": 0.08819999999999999,
         "matchedBy": "anchor"
       },
-      "value": 32.4,
+      "value": null,
       "blended": 0.1035,
       "affordability": 0.8945,
       "api": {
@@ -3965,12 +3965,12 @@
       "deggo": {
         "slug": "qwen4-max",
         "variant": null,
-        "quality": 53.3,
-        "value": 38.3,
+        "quality": 51.5,
+        "value": 37,
         "blended": 0.8025,
         "matchedBy": "anchor"
       },
-      "value": 37.6,
+      "value": 36.3,
       "blended": 0.9427,
       "affordability": 0.7046,
       "api": {
@@ -4078,12 +4078,12 @@
       "deggo": {
         "slug": "aa-17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
         "variant": null,
-        "quality": 53.2,
-        "value": 40.1,
+        "quality": 51.3,
+        "value": 38.6,
         "blended": 0.54,
         "matchedBy": "anchor"
       },
-      "value": 39.5,
+      "value": 38.1,
       "blended": 0.612,
       "affordability": 0.7425,
       "api": {
