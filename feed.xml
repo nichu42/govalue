@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-18T14:29:15.390Z</updated>
+  <updated>2026-12-18T15:15:30.634Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Site update: plan-adjusted Go Value, Pareto frontier &amp; Est. tokens / 5h</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261218151500" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261218151500</id>
+      <updated>2026-12-18T15:15:00.000Z</updated>
+      <content type="html">&lt;p&gt;Site update: plan-adjusted Go Value, Pareto frontier &amp;amp; Est. tokens / 5h (18 Dec 2026, 15:15 UTC):&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Plan-adjusted Go Value: Go Value now reflects what you actually pay on your plan, combining the deggo quality score with deggo&amp;#39;s per-task cost and OpenCode&amp;#39;s per-model monthly allowance discounts (1.5×–20×). Switching between Go, Go Plus and Go Teams updates Go Value and rankings live.&lt;/li&gt;&lt;li&gt;Pareto frontier chart: added an interactive quality-vs-cost scatter plot below the table with synced filters, a shaded “Smarter &amp;amp; cheaper” sweet-spot box, and an On this plan / API list price toggle.&lt;/li&gt;&lt;li&gt;Est. tokens / 5h (more consistent, no console scraping): replaced OpenCode&amp;#39;s scraped request estimates — which used varying assumed request sizes and omitted cache-write fees — with a single transparent formula computed directly from OpenCode&amp;#39;s public API using an empirical coding-agent mix (93% cache read, 5% cache write, 1% input, 1% output), covering every paid model including unrated ones.&lt;/li&gt;&lt;li&gt;Richer model cards: added a side-by-side Go / Go Plus / Go Teams comparison table on the Limits tab and optional independent benchmark cross-checks (CursorBench, DeepSWE, Epoch ECI) on the Score tab.&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Iceman Contributor Free: context 256k → 1M</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261217232905" />

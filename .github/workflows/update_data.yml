@@ -168,8 +168,7 @@ jobs:
 
           Likely causes, in order:
           - OpenCode catalog shape changed (\`scripts/catalog.js\` envelope) or is unreachable
-          - Console limits table markup changed (\`parseConsole\` in \`scripts/update_data.js\`)
-          - deggo API shape changed (quality fields) or docs retention table moved
+          - deggo API shape changed (quality / costPerTask fields) or docs retention table moved
           - Config drift: check the updater warnings for \`deggo_anchors.json\`, \`creators.json\`, \`privacy_notes.json\` orphans
 
           The site keeps serving the last committed snapshot until this is fixed."

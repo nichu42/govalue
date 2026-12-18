@@ -28,8 +28,7 @@ See `privacy.html` for what the host records.
 | Source | What is reused | Basis |
 | --- | --- | --- |
 | `https://opencode.ai/inference/go/v1/models` | Catalog facts: prices, context, capabilities, release dates, `go` flags, monthly limits | Public, documented catalog endpoint, fetched without a key per the vendor's own docs at `https://opencode.ai/docs/console/api/models/` |
-| `https://opencode.ai/console/go` | Estimated requests per 5 hours (the only scraped field) | Public page, polite fetch (identifying user agent, hourly fingerprint + twice-daily full refresh, validation + drift guard + stale banner). Reused as short factual values with attribution and a link back. If OpenCode objects or publishes an API for these estimates, this scrape stops. |
-| `https://models.deggo.fyi/api/models` | `qualityValue` used verbatim, Value and blended price for reference only | Used with permission from deggo; credited in `credits.html`, `METHODOLOGY.md` and the model detail view. Scores are fetched once per build. If permission is withdrawn, rows render unrated. |
+| `https://models.deggo.fyi/api/models` | `qualityValue` used verbatim, deggo `costPerTask`, reference Value, and card-only independent cross-checks (`CursorBench` by Cursor, `DeepSWE` by Datacurve, `Epoch ECI` by Epoch AI) | Used with permission from deggo; credited in `credits.html`, `METHODOLOGY.md` and the model detail view. Epoch AI ECI data is published under CC BY 4.0; CursorBench and DeepSWE figures are short factual benchmark results cited verbatim on the model card with direct source attribution and links. Scores are fetched once per build. If permission is withdrawn, rows render unrated. |
 | `https://opencode.ai/docs/console/go/` | Documented retention days | Public docs table, short factual values with attribution. |
 | `https://github.com/nichu42/euroinference` | Comparison approach and affordability curve | Same author, AGPL-3.0. |
 

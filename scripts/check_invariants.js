@@ -4,7 +4,7 @@
 
 // Snapshot invariant gate: reads the freshly built (or committed) data.json
 // and fails loudly when the numbers stop adding up. Codifies AGENTS.md "Data
-// Invariants" so a bad scrape or derivation never gets committed silently.
+// Invariants" so a bad fetch or derivation never gets committed silently.
 // Hermetic: no network.
 
 const fs = require('fs');
@@ -42,7 +42,7 @@ if (data.counts) {
 }
 
 // 2. Sources + scoring metadata present (versions read at build time, never hardcoded).
-for (const key of ['catalog', 'limits', 'deggo', 'docs']) {
+for (const key of ['catalog', 'deggo', 'docs']) {
   if (typeof (data.sources || {})[key] !== 'boolean') fail(`sources.${key} must be boolean`);
 }
 if (!data.catalogHash) fail('catalogHash missing');
@@ -55,7 +55,7 @@ for (const row of rows) {
   for (const plan of plans) {
     const allowance = row.allowance && row.allowance[plan.id];
     if (!allowance) { fail(`${row.id}: allowance.${plan.id} missing`); continue; }
-    for (const field of ['monthly', 'est5h', 'perRequest', 'unlimited']) {
+    for (const field of ['monthly', 'discount', 'estTokens5h', 'estTokensMonth', 'effectiveCostPerTask', 'value', 'unlimited']) {
       if (!(field in allowance)) fail(`${row.id}: allowance.${plan.id}.${field} missing`);
     }
   }
@@ -64,36 +64,30 @@ for (const row of rows) {
   if (typeof row.value !== 'number' && row.value !== null) fail(`${row.id}: value must be number or null`);
 }
 
-// 4. Allowance math: per-request cost consistent across plans (~1% tolerance).
-// Go Teams is derived from Go, so a wider tolerance there flags real drift only.
+// 4. Allowance & subscription-effective cost math consistency across plans.
+const rules = data.rules || { rollingShare: 0.2 };
 for (const row of chat) {
-  const costs = [];
   for (const plan of plans) {
     const allowance = row.allowance[plan.id];
     const monthly = allowance && allowance.monthly;
-    const est5h = allowance && allowance.est5h;
-    if (monthly && est5h) {
-      const rules = data.rules || { rollingShare: 0.2 };
-      costs.push({ plan: plan.id, cost: (monthly * rules.rollingShare) / est5h });
-      if (allowance.estMonth !== est5h * 5) {
-        fail(`${row.id}: ${plan.id} estMonth != est5h*5`);
+    const estTokens5h = allowance && allowance.estTokens5h;
+    if (monthly && estTokens5h) {
+      if (allowance.estTokensMonth !== estTokens5h * 5) {
+        fail(`${row.id}: ${plan.id} estTokensMonth != estTokens5h*5`);
+      }
+      if (row.blended > 0) {
+        const impliedBlended = (monthly * rules.rollingShare) / (estTokens5h / 1e6);
+        if (Math.abs(impliedBlended / row.blended - 1) > 0.005) {
+          fail(`${row.id}: ${plan.id} estTokens5h disagrees with coding blended price`);
+        }
       }
     }
-  }
-  for (let i = 1; i < costs.length; i += 1) {
-    const [a, b] = [costs[0], costs[i]];
-    const tolerance = (a.plan === 'go-teams' || b.plan === 'go-teams') ? 0.02 : 0.012;
-    if (Math.abs(a.cost / b.cost - 1) > tolerance) {
-      fail(`${row.id}: per-request ${a.plan} ${a.cost.toFixed(5)} vs ${b.plan} ${b.cost.toFixed(5)} (drift > ${(tolerance * 100).toFixed(1)}%)`);
+    if (monthly && row.goCostPerTask !== null && row.goCostPerTask > 0 && plan.price > 0) {
+      const expected = row.goCostPerTask * (plan.price / monthly);
+      if (allowance.effectiveCostPerTask === null || Math.abs(allowance.effectiveCostPerTask / expected - 1) > 0.005) {
+        fail(`${row.id}: ${plan.id} effectiveCostPerTask ${allowance.effectiveCostPerTask} != expected ${expected.toFixed(6)}`);
+      }
     }
-  }
-}
-
-// 5. No stale-snapshot markers left unexplained: limitsStaleIds must be real ids.
-if (Array.isArray(data.limitsStaleIds)) {
-  const ids = new Set(rows.map(r => r.id));
-  for (const id of data.limitsStaleIds) {
-    if (!ids.has(id)) fail(`limitsStaleIds contains unknown id ${id}`);
   }
 }
 

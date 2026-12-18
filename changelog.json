@@ -1,6 +1,37 @@
 {
   "entries": [
     {
+      "id": "c20261218151500",
+      "date": "2026-12-18T15:15:00.000Z",
+      "title": "Site update: plan-adjusted Go Value, Pareto frontier & Est. tokens / 5h",
+      "events": [
+        {
+          "type": "site",
+          "id": "govalue-methodology",
+          "name": "Go Value",
+          "text": "Plan-adjusted Go Value: Go Value now reflects what you actually pay on your plan, combining the deggo quality score with deggo's per-task cost and OpenCode's per-model monthly allowance discounts (1.5×–20×). Switching between Go, Go Plus and Go Teams updates Go Value and rankings live."
+        },
+        {
+          "type": "site",
+          "id": "govalue-pareto",
+          "name": "Pareto frontier",
+          "text": "Pareto frontier chart: added an interactive quality-vs-cost scatter plot below the table with synced filters, a shaded “Smarter & cheaper” sweet-spot box, and an On this plan / API list price toggle."
+        },
+        {
+          "type": "site",
+          "id": "govalue-tokens",
+          "name": "Est. tokens / 5h",
+          "text": "Est. tokens / 5h (more consistent, no console scraping): replaced OpenCode's scraped request estimates — which used varying assumed request sizes and omitted cache-write fees — with a single transparent formula computed directly from OpenCode's public API using an empirical coding-agent mix (93% cache read, 5% cache write, 1% input, 1% output), covering every paid model including unrated ones."
+        },
+        {
+          "type": "site",
+          "id": "govalue-cards",
+          "name": "Model cards",
+          "text": "Richer model cards: added a side-by-side Go / Go Plus / Go Teams comparison table on the Limits tab and optional independent benchmark cross-checks (CursorBench, DeepSWE, Epoch ECI) on the Score tab."
+        }
+      ]
+    },
+    {
       "id": "c20261217232905",
       "date": "2026-12-17T23:29:05.945Z",
       "events": [
@@ -607,5 +638,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-18T14:29:15.390Z"
+  "updatedAt": "2026-12-18T15:15:30.634Z"
 }

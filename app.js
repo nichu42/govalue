@@ -17,19 +17,35 @@
   const CHAT = CHAT_ALL.filter(row => !row.free);
   const OTHER = DATA.rows.filter(row => row.type !== 'chat');
 
-  const MAX_VALUE = Math.max(...CHAT.map(row => row.value || 0), 0);
   const MAX_QUALITY = Math.max(...CHAT.map(row => row.deggo && row.deggo.quality ? row.deggo.quality : 0), 0);
-  const MAX_EST = Math.max(...CHAT.flatMap(row => PLANS.map(plan => row.allowance[plan.id] && row.allowance[plan.id].est5h || 0)), 0);
-  const MAX_EST_BY_PLAN = new Map(PLANS.map(plan => [plan.id, Math.max(...CHAT.map(row => row.allowance[plan.id] && row.allowance[plan.id].est5h || 0), 0)]));
 
-  const VALUE_RANK = new Map();
-  CHAT.filter(row => row.value !== null)
-    .slice()
-    .sort((a, b) => b.value - a.value || (b.deggo ? b.deggo.quality : 0) - (a.deggo ? a.deggo.quality : 0))
-    .forEach((row, index) => VALUE_RANK.set(row.id, index + 1));
+  function planValue(row, planId) {
+    const a = row.allowance && row.allowance[planId];
+    if (a && typeof a.value === 'number') return a.value;
+    return typeof row.value === 'number' ? row.value : null;
+  }
+
+  function maxValueForPlan(planId) {
+    return Math.max(...CHAT.map(row => planValue(row, planId) || 0), 0) || 1;
+  }
+
+  function maxTokensForPlan(planId) {
+    return Math.max(...CHAT.map(row => row.allowance[planId] && row.allowance[planId].estTokens5h || 0), 0) || 1;
+  }
+
+  function valueRankForPlan(planId) {
+    const map = new Map();
+    CHAT.filter(row => planValue(row, planId) !== null)
+      .slice()
+      .sort((a, b) => planValue(b, planId) - planValue(a, planId)
+        || (b.deggo ? b.deggo.quality : 0) - (a.deggo ? a.deggo.quality : 0))
+      .forEach((row, index) => map.set(row.id, index + 1));
+    return map;
+  }
 
   const DEFAULTS = {
     plan: 'go',
+    paretoMode: 'plan',
     q: '',
     train: '',
     ret: '',
@@ -52,6 +68,12 @@
     input: document.getElementById('filter-input'),
     reset: document.getElementById('reset'),
     rows: document.getElementById('model-rows'),
+    paretoSection: document.getElementById('pareto'),
+    paretoMode: document.getElementById('pareto-mode'),
+    paretoCard: document.getElementById('pareto-card'),
+    paretoStage: document.getElementById('pareto-stage'),
+    paretoTooltip: document.getElementById('pareto-tooltip'),
+    paretoNote: document.getElementById('pareto-note'),
     freeSection: document.getElementById('free-models'),
     freeRows: document.getElementById('free-rows'),
     otherRows: document.getElementById('other-rows'),
@@ -98,11 +120,38 @@
     return Number(value).toLocaleString('en-US', options);
   }
 
-  function formatPerRequest(value) {
+  function formatCostPerTask(value) {
     if (value === null || value === undefined || Number.isNaN(value)) return '—';
-    if (value < 0.001) return '$' + value.toFixed(5);
-    if (value < 0.01) return '$' + value.toFixed(4);
+    if (value === 0) return '$0';
+    if (value < 0.01) return '$' + value.toFixed(3);
+    if (value < 0.1) return '$' + value.toFixed(3);
+    return '$' + value.toFixed(2);
+  }
+
+  function formatTickCost(value) {
+    if (value >= 1) return '$' + (Number.isInteger(value) ? value : value.toFixed(1));
+    if (value >= 0.1) return '$' + value.toFixed(1);
+    if (value >= 0.01) return '$' + value.toFixed(2);
     return '$' + value.toFixed(3);
+  }
+
+  function formatTokens(value) {
+    if (value === null || value === undefined || Number.isNaN(value)) return '—';
+    if (value >= 1e9) {
+      const b = value / 1e9;
+      return (b >= 10 ? Math.round(b) : Math.round(b * 10) / 10) + 'B';
+    }
+    if (value >= 1e6) {
+      const m = value / 1e6;
+      return (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10) + 'M';
+    }
+    if (value >= 1e3) return Math.round(value / 1e3) + 'k';
+    return formatInt(Math.round(value));
+  }
+
+  function formatDiscount(value) {
+    if (value === null || value === undefined || Number.isNaN(value)) return '—';
+    return Number(value.toFixed(1)) + '×';
   }
 
   function formatMoney(value) {
@@ -156,6 +205,16 @@
     return parts.join(' · ');
   }
 
+  function valueTitle(row) {
+    const a = row.allowance && row.allowance[state.plan];
+    const val = planValue(row, state.plan);
+    if (val === null || !a) return 'No value score for this model';
+    const eff = a.effectiveCostPerTask !== null ? formatCostPerTask(a.effectiveCostPerTask) + '/task on ' + planName(state.plan) : '';
+    const list = row.goCostPerTask !== null ? formatCostPerTask(row.goCostPerTask) + ' list' : '';
+    const disc = a.discount ? formatDiscount(a.discount) + ' discount' : '';
+    return ['Go Value ' + val.toFixed(1), eff, list && disc ? `(${list}, ${disc})` : list].filter(Boolean).join(' · ');
+  }
+
   // -------------------------------------------------------------------------
   // State, URL hash
   // -------------------------------------------------------------------------
@@ -164,24 +223,28 @@
     const params = new URLSearchParams(location.hash.replace(/^#/, ''));
     const next = { ...DEFAULTS };
     if (params.has('plan') && PLAN_BY_ID.has(params.get('plan'))) next.plan = params.get('plan');
+    if (params.get('pareto') === 'list') next.paretoMode = 'list';
     if (params.has('q')) next.q = params.get('q');
     if (params.get('train') === 'no') next.train = 'no';
     if (['zdr', 'le30', 'le60', 'le90'].includes(params.get('ret'))) next.ret = params.get('ret');
     if (params.has('region')) next.region = params.get('region');
     if (params.has('ctx')) next.ctx = params.get('ctx');
     if (['image', 'pdf', 'video', 'audio'].includes(params.get('in'))) next.input = params.get('in');
-    if (params.has('sort')) next.sort = params.get('sort');
+    if (params.has('sort')) {
+      const rawSort = params.get('sort');
+      next.sort = rawSort === 'req' ? 'tokens' : rawSort;
+    }
     if (params.has('dir')) next.dir = params.get('dir') === 'asc' ? 'asc' : 'desc';
     if (params.has('osort')) next.otherSort = params.get('osort');
     if (params.has('odir')) next.otherDir = params.get('odir') === 'desc' ? 'desc' : 'asc';
     Object.assign(state, next);
-    // Bookmarks can outlive plans/regions: fall back instead of rendering empty.
     if (!PLAN_BY_ID.has(state.plan)) state.plan = PLAN_BY_ID.has(DEFAULTS.plan) ? DEFAULTS.plan : PLANS[0].id;
   }
 
   function writeHash() {
     const params = new URLSearchParams();
     if (state.plan !== DEFAULTS.plan) params.set('plan', state.plan);
+    if (state.paretoMode !== DEFAULTS.paretoMode) params.set('pareto', state.paretoMode);
     if (state.q) params.set('q', state.q);
     if (state.train) params.set('train', state.train);
     if (state.ret) params.set('ret', state.ret);
@@ -196,8 +259,6 @@
     history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search);
   }
 
-  // Plans and regions render from DATA so config-only additions
-  // (new plan, new region gate) appear without an HTML change.
   function priceLabel(plan) {
     return plan.priceLabel || (plan.price != null ? '$' + plan.price : '');
   }
@@ -210,15 +271,18 @@
     ).join('');
   }
 
-  // Dropdown-only labels. The China gate is an opt-in to Global regions, so name
-  // the option after that setting instead of the vendor's hosting wording.
   const REGION_OPTION_LABELS = {
     CN: 'Global (incl. China)',
     'US/EU': 'United States & Europe'
   };
 
+  function filterControls(key) {
+    return [...document.querySelectorAll(`[data-filter="${key}"]`)];
+  }
+
   function renderRegionFilter() {
-    if (!els.region) return;
+    const selects = filterControls('region');
+    if (!selects.length) return;
     const seen = new Map();
     for (const row of DATA.rows) {
       if (!row.region || !row.region.code) continue;
@@ -226,13 +290,15 @@
     }
     const optionLabel = region => REGION_OPTION_LABELS[region.code] || region.label;
     const current = state.region;
-    els.region.innerHTML = '<option value="">Any</option>' + [...seen.values()]
+    const optionsHtml = '<option value="">Any</option>' + [...seen.values()]
       .sort((a, b) => optionLabel(a).localeCompare(optionLabel(b)))
       .map(region => `<option value="${escapeHtml(region.code)}">${escapeHtml(regionFlags(region) + ' ' + optionLabel(region))}</option>`)
       .join('');
-    // Drop bookmarked regions that no longer exist in data.
-    els.region.value = seen.has(current) ? current : '';
-    state.region = els.region.value;
+    state.region = seen.has(current) ? current : '';
+    selects.forEach(select => {
+      select.innerHTML = optionsHtml;
+      select.value = state.region;
+    });
   }
 
   function barClass(planId) {
@@ -242,26 +308,32 @@
   }
 
   function syncControls() {
-    els.search.value = state.q;
-    els.train.value = state.train;
-    els.ret.value = state.ret;
-    els.region.value = state.region;
-    els.ctx.value = state.ctx;
-    els.input.value = state.input;
+    filterControls('q').forEach(el => {
+      if (document.activeElement !== el || el.value.trim() !== state.q) el.value = state.q;
+    });
+    filterControls('train').forEach(el => { el.value = state.train; });
+    filterControls('ret').forEach(el => { el.value = state.ret; });
+    filterControls('region').forEach(el => { el.value = state.region; });
+    filterControls('ctx').forEach(el => { el.value = state.ctx; });
+    filterControls('input').forEach(el => { el.value = state.input; });
     document.querySelectorAll('.plan-switch button').forEach(button => {
       button.classList.toggle('is-active', button.dataset.plan === state.plan);
     });
+    if (els.paretoMode) {
+      els.paretoMode.querySelectorAll('button[data-pareto-mode]').forEach(button => {
+        button.classList.toggle('is-active', button.dataset.paretoMode === state.paretoMode);
+      });
+    }
   }
 
   // -------------------------------------------------------------------------
-  // Filtering and sorting
+  // Filtering, sorting & Pareto analysis
   // -------------------------------------------------------------------------
 
   function matches(row) {
     if (state.train === 'no' && (row.privacy.training || trainsDisputed(row.privacy))) return false;
     if (state.ret === 'zdr' && !row.privacy.zdr) return false;
     if (state.ret.startsWith('le')) {
-      // Upper bound includes ZDR (0 days); unknown periods ("No ZDR") never match.
       const max = Number(state.ret.slice(2));
       if (row.privacy.retentionDays === null || row.privacy.retentionDays > max) return false;
     }
@@ -276,8 +348,6 @@
     }
     if (state.q) {
       const q = state.q.toLowerCase();
-      // Exact keywords: as substrings "ow" would match "knowledge" and
-      // "new" is too common a word to be useful.
       if (q === 'ow') {
         if (!row.openWeights) return false;
       } else if (q === 'new') {
@@ -297,19 +367,21 @@
     return ['name', 'rank', 'train', 'retention', 'type'].includes(sort) ? 'asc' : 'desc';
   }
 
-  function sortValue(row) {
+  function sortValue(row, valueRank) {
     switch (state.sort) {
-      case 'rank': return VALUE_RANK.has(row.id) ? VALUE_RANK.get(row.id) : null;
-      case 'value': return row.value;
+      case 'rank': return valueRank.has(row.id) ? valueRank.get(row.id) : null;
+      case 'value': return planValue(row, state.plan);
       case 'quality': return row.deggo ? row.deggo.quality : null;
-      case 'req': return row.allowance[state.plan] ? row.allowance[state.plan].est5h : null;
+      case 'tokens':
+      case 'req':
+        return row.allowance[state.plan] ? row.allowance[state.plan].estTokens5h : null;
       case 'monthly': return row.allowance[state.plan] ? row.allowance[state.plan].monthly : null;
       case 'context': return row.context;
       case 'release': return row.releaseDate ? Date.parse(row.releaseDate) : null;
       case 'train': return (row.privacy.training || trainsDisputed(row.privacy)) ? 1 : 0;
       case 'retention': return row.privacy.retentionDays;
       case 'name': return row.name.toLowerCase();
-      default: return row.value;
+      default: return planValue(row, state.plan);
     }
   }
 
@@ -328,17 +400,53 @@
     };
   }
 
-  function visibleRows() {
+  function visibleRows(valueRank) {
     return CHAT.filter(matches).sort(compareBy(
-      sortValue,
+      row => sortValue(row, valueRank),
       state.dir,
       ['value', 'quality', 'rank', 'retention'].includes(state.sort)
     ));
   }
 
+  function costForPareto(row, planId, mode) {
+    if (mode === 'list') return row.goCostPerTask;
+    const a = row.allowance && row.allowance[planId];
+    return a ? a.effectiveCostPerTask : null;
+  }
+
+  function paretoAnalysis(rows, planId, mode) {
+    const points = rows
+      .map(row => {
+        const quality = row.deggo ? row.deggo.quality : null;
+        const cost = costForPareto(row, planId, mode);
+        if (quality === null || cost === null || !(cost > 0)) return null;
+        return { row, quality, cost, value: planValue(row, planId) };
+      })
+      .filter(Boolean);
+
+    const frontierIds = new Set();
+    const dominatedBy = new Map();
+
+    for (const a of points) {
+      const dominators = points.filter(b =>
+        b !== a && b.quality >= a.quality && b.cost <= a.cost && (b.quality > a.quality || b.cost < a.cost)
+      );
+      if (!dominators.length) {
+        frontierIds.add(a.row.id);
+      } else {
+        dominators.sort((x, y) => (y.quality - x.quality) || (x.cost - y.cost));
+        dominatedBy.set(a.row.id, dominators.map(d => d.row.name));
+      }
+    }
+
+    const frontier = points
+      .filter(p => frontierIds.has(p.row.id))
+      .sort((a, b) => a.cost - b.cost || a.quality - b.quality);
+
+    return { points, frontier, frontierIds, dominatedBy };
+  }
+
   function visibleFree() {
-    // Free promo has no rank. Same filters apply, fixed order: quality desc,
-    // unrated last, then name. Value is shown for reference only.
     return FREE.filter(matches).sort((a, b) => {
       const aq = a.deggo ? a.deggo.quality : null;
       const bq = b.deggo ? b.deggo.quality : null;
@@ -372,8 +480,6 @@
   // Table rendering
   // -------------------------------------------------------------------------
 
-  // The globe marks region gates that require the Global setting (China).
-  // No space: globe + flag have the same advance width as the two default flags.
   function regionFlags(region) {
     return region.code === 'CN' ? '🌐' + region.flags : region.flags;
   }
@@ -396,22 +502,18 @@
     return out.join('');
   }
 
-  function allowanceCell(row) {
+  function allowanceCell(row, maxTokens) {
     const plan = row.allowance[state.plan];
-    const max = MAX_EST_BY_PLAN.get(state.plan) || 1;
-
-    if (!plan || plan.est5h === null) {
+    if (!plan || plan.estTokens5h === null) {
       if (plan && plan.unlimited) {
-        return '<div class="allow-cell"><span class="allow-num" title="No request cap on this plan">∞</span></div>';
+        return '<div class="allow-cell"><span class="allow-num" title="No usage cap on this plan">∞</span></div>';
       }
-      return '<div class="allow-cell"><span class="allow-num num-null" title="Limits unavailable">—</span></div>';
+      return '<div class="allow-cell"><span class="allow-num num-null" title="Token allowance unavailable">—</span></div>';
     }
-
-    const width = Math.max(2, Math.round((plan.est5h / max) * 100));
-    const staleNote = plan.stale ? ' (last good snapshot)' : '';
-
+    const width = Math.max(2, Math.round((plan.estTokens5h / maxTokens) * 100));
+    const formatted = formatTokens(plan.estTokens5h);
     return `<div class="allow-cell">
-      <span class="allow-num" title="${escapeHtml(planName(state.plan))}: ${formatInt(plan.est5h)} estimated requests per 5 hours${staleNote}">${formatInt(plan.est5h)}</span>
+      <span class="allow-num" title="${escapeHtml(planName(state.plan))}: ~${formatted} coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">${formatted}</span>
       <span class="allow-bar ${barClass(state.plan)}" aria-hidden="true"><i style="width:${width}%"></i></span>
     </div>`;
   }
@@ -421,8 +523,9 @@
     if (!plan || plan.monthly === null) {
       return '<div class="allow-cell"><span class="num" title="No monthly cap">∞</span></div>';
     }
+    const disc = plan.discount ? ` (${formatDiscount(plan.discount)} ${planName(state.plan)} discount vs list price)` : '';
     return `<div class="allow-cell">
-      <span class="num" title="USD of included usage per month">${formatMoney(plan.monthly)}</span>
+      <span class="num" title="USD of included list-price usage per month${escapeHtml(disc)}">${formatMoney(plan.monthly)}</span>
     </div>`;
   }
 
@@ -432,22 +535,15 @@
       return '<span class="flag flag-bad" title="Trains on requests; blocked by default until a workspace owner enables training endpoints">Yes</span>';
     }
     if (trainsDisputed(privacy)) {
-      // Docs still describe a training opt-in (e.g. Contributor terms) while the
-      // API flag says otherwise. Fail closed: warn instead of a green "No".
       return '<span class="flag flag-bad" title="Conflict: the OpenCode API reports no training, but the docs still describe a training opt-in. Treated as trains until the sources agree — verify before sending sensitive data.">Yes ⚠</span>';
     }
     return '<span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span>';
   }
 
-  // Docs still describe a training opt-in while the API flag says otherwise.
-  // Fail closed everywhere: badge, filter and sort treat these rows as trains.
   function trainsDisputed(privacy) {
     return Boolean(privacy) && !privacy.training && Boolean(privacy.notes && privacy.notes.training);
   }
 
-  // Committed snapshots still carry the docs wording ("0 days", "Not ZDR");
-  // present them as "ZDR" / "No ZDR". OpenCode defines "0 days" as ZDR:
-  // requests are not stored or used for training.
   function displayRetentionLabel(privacy) {
     if (privacy.retentionLabel === 'Not ZDR') return 'No ZDR';
     if (privacy.retentionLabel === '0 days') return 'ZDR';
@@ -457,8 +553,6 @@
   function retentionCell(row) {
     const privacy = row.privacy;
     if (!privacy.zdr && privacy.retentionDays === 0) {
-      // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
-      // Fail closed: never a green ZDR badge in this state.
       const raw = privacy.retentionRaw || '0 days';
       return `<span class="flag flag-bad" title="Conflict: the OpenCode API reports no ZDR, but the docs still list &quot;${escapeHtml(raw)}&quot;. Treated as no ZDR until the sources agree — verify before sending sensitive data.">No ZDR ⚠</span>`;
     }
@@ -466,7 +560,6 @@
       return '<span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span>';
     }
     if (privacy.retentionDays !== null) {
-      // Fade from orange at 30 days to red at 90 days; no published period is already red.
       const days = privacy.retentionDays;
       const warnShare = Math.round(Math.max(0, Math.min(100, 100 - ((days - 30) / 60) * 100)));
       return `<span class="flag flag-fade" style="--warn-share:${warnShare}%" title="${escapeHtml(privacy.retentionRaw || days + ' days')}">${days} days</span>`;
@@ -474,10 +567,11 @@
     return '<span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span>';
   }
 
-  function rowHtml(row) {
-    const rank = VALUE_RANK.get(row.id);
-    const value = row.value === null ? '<span class="num num-null">—</span>' : `<span class="value-num">${row.value.toFixed(1)}</span>`;
-    const valueBar = row.value === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.value / MAX_VALUE) * 100)))}%"></i></span>`;
+  function rowHtml(row, valueRank, maxValue, maxTokens) {
+    const rank = valueRank.get(row.id);
+    const val = planValue(row, state.plan);
+    const value = val === null ? '<span class="num num-null">—</span>' : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
+    const valueBar = val === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((val / maxValue) * 100)))}%"></i></span>`;
     const quality = row.deggo && row.deggo.quality !== null
       ? `<div class="quality-cell">
           <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>
@@ -495,7 +589,7 @@
       <td class="col-region">${regionChip(row)}</td>
       <td class="col-value col-bar"><div class="value-cell">${value}${valueBar}</div></td>
       <td class="col-num col-bar">${quality}</td>
-      <td class="col-allowance col-bar">${allowanceCell(row)}</td>
+      <td class="col-allowance col-bar">${allowanceCell(row, maxTokens)}</td>
       <td class="col-allowance col-monthly">${monthlyCell(row)}</td>
       <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>
       <td class="col-flag">${trainCell(row)}</td>
@@ -503,32 +597,296 @@
     </tr>`;
   }
 
-  function renderTable(rows) {
+  function renderTable(rows, valueRank) {
     if (!rows.length) {
       els.rows.innerHTML = '<tr><td colspan="10"><div class="empty">No models match these filters. <button class="text-button" type="button" id="empty-reset">Reset filters</button></div></td></tr>';
       document.getElementById('empty-reset').addEventListener('click', reset);
       return;
     }
-    els.rows.innerHTML = rows.map(rowHtml).join('');
+    const maxValue = maxValueForPlan(state.plan);
+    const maxTokens = maxTokensForPlan(state.plan);
+    els.rows.innerHTML = rows.map(row => rowHtml(row, valueRank, maxValue, maxTokens)).join('');
     document.querySelectorAll('#models thead th[data-sort]').forEach(th => {
       const active = th.dataset.sort === state.sort;
       th.setAttribute('aria-sort', active ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none');
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Pareto frontier SVG chart
+  // -------------------------------------------------------------------------
+
+  function shortLabel(name) {
+    return String(name || '')
+      .replace(/\s+Contributor$/i, '')
+      .replace(/\s+\d{4}$/, '');
+  }
+
+  function logTicks(minCost, maxCost) {
+    const candidates = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
+    return candidates.filter(v => v >= minCost && v <= maxCost);
+  }
+
+  function medianOf(nums) {
+    const s = nums.slice().sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function overlapArea(a, b) {
+    const dx = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+    const dy = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
+    return dx > 0 && dy > 0 ? dx * dy : 0;
+  }
+
+  function renderPareto(rows, analysis) {
+    if (!els.paretoSection || !els.paretoStage) return;
+    hideParetoTooltip();
+
+    const { points, frontier, frontierIds, dominatedBy } = analysis;
+    const isPlan = state.paretoMode === 'plan';
+    const planLabel = planName(state.plan);
+    const xLabel = isPlan
+      ? `Estimated cost per task on ${planLabel} (USD, log scale)`
+      : 'List cost per task before plan discount (USD, log scale)';
+
+    if (!points.length) {
+      els.paretoStage.innerHTML = '<div class="empty">No rated paid models to plot for these filters.</div>';
+      return;
+    }
+
+    if (els.paretoNote) {
+      els.paretoNote.textContent = isPlan
+        ? `Further left means cheaper per task on your ${planLabel} plan (including Go’s monthly discount); higher means better deggo quality. Click any dot to open the model card.`
+        : 'Further left means cheaper per task at API list price (before Go’s discounts, e.g. overflow); higher means better deggo quality. Click any dot to open the model card.';
+    }
+
+    const W = 920;
+    const H = 470;
+    const pad = { top: 28, right: 92, bottom: 52, left: 56 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+
+    const minRawC = Math.min(...points.map(p => p.cost));
+    const maxRawC = Math.max(...points.map(p => p.cost));
+    const logMin = Math.log10(minRawC * 0.6);
+    const logMax = Math.log10(maxRawC * 1.65);
+    const logSpan = Math.max(0.5, logMax - logMin);
+
+    const minRawQ = Math.min(...points.map(p => p.quality));
+    const maxRawQ = Math.max(...points.map(p => p.quality));
+    const yMin = Math.max(0, Math.floor((minRawQ - 3) / 5) * 5);
+    const yMax = Math.min(100, Math.ceil((maxRawQ + 3) / 5) * 5);
+    const ySpan = Math.max(10, yMax - yMin);
+
+    const xOf = cost => pad.left + ((Math.log10(cost) - logMin) / logSpan) * pw;
+    const yOf = q => pad.top + ph - ((q - yMin) / ySpan) * ph;
+
+    // Sweet-spot corner zone: better-than-median quality & cheaper-than-median cost,
+    // clamped to a balanced top-left box so it stays clean even on narrow filter sets.
+    const medX = xOf(medianOf(points.map(p => p.cost)));
+    const medY = yOf(medianOf(points.map(p => p.quality)));
+    const sweetW = Math.max(pw * 0.34, Math.min(pw * 0.52, medX - pad.left));
+    const sweetH = Math.max(ph * 0.34, Math.min(ph * 0.52, medY - pad.top));
+    const sweetSpotSvg = `<rect class="pareto-sweetspot" x="${pad.left}" y="${pad.top}" width="${sweetW.toFixed(1)}" height="${sweetH.toFixed(1)}" rx="6"/>`
+      + `<text class="pareto-hint" x="${pad.left + 10}" y="${pad.top + 17}">↖ Smarter &amp; cheaper</text>`;
+
+    // Grid & ticks
+    const xTicks = logTicks(Math.pow(10, logMin), Math.pow(10, logMax));
+    const yStep = ySpan > 35 ? 10 : 5;
+    const yTicks = [];
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) yTicks.push(y);
+
+    const gridSvg = [
+      ...xTicks.map(t => {
+        const x = xOf(t).toFixed(1);
+        return `<line class="pareto-grid" x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + ph}"/>`
+          + `<text class="pareto-tick" x="${x}" y="${pad.top + ph + 18}" text-anchor="middle">${escapeHtml(formatTickCost(t))}</text>`;
+      }),
+      ...yTicks.map(t => {
+        const y = yOf(t).toFixed(1);
+        return `<line class="pareto-grid" x1="${pad.left}" y1="${y}" x2="${pad.left + pw}" y2="${y}"/>`
+          + `<text class="pareto-tick" x="${pad.left - 10}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end">${t}</text>`;
+      })
+    ].join('');
+
+    // Single clean solid polyline connecting frontier models
+    let frontierSvg = '';
+    if (frontier.length >= 2) {
+      const poly = frontier.map(p => `${xOf(p.cost).toFixed(1)},${yOf(p.quality).toFixed(1)}`).join(' ');
+      frontierSvg = `<polyline class="pareto-line" points="${poly}"/>`;
+    }
+
+    // Label EVERY plotted dot (frontier points placed first for cleanest spots).
+    const toLabel = [
+      ...frontier,
+      ...points
+        .filter(p => !frontierIds.has(p.row.id))
+        .sort((a, b) => b.quality - a.quality || a.cost - b.cost)
+    ];
+    const placed = [];
+    const labelSvg = [];
+    const leaderSvg = [];
+
+    // Reserve dot disks + corner hint box so labels steer around them.
+    placed.push({ x1: pad.left + 4, y1: pad.top + 4, x2: pad.left + 150, y2: pad.top + 24 });
+    for (const p of points) {
+      const cx = xOf(p.cost);
+      const cy = yOf(p.quality);
+      placed.push({ x1: cx - 7, y1: cy - 7, x2: cx + 7, y2: cy + 7 });
+    }
+
+    const offsetsFor = (cx, cy, w, dist) => [
+      { x: cx + dist, y: cy + 3.5, anchor: 'start', lx: cx + dist - 2, ly: cy, box: { x1: cx + dist - 1, y1: cy - 7.5, x2: cx + dist + w, y2: cy + 6.5 } },
+      { x: cx + dist, y: cy - dist * 0.65, anchor: 'start', lx: cx + dist - 2, ly: cy - dist * 0.65 - 3, box: { x1: cx + dist - 1, y1: cy - dist * 0.65 - 11, x2: cx + dist + w, y2: cy - dist * 0.65 + 3 } },
+      { x: cx + dist, y: cy + dist * 0.85 + 6, anchor: 'start', lx: cx + dist - 2, ly: cy + dist * 0.85 + 2, box: { x1: cx + dist - 1, y1: cy + dist * 0.85 - 5, x2: cx + dist + w, y2: cy + dist * 0.85 + 9 } },
+      { x: cx - dist, y: cy + 3.5, anchor: 'end', lx: cx - dist + 2, ly: cy, box: { x1: cx - dist - w, y1: cy - 7.5, x2: cx - dist + 1, y2: cy + 6.5 } },
+      { x: cx - dist, y: cy - dist * 0.65, anchor: 'end', lx: cx - dist + 2, ly: cy - dist * 0.65 - 3, box: { x1: cx - dist - w, y1: cy - dist * 0.65 - 11, x2: cx - dist + 1, y2: cy - dist * 0.65 + 3 } },
+      { x: cx - dist, y: cy + dist * 0.85 + 6, anchor: 'end', lx: cx - dist + 2, ly: cy + dist * 0.85 + 2, box: { x1: cx - dist - w, y1: cy + dist * 0.85 - 5, x2: cx - dist + 1, y2: cy + dist * 0.85 + 9 } },
+      { x: cx, y: cy - dist - 2, anchor: 'middle', lx: cx, ly: cy - dist, box: { x1: cx - w / 2, y1: cy - dist - 13, x2: cx + w / 2, y2: cy - dist + 1 } },
+      { x: cx, y: cy + dist + 11, anchor: 'middle', lx: cx, ly: cy + dist + 1, box: { x1: cx - w / 2, y1: cy + dist, x2: cx + w / 2, y2: cy + dist + 14 } }
+    ];
+
+    for (const p of toLabel) {
+      const cx = xOf(p.cost);
+      const cy = yOf(p.quality);
+      const text = shortLabel(p.row.name);
+      const isF = frontierIds.has(p.row.id);
+      const w = text.length * (isF ? 6.4 : 6.0) + 4;
+
+      const rings = [10, 22, 36];
+      let chosen = null;
+      let bestFallback = null;
+      let bestScore = Infinity;
+
+      for (const dist of rings) {
+        for (const c of offsetsFor(cx, cy, w, dist)) {
+          const inBounds = c.box.x1 >= pad.left + 2 && c.box.x2 <= W - 6 && c.box.y1 >= 6 && c.box.y2 <= pad.top + ph - 2;
+          let pen = inBounds ? 0 : 10000;
+          for (const b of placed) pen += overlapArea(b, c.box);
+          if (pen === 0) {
+            chosen = { ...c, dist };
+            break;
+          }
+          const score = pen + dist * 1.5;
+          if (score < bestScore) {
+            bestScore = score;
+            bestFallback = { ...c, dist };
+          }
+        }
+        if (chosen) break;
+      }
+
+      const final = chosen || bestFallback;
+      if (final) {
+        placed.push(final.box);
+        if (final.dist > 14) {
+          leaderSvg.push(`<line class="pareto-leader" x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${final.lx.toFixed(1)}" y2="${final.ly.toFixed(1)}"/>`);
+        }
+        labelSvg.push(`<text class="pareto-label${isF ? ' is-frontier' : ''}" x="${final.x.toFixed(1)}" y="${final.y.toFixed(1)}" text-anchor="${final.anchor}">${escapeHtml(text)}</text>`);
+      }
+    }
+
+    const orderedPoints = [
+      ...points.filter(p => !frontierIds.has(p.row.id)),
+      ...points.filter(p => frontierIds.has(p.row.id))
+    ];
+    const dotsSvg = orderedPoints.map(p => {
+      const cx = xOf(p.cost).toFixed(1);
+      const cy = yOf(p.quality).toFixed(1);
+      const isF = frontierIds.has(p.row.id);
+      const r = isF ? 6.5 : 4.8;
+      const aria = `${p.row.name}: deggo Quality ${p.quality.toFixed(1)}, ${formatCostPerTask(p.cost)} per task${isF ? ', Pareto frontier' : ''}`;
+      return `<g class="pareto-dot${isF ? ' is-frontier' : ''}" data-id="${escapeHtml(p.row.id)}" tabindex="0" role="button" aria-label="${escapeHtml(aria)}">`
+        + `<circle cx="${cx}" cy="${cy}" r="${r}"/>`
+        + `</g>`;
+    }).join('');
+
+    const frontierNames = frontier.map(p => shortLabel(p.row.name)).join(', ');
+    els.paretoStage.innerHTML = `<svg class="pareto-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(`Pareto chart of deggo Quality versus cost per task (${frontier.length} frontier models: ${frontierNames})`)}">`
+      + gridSvg
+      + sweetSpotSvg
+      + `<line class="pareto-axis" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + ph}"/>`
+      + `<line class="pareto-axis" x1="${pad.left}" y1="${pad.top + ph}" x2="${pad.left + pw}" y2="${pad.top + ph}"/>`
+      + `<text class="pareto-axis-label" x="${(pad.left + pw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${escapeHtml(xLabel)}</text>`
+      + `<text class="pareto-axis-label" x="16" y="${(pad.top + ph / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(pad.top + ph / 2).toFixed(1)})">deggo Quality</text>`
+      + frontierSvg
+      + leaderSvg.join('')
+      + dotsSvg
+      + labelSvg.join('')
+      + '</svg>';
+
+    // Bind tooltip + click on SVG points.
+    const byId = new Map(points.map(p => [p.row.id, p]));
+    els.paretoStage.querySelectorAll('.pareto-dot').forEach(dot => {
+      const point = byId.get(dot.dataset.id);
+      if (!point) return;
+      const show = () => showParetoTooltip(dot, point, frontierIds.has(point.row.id), dominatedBy.get(point.row.id));
+      dot.addEventListener('mouseenter', show);
+      dot.addEventListener('focus', show);
+      dot.addEventListener('mouseleave', hideParetoTooltip);
+      dot.addEventListener('blur', hideParetoTooltip);
+      dot.addEventListener('click', () => openDetail(point.row.id));
+      dot.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openDetail(point.row.id);
+        }
+      });
+    });
+  }
+
+  function showParetoTooltip(dot, point, isFrontier, dominators) {
+    if (!els.paretoTooltip || !els.paretoCard) return;
+    const row = point.row;
+    const a = row.allowance[state.plan];
+    const isPlan = state.paretoMode === 'plan';
+    const costLine = isPlan
+      ? `${formatCostPerTask(point.cost)}/task on ${planName(state.plan)}${a && a.discount ? ` (${formatDiscount(a.discount)} off ${formatCostPerTask(row.goCostPerTask)})` : ''}`
+      : `${formatCostPerTask(point.cost)}/task list price${a && a.effectiveCostPerTask !== null ? ` (${formatCostPerTask(a.effectiveCostPerTask)} on ${planName(state.plan)})` : ''}`;
+    const statusLine = isFrontier
+      ? '<div class="pt-status">★ Pareto frontier — undominated</div>'
+      : `<div class="pt-status is-dom">Dominated by ${escapeHtml((dominators || []).slice(0, 2).join(', '))}</div>`;
+
+    els.paretoTooltip.innerHTML = `<strong>${escapeHtml(row.name)}</strong>`
+      + `<div class="pt-meta">Quality ${point.quality.toFixed(1)} · Go Value ${point.value === null ? '—' : point.value.toFixed(1)}</div>`
+      + `<div class="pt-meta">${escapeHtml(costLine)}</div>`
+      + statusLine
+      + '<div class="pt-cta">Click for full details</div>';
+
+    els.paretoTooltip.hidden = false;
+    const cardRect = els.paretoCard.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+    const tipRect = els.paretoTooltip.getBoundingClientRect();
+    let left = dotRect.left - cardRect.left + dotRect.width / 2 + 12;
+    let top = dotRect.top - cardRect.top - tipRect.height / 2;
+    if (left + tipRect.width > cardRect.width - 8) {
+      left = dotRect.left - cardRect.left - tipRect.width - 12;
+    }
+    left = Math.max(8, Math.min(left, cardRect.width - tipRect.width - 8));
+    top = Math.max(8, Math.min(top, cardRect.height - tipRect.height - 8));
+    els.paretoTooltip.style.left = left + 'px';
+    els.paretoTooltip.style.top = top + 'px';
+  }
+
+  function hideParetoTooltip() {
+    if (els.paretoTooltip) els.paretoTooltip.hidden = true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Free & Other tables
+  // -------------------------------------------------------------------------
+
   function freeUsageCell(row) {
     const plan = row.allowance[state.plan];
     const unlimited = Boolean(plan && plan.unlimited);
     const noCap = !plan || plan.monthly === null;
-    // Free promos never carry request estimates: with no monthly cap the usage
-    // is uncapped, even before OpenCode's limits table lists the row. A
-    // published finite estimate still wins when present.
     if (noCap && (unlimited || row.free)) {
-      return '<div class="allow-cell"><span class="num" title="Free — no request cap and no monthly cap on this plan">∞</span></div>';
+      return '<div class="allow-cell"><span class="num" title="Free — no token cap and no monthly cap on this plan">∞</span></div>';
     }
-    const req = plan && plan.est5h !== null ? formatInt(plan.est5h) + ' / 5h' : (unlimited ? '∞' : '—');
+    const tok = plan && plan.estTokens5h !== null ? formatTokens(plan.estTokens5h) + ' / 5h' : (unlimited ? '∞' : '—');
     const mon = noCap ? '∞' : formatMoney(plan.monthly);
-    return `<div class="allow-cell"><span class="num" title="Est. requests per 5 hours · monthly cap">${escapeHtml(req)} · ${escapeHtml(mon)}</span></div>`;
+    return `<div class="allow-cell"><span class="num" title="Est. tokens per 5 hours · monthly cap">${escapeHtml(tok)} · ${escapeHtml(mon)}</span></div>`;
   }
 
   function freeRowHtml(row) {
@@ -612,13 +970,7 @@
 
   function renderBanner() {
     const missing = [];
-    const staleCount = Array.isArray(DATA.limitsStaleIds) ? DATA.limitsStaleIds.length : 0;
     if (!DATA.sources.catalog) missing.push('<strong>OpenCode catalog</strong> could not be refreshed — everything below is the last good snapshot.');
-    if (!DATA.sources.limits) {
-      missing.push(staleCount
-        ? `<strong>Estimated requests</strong> could not be refreshed — the allowance columns show the last good snapshot for ${staleCount} model(s). The value score is unaffected.`
-        : '<strong>Estimated requests</strong> could not be refreshed — allowance estimates are unavailable for this build. The value score is unaffected.');
-    }
     if (!DATA.sources.deggo) missing.push('<strong>deggo</strong> was unreachable at build time — every model is unrated until the next refresh.');
     if (!DATA.sources.docs) missing.push('<strong>Retention days</strong> could not be refreshed — only the ZDR flag is current.');
     if (!missing.length) {
@@ -635,12 +987,15 @@
     const deggoTime = escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt));
     const openCodeUtc = escapeHtml(formatUtcTimestamp(DATA.updatedAt));
     const deggoUtc = escapeHtml(formatUtcTimestamp(DATA.scoring.deggoUpdatedAt));
-    els.boardMeta.innerHTML = `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time (${openCodeUtc})">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update (${deggoUtc})"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
+    els.boardMeta.innerHTML = `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, monthly limits and retention docs pulled at this time (${openCodeUtc})">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update (${deggoUtc})"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
   }
 
   function render() {
-    const rows = visibleRows();
-    renderTable(rows);
+    const valueRank = valueRankForPlan(state.plan);
+    const rows = visibleRows(valueRank);
+    const chartPareto = paretoAnalysis(rows, state.plan, state.paretoMode);
+    renderTable(rows, valueRank);
+    renderPareto(rows, chartPareto);
     renderMeta();
     renderFree();
     renderOther();
@@ -657,30 +1012,86 @@
     return `<dl class="kv">${rows.map(([key, value, plain]) => `<dt>${escapeHtml(key)}</dt><dd class="${plain ? 'plain' : ''}">${value}</dd>`).join('')}</dl>`;
   }
 
-  function scoreTab(row) {
-    const q = row.deggo && row.deggo.quality !== null ? row.deggo.quality.toFixed(1) : null;
-    const value = row.value === null ? '—' : row.value.toFixed(1);
-    const deggoValue = row.deggo && row.deggo.value !== null ? row.deggo.value.toFixed(1) : '—';
-    const pricing = row.pricing;
-    const cacheRead = pricing.cacheRead === null ? pricing.input : pricing.cacheRead;
-    const cacheWrite = pricing.cacheWrite === null ? pricing.input : pricing.cacheWrite;
+  function crossChecksHtml(row) {
+    const cc = row.deggo && row.deggo.crossChecks;
+    if (!cc) return '';
+    const items = [];
+    if (cc.cursorBench) {
+      const label = 'CursorBench' + (cc.cursorBench.version ? ' ' + cc.cursorBench.version : '');
+      const val = cc.cursorBench.score.toFixed(1) + '%';
+      const src = cc.cursorBench.sourceUrl
+        ? ` · <a href="${escapeHtml(cc.cursorBench.sourceUrl)}" target="_blank" rel="noopener noreferrer">Cursor</a>`
+        : ' · Cursor';
+      items.push([label, `${val}${src}`]);
+    }
+    if (cc.deepSwe) {
+      const label = 'DeepSWE' + (cc.deepSwe.version ? ' ' + cc.deepSwe.version : '');
+      const bits = [cc.deepSwe.passAt1.toFixed(1) + '% pass@1'];
+      if (cc.deepSwe.meanCostUsd !== null) bits.push('$' + cc.deepSwe.meanCostUsd.toFixed(2) + '/attempt');
+      if (cc.deepSwe.meanAgentSteps !== null) bits.push(cc.deepSwe.meanAgentSteps + ' avg steps');
+      const src = cc.deepSwe.sourceUrl
+        ? ` · <a href="${escapeHtml(cc.deepSwe.sourceUrl)}" target="_blank" rel="noopener noreferrer">Datacurve</a>`
+        : ' · Datacurve';
+      items.push([label, `${escapeHtml(bits.join(' · '))}${src}`]);
+    }
+    if (cc.epochEci) {
+      const bits = [cc.epochEci.score.toFixed(1)];
+      if (cc.epochEci.percentile !== null) bits.push(`${cc.epochEci.percentile}th pct`);
+      const src = cc.epochEci.sourceUrl
+        ? ` · <a href="${escapeHtml(cc.epochEci.sourceUrl)}" target="_blank" rel="noopener noreferrer">Epoch AI (CC BY 4.0)</a>`
+        : ' · Epoch AI (CC BY 4.0)';
+      items.push(['Epoch ECI', `${escapeHtml(bits.join(' · '))}${src}`]);
+    }
+    if (!items.length) return '';
+    return `<h3 class="crosscheck-head">Independent cross-checks (reference only, via deggo)</h3>${kv(items)}`;
+  }
 
-    const formula = [
-      `blended = 0.72×${formatPrice(cacheRead)} + 0.18×${formatPrice(pricing.input)} + 0.1×${formatPrice(pricing.output)} + 0.09×${formatPrice(cacheWrite)}`,
-      `        = ${row.blended === null ? '—' : row.blended.toFixed(4)} USD / 1M tokens`,
-      '',
-      `affordability = 1 / (1 + log10(1 + blended×8) × 0.45)`,
-      `              = ${row.affordability === null ? '—' : row.affordability.toFixed(3)}`,
-      '',
-      `Go Value = ${q === null ? '—' : q} × ${row.affordability === null ? '—' : row.affordability.toFixed(3)} = ${value}`
-    ].join('\n');
+  function scoreTab(row) {
+    const plan = PLAN_BY_ID.get(state.plan) || PLANS[0];
+    const a = row.allowance[plan.id] || {};
+    const q = row.deggo && row.deggo.quality !== null ? row.deggo.quality.toFixed(1) : null;
+    const val = planValue(row, plan.id);
+    const valueText = val === null ? '—' : val.toFixed(1);
+    const deggoValue = row.deggo && row.deggo.value !== null ? row.deggo.value.toFixed(1) : '—';
+    const effCostText = row.free
+      ? '$0'
+      : (a.effectiveCostPerTask !== null && a.effectiveCostPerTask !== undefined ? formatCostPerTask(a.effectiveCostPerTask) : '—');
+    const effSub = row.free
+      ? 'free promo'
+      : (row.goCostPerTask !== null && a.discount
+        ? `${formatCostPerTask(row.goCostPerTask)} list · ${formatDiscount(a.discount)} discount`
+        : 'deggo task cost');
+
+    let formula;
+    if (row.free) {
+      formula = [
+        'list price      = $0 (free limited-time promo)',
+        'affordability   = 1.000',
+        `Go Value        = ${q === null ? '—' : q} × 1.000 = ${valueText}  (reference only, not ranked)`
+      ].join('\n');
+    } else if (row.deggo && row.goCostPerTask !== null && a.monthly) {
+      const rawCpt = row.deggo.costPerTask !== null ? row.deggo.costPerTask.toFixed(3) : '—';
+      const scale = row.deggo.priceScale !== null ? row.deggo.priceScale : 1;
+      const scaleNote = Math.abs(scale - 1) > 0.005 ? ` × ${scale.toFixed(3)} Go price ratio = $${row.goCostPerTask.toFixed(3)}` : '';
+      const eff = a.effectiveCostPerTask.toFixed(3);
+      const aff = a.affordability !== null ? a.affordability.toFixed(3) : '—';
+      formula = [
+        `task cost       = $${rawCpt}${scaleNote}`,
+        `effectiveCost   = $${row.goCostPerTask.toFixed(3)} × ($${plan.price} / $${a.monthly}) = $${eff} / task  (${formatDiscount(a.discount)} ${plan.name} discount)`,
+        `affordability   = 1 / (1 + log10(1 + ${eff}×8) × 0.45) = ${aff}`,
+        `Go Value (${plan.name}) = ${q === null ? '—' : q} × ${aff} = ${valueText}`
+      ].join('\n');
+    } else {
+      formula = 'No deggo quality score or task cost available for this model.';
+    }
 
     const anchorRows = row.deggo
       ? [
           ['deggo slug', escapeHtml(row.deggo.slug)],
           ['Variant', row.deggo.variant ? escapeHtml(row.deggo.variant) : 'base row'],
           ['Matched by', escapeHtml(row.deggo.matchedBy)],
-          ['deggo blended', row.deggo.blended === null ? '—' : '$' + formatPrice(row.deggo.blended) + ' / 1M'],
+          ['deggo task cost (Go list)', row.goCostPerTask === null ? '—' : formatCostPerTask(row.goCostPerTask) + ' / task'],
+          ['deggo Value (token-price ref)', deggoValue],
           ['Scores updated', escapeHtml(formatTimestamp(DATA.scoring.deggoUpdatedAt))]
         ]
       : [];
@@ -688,13 +1099,14 @@
     return `
       <div class="score-grid">
         <div class="score-card"><dt>Quality</dt><dd>${q === null ? '—' : q}<small><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo ${escapeHtml(DATA.scoring.qualityVersion || '')}</a></small></dd></div>
-        <div class="score-card"><dt>Go Value</dt><dd>${value}<small>${row.free ? 'reference only, not ranked' : 'quality per list-price dollar'}</small></dd></div>
-        <div class="score-card"><dt>deggo Value</dt><dd>${deggoValue}<small>their published score</small></dd></div>
+        <div class="score-card"><dt>Go Value</dt><dd>${valueText}<small>${row.free ? 'reference only, not ranked' : `on ${escapeHtml(plan.name)} (${escapeHtml(priceLabel(plan))})`}</small></dd></div>
+        <div class="score-card"><dt>Eff. cost / task</dt><dd>${effCostText}<small>${escapeHtml(effSub)}</small></dd></div>
       </div>
       ${row.free ? '<div class="note warn">Free promo: $0 list price, excluded from the paid ranking. A $0 price makes per-dollar comparison meaningless against paid models, so it carries no rank.<br>Free models can disappear without notice and usually require training opt-in.</div>' : ''}
       ${row.deggo ? kv(anchorRows) : '<div class="note warn">No deggo quality score is available for this model. It stays visible and unrated; nothing is imputed. <a href="methodology.html#unrated">Why</a>.</div>'}
       <div class="formula">${escapeHtml(formula)}</div>
-      <p class="note">Value uses the four published token prices only. The 5-hour allowance and monthly cap live on the <strong>Limits</strong> tab and never change this score. Quality is <a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo's published score</a>, used verbatim. The deggo blended row omits cache-write cost; this blend adds it at 0.72/8 of the write price, which is why the two blends differ slightly.</p>
+      ${crossChecksHtml(row)}
+      <p class="note">Go Value pairs the <a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality score</a> with deggo’s published task cost, scaled by your selected plan’s real discount (<code>plan price ÷ monthly limit</code>). Switching between Go, Go Plus and Go Teams updates this score because OpenCode’s allowance multipliers vary by plan.</p>
     `;
   }
 
@@ -705,28 +1117,30 @@
       return `<tr data-plan-active="${active}">
         <td>${escapeHtml(plan.name)}${active ? ' ·' : ''}</td>
         <td>${allowance.monthly === null ? '∞' : formatMoney(allowance.monthly)}</td>
-        <td>${allowance.est5h === null ? '∞' : formatInt(allowance.est5h)}</td>
-        <td>${allowance.estMonth === null ? '∞' : formatInt(allowance.estMonth)}</td>
-        <td>${allowance.perRequest === null ? '—' : formatPerRequest(allowance.perRequest)}</td>
+        <td>${allowance.discount === null ? '—' : formatDiscount(allowance.discount)}</td>
+        <td>${allowance.estTokens5h === null ? (allowance.unlimited ? '∞' : '—') : formatTokens(allowance.estTokens5h)}</td>
+        <td>${allowance.estTokensMonth === null ? (allowance.unlimited ? '∞' : '—') : formatTokens(allowance.estTokensMonth)}</td>
+        <td>${allowance.effectiveCostPerTask === null ? '—' : formatCostPerTask(allowance.effectiveCostPerTask)}</td>
+        <td>${allowance.value === null ? '—' : allowance.value.toFixed(1)}</td>
       </tr>`;
     }).join('');
 
-    const totalRequests = row.allowance[state.plan];
+    const current = row.allowance[state.plan];
     return `
       <div class="plan-table-scroll">
       <table class="plan-table">
-        <thead><tr><th>Plan</th><th>Monthly limit</th><th>Est. req / 5h</th><th>≈ req / month</th><th>$ / request</th></tr></thead>
+        <thead><tr><th>Plan</th><th>Monthly $</th><th>Discount</th><th>Est. tok / 5h</th><th>≈ tok / mo</th><th>Eff. $/task</th><th>Go Value</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
       </div>
       ${kv([
         ['5-hour window', '20% of the monthly allowance. Starts with your first request and lasts five hours.'],
         ['Weekly cap', '50% of the monthly allowance. Resets Monday 00:00 UTC.'],
-        ['Shared allowance', 'Yes. Every paid model draws from the same pool; switching models does not reset it.'],
+        ['Shared allowance', 'Yes. Every paid model draws from the same 0–100% meter; $1 of list usage consumes (1 ÷ monthly $) of your pool.'],
         ['Monthly reset', 'When a new paid period starts.'],
-        ['Current selection', `${escapeHtml(planName(state.plan))} · ${totalRequests && totalRequests.estMonth !== null ? formatInt(totalRequests.estMonth) + ' estimated requests per month' : 'no request estimate'}`]
+        ['Current selection', `${escapeHtml(planName(state.plan))} · ${current && current.estTokensMonth !== null ? '~' + formatTokens(current.estTokensMonth) + ' estimated coding tokens per month' : (current && current.unlimited ? 'uncapped' : 'no token estimate')}`]
       ])}
-      <p class="note">OpenCode estimates requests per 5 hours for typical Go usage. Actual usage varies with prompt size, cache hits and reasoning effort. A <strong>$</strong> monthly limit is a usage cap, not a request quota. Go Teams request counts are derived from its monthly allowance; OpenCode publishes estimates for Go and Go Plus only.</p>
+      <p class="note"><strong>Est. tokens / 5h</strong> is computed directly from OpenCode’s public API prices and monthly USD cap using an empirical 2026 coding-agent mix (<strong>93% cache read, 5% cache write, 1% fresh input, 1% output</strong>) — including cache-write fees, with no scraping of OpenCode’s console page.</p>
     `;
   }
 
@@ -743,13 +1157,15 @@
       ${kv([
         ['Input', '$' + formatPrice(pricing.input) + ' / 1M tokens'],
         ['Output', '$' + formatPrice(pricing.output) + ' / 1M tokens'],
-        ['Cache read', pricing.cacheRead === null ? 'not published' : '$' + formatPrice(pricing.cacheRead) + ' / 1M tokens'],
+        ['Cache read', pricing.cacheRead === null ? 'not published (input price used in blend)' : '$' + formatPrice(pricing.cacheRead) + ' / 1M tokens'],
         ['Cache write', pricing.cacheWrite === null ? 'not published (input price used in blend)' : '$' + formatPrice(pricing.cacheWrite) + ' / 1M tokens'],
         ['Cache write tiers', tiers],
-        ['Currency', 'USD, list price. The subscription is billed monthly in USD.']
+        ['Coding-agent blend', row.blended === null ? '—' : '$' + formatPrice(row.blended) + ' / 1M tokens (93% read · 5% write · 1% in · 1% out)'],
+        ['Go list cost / task', row.goCostPerTask === null ? '—' : formatCostPerTask(row.goCostPerTask) + ' / task (via deggo)'],
+        ['Currency', 'USD, list price. Subscription discounts are applied via each model’s monthly USD cap.']
       ])}
       ${multiplierNote}
-      <p class="note">These are the list token prices OpenCode publishes for Go. They set how fast a model consumes the allowance and they are the only price inputs to Go Value.</p>
+      <p class="note">These are the list token prices OpenCode publishes in the Go API. Your actual subscription cost per token is lower by each plan’s <code>monthly $ ÷ plan price</code> multiplier (see the <strong>Limits</strong> tab).</p>
     `;
   }
 
@@ -757,9 +1173,6 @@
     const privacy = row.privacy;
     const note = privacy.notes;
     const parts = [];
-    // Static docs quotes can contradict the live API flags (same rules as
-    // findStalePrivacyNotes in scripts/update_data.js, which warns at build
-    // time). Label them instead of letting either claim silently win.
     const trainingNoteStale = trainsDisputed(privacy);
     const retentionNoteStale = Boolean(note && note.retention) && /zdr agreement/i.test(note.retention) && !privacy.zdr;
     if (note && note.training) parts.push(`<p class="note warn"><strong>Training${trainingNoteStale ? ' (docs claim, contradicted by API)' : ''}:</strong> ${escapeHtml(note.training)}</p>`);
@@ -771,8 +1184,6 @@
     const gate = privacy.training
       ? '<p class="note warn">Training endpoints are blocked by default. A workspace owner must enable <strong>Allow paid endpoints that train on request data</strong> in Settings › Privacy before this model can be used.</p>'
       : '';
-    // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
-    // Name both claims instead of letting one silently win.
     const retentionConflict = !privacy.zdr && privacy.retentionDays === 0;
     const retentionPeriod = retentionConflict
       ? escapeHtml(privacy.retentionRaw || '0 days') + ' (docs; API reports no ZDR)'
@@ -909,9 +1320,19 @@
   // Events
   // -------------------------------------------------------------------------
 
-  function reset() {
-    Object.assign(state, DEFAULTS);
+  function renderAnchored(anchorEl) {
+    const anchor = anchorEl && anchorEl.closest ? (anchorEl.closest('#pareto') || anchorEl) : null;
+    const beforeTop = anchor ? anchor.getBoundingClientRect().top : null;
     render();
+    if (anchor && beforeTop !== null) {
+      const delta = anchor.getBoundingClientRect().top - beforeTop;
+      if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+    }
+  }
+
+  function reset(anchorEl) {
+    Object.assign(state, DEFAULTS);
+    renderAnchored(anchorEl);
   }
 
   function bind() {
@@ -925,13 +1346,22 @@
       });
     }
 
-    els.search.addEventListener('input', () => { state.q = els.search.value.trim(); render(); });
-    els.train.addEventListener('change', () => { state.train = els.train.value; render(); });
-    els.ret.addEventListener('change', () => { state.ret = els.ret.value; render(); });
-    els.region.addEventListener('change', () => { state.region = els.region.value; render(); });
-    els.ctx.addEventListener('change', () => { state.ctx = els.ctx.value; render(); });
-    els.input.addEventListener('change', () => { state.input = els.input.value; render(); });
-    els.reset.addEventListener('click', reset);
+    if (els.paretoMode) {
+      els.paretoMode.addEventListener('click', event => {
+        const button = event.target.closest('button[data-pareto-mode]');
+        if (!button) return;
+        const mode = button.dataset.paretoMode;
+        if (mode !== 'plan' && mode !== 'list') return;
+        state.paretoMode = mode;
+        renderAnchored(button);
+      });
+    }
+
+    filterControls('q').forEach(el => el.addEventListener('input', () => { state.q = el.value.trim(); renderAnchored(el); }));
+    for (const key of ['train', 'ret', 'region', 'ctx', 'input']) {
+      filterControls(key).forEach(el => el.addEventListener('change', () => { state[key] = el.value; renderAnchored(el); }));
+    }
+    document.querySelectorAll('[data-action="reset"]').forEach(el => el.addEventListener('click', () => reset(el)));
     els.theme.addEventListener('click', toggleTheme);
 
     document.querySelectorAll('#models thead th[data-sort]').forEach(th => {

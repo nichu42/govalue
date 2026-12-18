@@ -8,17 +8,14 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 
 const {
-  parseNumberCell,
-  normalizePlanKey,
-  parseLabeledValues,
-  parseConsole,
-  parseConsoleMixes,
-  consoleBundleUrls,
-  formulaEstimates,
-  compareFormulaToScrape,
+  CODING_MIX,
+  codingBlendedPrice,
+  blended721,
+  computeGoCostPerTask,
+  affordabilityScore,
+  computePlanAllowance,
+  extractCrossChecks,
   isFreeModel,
-  validateLimits,
-  guardAgainstDrift,
   deggoLookup,
   parseRetention,
   retentionFor,
@@ -29,232 +26,101 @@ const {
 } = require('./update_data');
 const { fingerprintCatalog } = require('./catalog');
 
-describe('parseNumberCell', () => {
-  it('maps empty to null (never zero)', () => {
-    assert.deepEqual(parseNumberCell(''), { value: null, unlimited: false });
-    assert.deepEqual(parseNumberCell('   '), { value: null, unlimited: false });
+describe('codingBlendedPrice', () => {
+  it('weights cacheRead/cacheWrite/input/output at 93/5/1/1', () => {
+    assert.equal(CODING_MIX.cacheRead + CODING_MIX.cacheWrite + CODING_MIX.input + CODING_MIX.output, 1);
+    const bl = codingBlendedPrice({ input: 1, output: 4, cacheRead: 0.1, cacheWrite: 1.25 });
+    // 0.93*0.1 + 0.05*1.25 + 0.01*1 + 0.01*4 = 0.093 + 0.0625 + 0.01 + 0.04 = 0.2055
+    assert.ok(Math.abs(bl - 0.2055) < 1e-9);
   });
-  it('maps ∞ to unlimited', () => {
-    assert.deepEqual(parseNumberCell('∞').unlimited, true);
+  it('falls back missing cacheRead/cacheWrite to input price, never zero', () => {
+    const bl = codingBlendedPrice({ input: 2, output: 10, cacheRead: null, cacheWrite: null });
+    // 0.93*2 + 0.05*2 + 0.01*2 + 0.01*10 = 1.86 + 0.10 + 0.02 + 0.10 = 2.08
+    assert.ok(Math.abs(bl - 2.08) < 1e-9);
   });
-  it('parses thousands separators', () => {
-    assert.equal(parseNumberCell('1,234').value, 1234);
-  });
-  it('maps garbage to null', () => {
-    assert.equal(parseNumberCell('—').value, null);
-  });
-});
-
-describe('plan labels', () => {
-  it('normalizes plan names', () => {
-    assert.equal(normalizePlanKey('Go'), 'go');
-    assert.equal(normalizePlanKey('Go Plus'), 'go-plus');
-    assert.equal(normalizePlanKey('Go Teams'), 'go-teams');
-    assert.equal(normalizePlanKey('teams'), 'go-teams');
-  });
-  it('parses two- and three-plan cells, ignores malformed parts', () => {
-    assert.deepEqual(parseLabeledValues('Go: 98; Go Plus: 392'), { go: '98', 'go-plus': '392' });
-    assert.deepEqual(
-      parseLabeledValues('Go: 98; Go Plus: 392; Go Teams: 105; nope'),
-      { go: '98', 'go-plus': '392', 'go-teams': '105' }
-    );
-    assert.deepEqual(parseLabeledValues(''), {});
+  it('returns null when input or output is missing', () => {
+    assert.equal(codingBlendedPrice({ input: null, output: 1 }), null);
+    assert.equal(codingBlendedPrice(null), null);
   });
 });
 
-describe('parseConsole', () => {
-  const legacy = '<tr data-model="m1">'
-    + '<span class="sr-only">Go: 98; Go Plus: 392</span>'
-    + '<span class="sr-only">Go: $15; Go Plus: $60</span></tr>';
-  it('reads the legacy tr + sr-only layout', () => {
-    const row = parseConsole(legacy).get('m1');
-    assert.equal(row.go, 98);
-    assert.equal(row.plus, 392);
-    assert.equal(row.goMonthly, 15);
-    assert.equal(row.plusMonthly, 60);
-    assert.equal(row.teams, null);
+describe('computeGoCostPerTask', () => {
+  it('keeps AA costPerTask 1:1 when Go list prices match AA', () => {
+    const entry = { costPerTask: 1.478, inputPrice: 1, outputPrice: 2.7, cacheHitPrice: 0.1 };
+    const pricing = { input: 1, output: 2.7, cacheRead: 0.1, cacheWrite: null };
+    const res = computeGoCostPerTask(entry, pricing, false);
+    assert.equal(res.priceScale, 1);
+    assert.ok(Math.abs(res.costPerTask - 1.478) < 1e-9);
   });
-  it('reads typed cells and a future Teams column', () => {
-    const html = '<tr data-model="m2">'
-      + '<td data-allowance-type="requests"><span class="sr-only extra">Go: 10; Go Plus: 40; Go Teams: 21</span></td>'
-      + '<td data-allowance-type="usage"><span class="sr-only">Go: $5; Go Plus: $20; Go Teams: $10</span></td></tr>';
-    const row = parseConsole(html).get('m2');
-    assert.equal(row.teams, 21);
-    assert.equal(row.teamsMonthly, 10);
+  it('scales AA costPerTask by apples-to-apples 7:2:1 ratio when Go discounts list price', () => {
+    const entry = { costPerTask: 0.857, inputPrice: 0.3, outputPrice: 1.2, cacheHitPrice: 0.006 };
+    const pricing = { input: 0.15, output: 0.6, cacheRead: 0.003, cacheWrite: null };
+    const res = computeGoCostPerTask(entry, pricing, false);
+    assert.ok(Math.abs(res.priceScale - 0.5) < 1e-9);
+    assert.ok(Math.abs(res.costPerTask - 0.4285) < 1e-6);
   });
-  it('falls back to data-id containers when <tr> disappears', () => {
-    const html = '<div data-id="m3"><td data-allowance-type="requests">'
-      + '<span class="sr-only">Go: 7; Go Plus: 28</span></td>'
-      + '<td data-allowance-type="usage"><span class="sr-only">Go: $3; Go Plus: $12</span></td></div>';
-    assert.equal(parseConsole(html).get('m3').go, 7);
-  });
-  it('maps ∞ to unlimited instead of a number', () => {
-    const html = '<tr data-model="m4"><span class="sr-only">Go: ∞; Go Plus: ∞</span>'
-      + '<span class="sr-only">Go: $0; Go Plus: $0</span></tr>';
-    const row = parseConsole(html).get('m4');
-    assert.equal(row.go, null);
-    assert.equal(row.unlimited, true);
+  it('returns 0 for explicit $0 free models and null when costPerTask is missing', () => {
+    assert.deepEqual(computeGoCostPerTask({ costPerTask: 0.5 }, { input: 0, output: 0 }, true), { costPerTask: 0, priceScale: 0 });
+    assert.deepEqual(computeGoCostPerTask({ costPerTask: null }, { input: 1, output: 2 }, false), { costPerTask: null, priceScale: null });
+    assert.equal(blended721(null, 1, 0.1), null);
   });
 });
 
-describe('validateLimits', () => {
-  const model = (id, free = false) => ({
-    id,
-    go: { monthly_usage: { go: 100, 'go-plus': 200, 'go-teams': 105 } },
-    ...(free ? { cost: { text: { input: { price: 0 }, output: { price: 0 } } } } : {})
+describe('computePlanAllowance', () => {
+  const go = { id: 'go', price: 10 };
+  const plus = { id: 'go-plus', price: 40 };
+  const rules = { rollingShare: 0.2, weeklyShare: 0.5 };
+
+  it('applies subscription discount to effectiveCostPerTask and computes plan-specific Go Value', () => {
+    const bl = codingBlendedPrice({ input: 1, output: 2.7, cacheRead: 0.1, cacheWrite: null });
+    const aGo = computePlanAllowance(go, rules, 60, bl, 1.478, 53.2, false);
+    const aPlus = computePlanAllowance(plus, rules, 180, bl, 1.478, 53.2, false);
+    // Go: $60/$10 = 6x discount -> effCPT = 1.478 / 6 = 0.246333
+    assert.equal(aGo.discount, 6);
+    assert.ok(Math.abs(aGo.effectiveCostPerTask - (1.478 / 6)) < 1e-5);
+    assert.equal(aGo.estTokensMonth, aGo.estTokens5h * 5);
+    // Go Plus: $180/$40 = 4.5x discount -> higher effective cost -> lower Value than Go
+    assert.equal(aPlus.discount, 4.5);
+    assert.ok(aPlus.effectiveCostPerTask > aGo.effectiveCostPerTask);
+    assert.ok(aPlus.value < aGo.value);
+    assert.ok(affordabilityScore(0) === 1);
   });
-  it('flags monthly mismatch and unknown rows', () => {
-    const scraped = new Map([['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }]]);
-    const issues = validateLimits([model('a'), model('b')], scraped);
-    assert.ok(issues.some(i => i.includes('missing row b')));
-    assert.ok(!issues.some(i => i.includes('monthly')));
+
+  it('handles free promo models as unlimited with reference value = quality', () => {
+    const aFree = computePlanAllowance(go, rules, null, 0, 0, 34.4, true);
+    assert.equal(aFree.unlimited, true);
+    assert.equal(aFree.estTokens5h, null);
+    assert.equal(aFree.value, 34.4);
   });
-  it('flags Teams monthly drift', () => {
-    const scraped = new Map([['a', { go: 10, plus: 20, teams: 11, goMonthly: 100, plusMonthly: 200, teamsMonthly: 0 }]]);
-    // teamsMonthly 0 vs API 105: with the empty-means-null fix this input
-    // cannot occur from the parser, but a real zero must still be caught.
-    assert.ok(validateLimits([model('a')], scraped).some(i => i.includes('Teams')));
+
+  it('keeps unrated paid models priced for Est. tokens / 5h with null Value', () => {
+    const aUnrated = computePlanAllowance(go, rules, 60, 0.1, null, null, false);
+    assert.equal(aUnrated.unlimited, false);
+    assert.equal(aUnrated.estTokens5h, 120000000);
+    assert.equal(aUnrated.estTokensMonth, 600000000);
+    assert.equal(aUnrated.effectiveCostPerTask, null);
+    assert.equal(aUnrated.value, null);
   });
-  it('tolerates a missing free row (no estimates by design)', () => {
-    const scraped = new Map([['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }]]);
-    assert.deepEqual(validateLimits([model('a'), model('f', true)], scraped), []);
-  });
-  it('accepts scraped free rows but still rejects unknown ids', () => {
-    const scraped = new Map([
-      ['a', { go: 10, plus: 20, teams: null, goMonthly: 100, plusMonthly: 200, teamsMonthly: null }],
-      ['f', { go: null, plus: null, teams: null, goMonthly: null, plusMonthly: null, teamsMonthly: null, unlimited: true }]
-    ]);
-    assert.deepEqual(validateLimits([model('a'), model('f', true)], scraped), []);
-    const withUnknown = new Map([...scraped,
-      ['zzz', { go: 1, plus: 2, teams: null, goMonthly: 1, plusMonthly: 2, teamsMonthly: null }]]);
-    assert.ok(validateLimits([model('a'), model('f', true)], withUnknown).some(i => i.includes('unknown row zzz')));
-  });
+
   it('detects $0 list price as free', () => {
-    assert.equal(isFreeModel(model('f', true)), true);
-    assert.equal(isFreeModel(model('a')), false);
+    assert.equal(isFreeModel({ cost: { text: { input: { price: 0 }, output: { price: 0 } } } }), true);
+    assert.equal(isFreeModel({ cost: { text: { input: { price: 0.1 }, output: { price: 0.5 } } } }), false);
   });
 });
 
-describe('parseConsoleMixes', () => {
-  const mixEntries = n => Array.from({ length: n }, (_, i) => `"m${i}":{input:1,cached:2,output:3}`).join(',');
-  it('parses the generic mix and per-model mixes (quoted and bare keys, e-notation)', () => {
-    const js = `oi={input:800,cached:65e3,output:250},si={"grok-4.7":{input:390,cached:32500,output:120},hy4:{input:830,cached:71500,output:295},${mixEntries(8)}}`;
-    const mixes = parseConsoleMixes(js);
-    assert.deepEqual(mixes.generic, { input: 800, cached: 65000, output: 250 });
-    assert.deepEqual(mixes.perModel.get('grok-4.7'), { input: 390, cached: 32500, output: 120 });
-    assert.deepEqual(mixes.perModel.get('hy4'), { input: 830, cached: 71500, output: 295 });
-    assert.equal(mixes.perModel.size, 10);
-  });
-  it('returns null without a generic mix or with too few per-model entries', () => {
-    assert.equal(parseConsoleMixes(`si={"a":{input:1,cached:2,output:3}}`), null);
-    assert.equal(parseConsoleMixes(`oi={input:800,cached:65e3,output:250},si={"a":{input:1,cached:2,output:3}}`), null);
-    assert.equal(parseConsoleMixes(''), null);
-    assert.equal(parseConsoleMixes(null), null);
-  });
-});
-
-describe('consoleBundleUrls', () => {
-  it('finds go bundle assets (deduped, landing chunks excluded)', () => {
-    const html = '<link href="/console/_build/assets/go-AbC123.js">'
-      + '<script src="/console/_build/assets/go-AbC123.js"></script>'
-      + '<link href="/console/_build/assets/landing-go-hero-XyZ.js">';
-    assert.deepEqual(consoleBundleUrls(html), ['https://opencode.ai/console/_build/assets/go-AbC123.js']);
-    assert.deepEqual(consoleBundleUrls('<p>nothing</p>'), []);
-  });
-});
-
-describe('formulaEstimates', () => {
-  const mixes = {
-    generic: { input: 800, cached: 65000, output: 250 },
-    perModel: new Map([['deepseek-v4.1-flash', { input: 410, cached: 71300, output: 310 }]])
-  };
-  const priced = (id, monthly, pin, pout, read) => ({
-    id,
-    go: { monthly_usage: monthly },
-    cost: { text: { input: { price: pin, cache: { read } }, output: { price: pout } } }
-  });
-  it('reproduces the console figures for an own-mix model (flash 43300/86700)', () => {
-    const { map, issues } = formulaEstimates(
-      [priced('deepseek-v4.1-flash', { go: 100, 'go-plus': 200, 'go-teams': 105 }, 0.15, 0.6, 0.003)],
-      mixes, 0.2
-    );
-    assert.deepEqual(issues, []);
-    assert.equal(map.get('deepseek-v4.1-flash').go, 43300);
-    assert.equal(map.get('deepseek-v4.1-flash').plus, 86700);
-    assert.equal(map.get('deepseek-v4.1-flash')['go-plus'], 86700);
-  });
-  it('falls back to the generic mix for unmapped models (fast 4300/17200)', () => {
-    const { map, issues } = formulaEstimates(
-      [priced('deepseek-v4.1-flash-fast', { go: 20, 'go-plus': 80, 'go-teams': 25 }, 0.3, 1.2, 0.006)],
-      mixes, 0.2
-    );
-    assert.deepEqual(issues, []);
-    assert.equal(map.get('deepseek-v4.1-flash-fast').go, 4300);
-    assert.equal(map.get('deepseek-v4.1-flash-fast').plus, 17200);
-  });
-  it('uses the input price when no cache-read price is published', () => {
-    const model = priced('x', { go: 10, 'go-plus': 40 }, 0.1, 0.2, undefined);
-    delete model.cost.text.input.cache;
-    const { map, issues } = formulaEstimates([model], mixes, 0.2);
-    assert.deepEqual(issues, []);
-    // generic mix at input price: blended (80+6500+50)/1e6 = $0.00663 → 2/0.00663 ≈ 302
-    assert.equal(map.get('x').go, 302);
-  });
-  it('treats a missing monthly allowance as unlimited, with no estimates', () => {
-    const model = { id: 'freebie', go: {}, cost: { text: { input: { price: 0 }, output: { price: 0 } } } };
-    const { map, issues } = formulaEstimates([model], mixes, 0.2);
-    assert.deepEqual(issues, []);
-    const entry = map.get('freebie');
-    assert.equal(entry.go, null);
-    assert.equal(entry.unlimited, true);
-  });
-  it('scales a catalog-published requests figure instead of pricing the mix', () => {
-    const model = priced('pub', { go: 100, 'go-plus': 300 }, 5, 9, 9);
-    model.go.requests = 1000;
-    const { map, issues } = formulaEstimates([model], mixes, 0.2);
-    assert.deepEqual(issues, []);
-    assert.equal(map.get('pub').go, 1000);
-    assert.equal(map.get('pub').plus, 3000);
-  });
-  it('reports an issue when a paid model cannot be priced', () => {
-    const model = { id: 'broken', go: { monthly_usage: { go: 10 } } };
-    const { issues } = formulaEstimates([model], mixes, 0.2);
-    assert.equal(issues.length, 1);
-    assert.ok(issues[0].includes('broken'));
-  });
-});
-
-describe('compareFormulaToScrape', () => {
-  const cells = (n, go, plus) => new Map(
-    Array.from({ length: n }, (_, i) => [`m${i}`, { go, plus }])
-  );
-  it('accepts identical maps and maps with only tiny SSR-lag diffs', () => {
-    const a = cells(8, 1000, 2000);
-    const laggy = cells(8, 1005, 1990); // ≤0.5% apart, like the stale SSR snapshot
-    assert.deepEqual(compareFormulaToScrape(a, laggy), { compared: 16, divergent: 0, ok: true });
-  });
-  it('rejects when many cells diverge by more than 2%', () => {
-    const a = cells(8, 1000, 2000);
-    const wrong = cells(8, 5000, 9000);
-    const result = compareFormulaToScrape(a, wrong);
-    assert.equal(result.ok, false);
-    assert.ok(result.divergent > result.compared * 0.1);
-  });
-  it('cannot convict on fewer than 10 comparable cells', () => {
-    const result = compareFormulaToScrape(cells(2, 1000, 2000), cells(2, 1, 1));
-    assert.equal(result.compared, 4);
-    assert.equal(result.ok, true);
-  });
-});
-
-describe('guardAgainstDrift', () => {
-  it('returns [] without a baseline and flags 2x movers', () => {
-    assert.deepEqual(guardAgainstDrift([{ id: 'a' }], new Map(), null), []);
-    const scraped = new Map([['a', { go: 10, goMonthly: 100 }]]);
-    const prev = new Map([['a', 2]]); // now (100*0.2)/10 = 2 → inside band
-    assert.deepEqual(guardAgainstDrift([{ id: 'a' }], scraped, prev), []);
-    const prevHigh = new Map([['a', 0.5]]); // 2 > 0.5*2 → outlier
-    assert.deepEqual(guardAgainstDrift([{ id: 'a' }], scraped, prevHigh), ['a']);
+describe('extractCrossChecks', () => {
+  it('extracts CursorBench, DeepSWE, and Epoch ECI when present and returns null when empty', () => {
+    assert.equal(extractCrossChecks({}), null);
+    const checks = extractCrossChecks({
+      cursorBench: { score: 48.44, version: '4.1', sourceUrl: 'https://cursor.com/cursorbench' },
+      deepSwe: { passAt1: 0.6283, meanCostUsd: 0.2414, meanAgentSteps: 154.7, version: 'v1.1', harness: 'mini-swe-agent', sourceUrl: 'https://deepswe.datacurve.ai/' },
+      epochIntelligence: { value: 151.56, percentile: 0.761, sourceUrl: 'https://epoch.ai/data/eci_scores.csv' }
+    });
+    assert.equal(checks.cursorBench.score, 48.4);
+    assert.equal(checks.deepSwe.passAt1, 62.8);
+    assert.equal(checks.deepSwe.meanAgentSteps, 155);
+    assert.equal(checks.epochEci.score, 151.6);
+    assert.equal(checks.epochEci.percentile, 76);
   });
 });
 

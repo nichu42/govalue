@@ -212,24 +212,38 @@ function fillLiveCopy(source) {
   if (embedding.length) groups.push(`embedding models (${names(embedding)})`);
   const unscored = `${groups.length ? groups.join(' and ') : 'Non-chat models'} are listed separately. They bill at list price against the same monthly limit and have no comparable quality score. Forcing them into a chat-value ranking would be meaningless.`;
 
-  const candidates = chat.filter(row => rated(row) && !(row.pricing && row.pricing.cacheWriteTiers));
-  const example = candidates.find(row => row.id === 'claude-haiku-5-5')
-    || candidates.sort((a, b) => b.value - a.value)[0];
-  let worked = 'No chat model currently has a published deggo quality score, so there is no worked example yet.';
+  const candidates = chat.filter(row => rated(row) && row.goCostPerTask > 0 && row.allowance && row.allowance.go && row.allowance.go.monthly);
+  const example = candidates.find(row => row.id === 'step-5')
+    || candidates.sort((a, b) => (b.allowance.go.value || 0) - (a.allowance.go.value || 0))[0];
+  let worked = 'No chat model currently has a published deggo quality score and task cost, so there is no worked example yet.';
   if (example) {
+    const goPlan = (data.plans || []).find(p => p.id === 'go') || { price: 10 };
+    const a = example.allowance.go;
     const p = example.pricing || {};
     const read = Number.isFinite(p.cacheRead) ? p.cacheRead : p.input;
     const write = Number.isFinite(p.cacheWrite) ? p.cacheWrite : p.input;
-    const blended = Number(example.blended).toFixed(4);
-    const affordability = Number(example.affordability).toFixed(3);
+    const goCPT = Number(example.goCostPerTask).toFixed(3);
+    const effCPT = Number(a.effectiveCostPerTask).toFixed(3);
+    const affordability = Number(a.affordability).toFixed(3);
     const quality = Number(example.deggo.quality).toFixed(1);
+    const val = Number(a.value).toFixed(1);
+    const disc = Number(a.discount).toFixed(1).replace(/\.0$/, '');
+    const codingBl = Number(example.blended).toFixed(4);
+    const mTok5h = (a.estTokens5h / 1e6).toFixed(1);
     worked = [
-      `Worked example, **${example.name}** — input \`${price(p.input)}\`, output \`${price(p.output)}\`, cache read \`${price(read)}\`, cache write \`${price(write)}\` per 1M tokens, Quality \`${quality}\`:`,
+      `Worked example — **${example.name}** on **Go ($${goPlan.price}/mo)** (deggo quality \`${quality}\`, deggo task cost \`$${goCPT}\`, monthly limit \`$${a.monthly}\` = \`${disc}×\` Go discount):`,
       '',
       '```',
-      `blended       = 0.72×R + 0.18×I + 0.1×O + (0.72/8)×W = ${blended}`,
-      `affordability = 1 / (1 + log10(1 + ${blended}×8) × 0.45)  = ${affordability}`,
-      `Go Value      = ${quality} × ${affordability}                        = ${Number(example.value).toFixed(1)}`,
+      `realTaskCost     = $${goCPT} × ($${goPlan.price} / $${a.monthly})               = $${effCPT} / task`,
+      `affordability    = 1 / (1 + log10(1 + ${effCPT}×8) × 0.45) = ${affordability}`,
+      `Go Value (Go)    = ${quality} × ${affordability}                        = ${val}`,
+      '```',
+      '',
+      `And its 5-hour coding-agent token estimate (input \`${price(p.input)}\`, output \`${price(p.output)}\`, cache read \`${price(read)}\`, cache write \`${price(write)}\` per 1M tokens):`,
+      '',
+      '```',
+      `codingTokenPrice = 0.93×R + 0.05×W + 0.01×I + 0.01×O = $${codingBl} / 1M tokens`,
+      `Est. tokens / 5h = ($${a.monthly} × 20%) ÷ $${codingBl}       ≈ ${mTok5h}M tokens`,
       '```'
     ].join('\n');
   }
@@ -314,7 +328,7 @@ ${body}
     <div class="footer-main">
       <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
       <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider; names and marks belong to their owners. Prices and limits are estimates, not quotations — verify at the source before buying or deploying.</p>
-      <p>Go Value is our heuristic over the published token prices; the allowance columns do not affect it. Flags show the documented region gate, not a data-residency guarantee.</p>
+      <p>Go Value combines the deggo quality score with plan-adjusted task cost, and updates with your selected plan. Flags show the documented region gate, not a data-residency guarantee.</p>
       <p>Provided “as is” without warranties beyond mandatory statutory limits. See <a href="methodology.html">Methodology</a> and <a href="privacy.html">Privacy, disclaimer &amp; imprint</a> for sources and assumptions.</p>
       <p>Copyright (C) 2026 <a href="https://nichu42.de" target="_blank" rel="noopener noreferrer">nichu42</a> and contributors. The site and its code are licensed under the <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0 or later</a>.</p>
     </div>

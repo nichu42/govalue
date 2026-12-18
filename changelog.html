@@ -59,6 +59,15 @@
 
     <div class="prose">
       <p>New models, removals and condition changes (prices, monthly limits, privacy, region gates) detected by the data refresh, newest first. Only the last 90 days are kept. Subscribe with any feed reader: <a href="feed.xml">feed.xml</a>.</p>
+      <section class="change-entry" id="c20261218151500">
+        <h2>18 Dec 2026, 15:15 UTC — Site update: plan-adjusted Go Value, Pareto frontier &amp; Est. tokens / 5h</h2>
+        <ul>
+        <li>Plan-adjusted Go Value: Go Value now reflects what you actually pay on your plan, combining the deggo quality score with deggo&#39;s per-task cost and OpenCode&#39;s per-model monthly allowance discounts (1.5×–20×). Switching between Go, Go Plus and Go Teams updates Go Value and rankings live.</li>
+        <li>Pareto frontier chart: added an interactive quality-vs-cost scatter plot below the table with synced filters, a shaded “Smarter &amp; cheaper” sweet-spot box, and an On this plan / API list price toggle.</li>
+        <li>Est. tokens / 5h (more consistent, no console scraping): replaced OpenCode&#39;s scraped request estimates — which used varying assumed request sizes and omitted cache-write fees — with a single transparent formula computed directly from OpenCode&#39;s public API using an empirical coding-agent mix (93% cache read, 5% cache write, 1% input, 1% output), covering every paid model including unrated ones.</li>
+        <li>Richer model cards: added a side-by-side Go / Go Plus / Go Teams comparison table on the Limits tab and optional independent benchmark cross-checks (CursorBench, DeepSWE, Epoch ECI) on the Score tab.</li>
+        </ul>
+      </section>
       <section class="change-entry" id="c20261217232905">
         <h2>17 Dec 2026, 23:29 UTC — 1 change</h2>
         <ul>
@@ -264,7 +273,7 @@
         <li>SubQ Savant 1.4 Free by Subq Savant joined Go</li>
         </ul>
       </section>
-<p class="section-note">Board data last refreshed 18 Dec 2026, 14:29 UTC.</p>
+<p class="section-note">Board data last refreshed 18 Dec 2026, 15:15 UTC.</p>
     </div>
   </main>
 
@@ -272,7 +281,7 @@
     <div class="footer-main">
       <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
       <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider; names and marks belong to their owners. Prices and limits are estimates, not quotations — verify at the source before buying or deploying.</p>
-      <p>Go Value is our heuristic over the published token prices; the allowance columns do not affect it. Flags show the documented region gate, not a data-residency guarantee.</p>
+      <p>Go Value combines the deggo quality score with plan-adjusted task cost, and updates with your selected plan. Flags show the documented region gate, not a data-residency guarantee.</p>
       <p>Provided “as is” without warranties beyond mandatory statutory limits. See <a href="methodology.html">Methodology</a> and <a href="privacy.html">Privacy, disclaimer &amp; imprint</a> for sources and assumptions.</p>
       <p>Copyright (C) 2026 <a href="https://nichu42.de" target="_blank" rel="noopener noreferrer">nichu42</a> and contributors. The site and its code are licensed under the <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0 or later</a>.</p>
     </div>

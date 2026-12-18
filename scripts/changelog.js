@@ -456,7 +456,7 @@ const PAGE_FOOT = `    </div>
     <div class="footer-main">
       <p class="footer-brand"><span aria-hidden="true">&gt;_</span> GoValue</p>
       <p>Unofficial. Not affiliated with OpenCode, deggo or any model provider; names and marks belong to their owners. Prices and limits are estimates, not quotations — verify at the source before buying or deploying.</p>
-      <p>Go Value is our heuristic over the published token prices; the allowance columns do not affect it. Flags show the documented region gate, not a data-residency guarantee.</p>
+      <p>Go Value combines the deggo quality score with plan-adjusted task cost, and updates with your selected plan. Flags show the documented region gate, not a data-residency guarantee.</p>
       <p>Provided “as is” without warranties beyond mandatory statutory limits. See <a href="methodology.html">Methodology</a> and <a href="privacy.html">Privacy, disclaimer &amp; imprint</a> for sources and assumptions.</p>
       <p>Copyright (C) 2026 <a href="https://nichu42.de" target="_blank" rel="noopener noreferrer">nichu42</a> and contributors. The site and its code are licensed under the <a href="https://github.com/nichu42/govalue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0 or later</a>.</p>
     </div>
@@ -493,7 +493,8 @@ function renderChangelogHtml(store, snapshot) {
   } else {
     body = entries.map(entry => {
       const count = entry.events.length;
-      const title = `${fmtDate(entry.date)} — ${count} change${count === 1 ? '' : 's'}`;
+      const suffix = entry.title || `${count} change${count === 1 ? '' : 's'}`;
+      const title = `${fmtDate(entry.date)} — ${suffix}`;
       const items = entry.events.map(ev => `        <li>${escapeHtml(ev.text)}</li>`).join('\n');
       return `      <section class="change-entry" id="${escapeHtml(entry.id)}">\n        <h2>${escapeHtml(title)}</h2>\n        <ul>\n${items}\n        </ul>\n      </section>`;
     }).join('\n');
@@ -511,10 +512,13 @@ function renderAtomFeed(store) {
   const lastBuild = store.updatedAt || (entries.length ? entries[0].date : new Date().toISOString());
   const items = entries.map(entry => {
     const count = entry.events.length;
-    const title = count === 1 ? entry.events[0].text : `${count} Go model changes`;
+    const title = entry.title || (count === 1 ? entry.events[0].text : `${count} Go model changes`);
     const list = entry.events.map(ev => `<li>${escapeHtml(ev.text)}</li>`).join('');
     const url = `${SITE_URL}changelog.html#${encodeURIComponent(entry.id)}`;
-    return `    <entry>\n      <title>${escapeXml(title)}</title>\n      <link rel="alternate" href="${escapeXml(url)}" />\n      <id>${escapeXml(url)}</id>\n      <updated>${escapeXml(rfc3339(entry.date))}</updated>\n      <content type="html">${escapeXml(`<p>${count} change${count === 1 ? '' : 's'} detected ${escapeHtml(fmtDate(entry.date))}:</p><ul>${list}</ul>`)}</content>\n    </entry>`;
+    const intro = entry.title
+      ? `<p>${escapeHtml(entry.title)} (${escapeHtml(fmtDate(entry.date))}):</p>`
+      : `<p>${count} change${count === 1 ? '' : 's'} detected ${escapeHtml(fmtDate(entry.date))}:</p>`;
+    return `    <entry>\n      <title>${escapeXml(title)}</title>\n      <link rel="alternate" href="${escapeXml(url)}" />\n      <id>${escapeXml(url)}</id>\n      <updated>${escapeXml(rfc3339(entry.date))}</updated>\n      <content type="html">${escapeXml(`${intro}<ul>${list}</ul>`)}</content>\n    </entry>`;
   }).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n  <title>GoValue changelog</title>\n  <subtitle>New models, removals and condition changes on the OpenCode Go model board.</subtitle>\n  <link rel="alternate" href="${escapeXml(`${SITE_URL}changelog.html`)}" />\n  <link rel="self" href="${escapeXml(`${SITE_URL}feed.xml`)}" />\n  <id>${escapeXml(`${SITE_URL}changelog.html`)}</id>\n  <updated>${escapeXml(rfc3339(lastBuild))}</updated>\n  <author><name>GoValue</name></author>\n${items ? `${items}\n` : ''}</feed>\n`;

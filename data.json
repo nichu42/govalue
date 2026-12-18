@@ -1,23 +1,27 @@
 {
-  "updatedAt": "2026-12-18T14:29:15.390Z",
+  "updatedAt": "2026-12-18T15:15:30.634Z",
   "catalogHash": "8b3516840350f0f4003b6cf8c70b60bef82d0630c46ae6bf15417e84a2ba2c9e",
   "sources": {
     "catalog": true,
-    "limits": true,
     "deggo": true,
     "docs": true
   },
   "sourcesDetail": {
     "catalog": "https://opencode.ai/inference/go/v1/models",
-    "limits": "https://opencode.ai/console/go#limits",
     "deggo": "https://models.deggo.fyi/api/models",
     "retention": "https://opencode.ai/docs/console/go/#privacy",
     "region": "https://opencode.ai/console/go"
   },
+  "codingMix": {
+    "cacheRead": 0.93,
+    "cacheWrite": 0.05,
+    "input": 0.01,
+    "output": 0.01
+  },
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-18T14:28:57.794Z"
+    "deggoUpdatedAt": "2026-12-18T15:14:14.438Z"
   },
   "plans": [
     {
@@ -26,7 +30,6 @@
       "price": 10,
       "priceLabel": "$10",
       "monthlyKey": "go",
-      "requestsKey": "go",
       "note": "Curated models, one shared allowance."
     },
     {
@@ -35,7 +38,6 @@
       "price": 40,
       "priceLabel": "$40",
       "monthlyKey": "go-plus",
-      "requestsKey": "go-plus",
       "note": "Higher limits on the same models."
     },
     {
@@ -44,7 +46,6 @@
       "price": 20,
       "priceLabel": "$20/seat",
       "monthlyKey": "go-teams",
-      "requestsKey": "derived",
       "note": "Per member, 2-seat minimum. Own allowance per member."
     }
   ],
@@ -52,7 +53,6 @@
     "rollingShare": 0.2,
     "weeklyShare": 0.5
   },
-  "limitsStaleIds": [],
   "counts": {
     "models": 37,
     "chat": 30,
@@ -75,7 +75,6 @@
       "openWeights": true,
       "new": true,
       "free": true,
-      "limitsStale": false,
       "releaseDate": "2026-12-01",
       "lastUpdated": "2026-12-01",
       "knowledge": "2026-06-30",
@@ -113,27 +112,33 @@
       "allowance": {
         "go": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": 0,
+          "affordability": 1,
+          "value": 33.3,
+          "unlimited": true
         },
         "go-plus": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": 0,
+          "affordability": 1,
+          "value": 33.3,
+          "unlimited": true
         },
         "go-teams": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": 0,
+          "affordability": 1,
+          "value": 33.3,
+          "unlimited": true
         }
       },
       "privacy": {
@@ -164,9 +169,13 @@
         "quality": 33.3,
         "value": 27.7,
         "blended": 0.22800000000000004,
-        "matchedBy": "anchor"
+        "costPerTask": 0.406131,
+        "priceScale": 0,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
       "value": 33.3,
+      "goCostPerTask": 0,
       "blended": 0,
       "affordability": 1,
       "api": {
@@ -185,7 +194,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-10-07",
       "lastUpdated": "2026-10-07",
       "knowledge": "2026-06",
@@ -228,27 +236,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 3850,
-          "estMonth": 19250,
-          "perRequest": 0.000779,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 139211137,
+          "estTokensMonth": 696055685,
+          "effectiveCostPerTask": 1.520421,
+          "affordability": 0.665,
+          "value": 30,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 15400,
-          "estMonth": 77000,
-          "perRequest": 0.000779,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 556844548,
+          "estTokensMonth": 2784222740,
+          "effectiveCostPerTask": 1.520421,
+          "affordability": 0.665,
+          "value": 30,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 5133,
-          "estMonth": 25665,
-          "perRequest": 0.000779,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 185614849,
+          "estTokensMonth": 928074245,
+          "effectiveCostPerTask": 2.280631,
+          "affordability": 0.6337,
+          "value": 28.6,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -278,11 +292,21 @@
         "quality": 45.1,
         "value": 41.2,
         "blended": 0.077,
-        "matchedBy": "anchor"
+        "costPerTask": 2.280631,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 48.4,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
-      "value": 40.9,
-      "blended": 0.0864,
-      "affordability": 0.9068,
+      "value": 30,
+      "goCostPerTask": 2.280631,
+      "blended": 0.02155,
+      "affordability": 0.665,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -299,7 +323,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-04-24",
       "lastUpdated": "2026-04-24",
       "knowledge": "2025-05",
@@ -379,27 +402,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 1040,
-          "estMonth": 5200,
-          "perRequest": 0.002885,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 37565740,
+          "estTokensMonth": 187828700,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 4180,
-          "estMonth": 20900,
-          "perRequest": 0.002871,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 150262960,
+          "estTokensMonth": 751314800,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 1387,
-          "estMonth": 6935,
-          "perRequest": 0.002884,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 50087653,
+          "estTokensMonth": 250438265,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -431,11 +460,24 @@
         "quality": null,
         "value": null,
         "blended": 0.6908,
-        "matchedBy": "anchor"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "deepSwe": {
+            "passAt1": 62.8,
+            "meanCostUsd": 0.241,
+            "meanAgentSteps": 155,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
       },
       "value": null,
-      "blended": 0.392,
-      "affordability": 0.7828,
+      "goCostPerTask": null,
+      "blended": 0.07986,
+      "affordability": null,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -452,7 +494,6 @@
       "openWeights": true,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-14",
       "lastUpdated": "2026-12-14",
       "knowledge": "2025-05",
@@ -537,27 +578,33 @@
       "allowance": {
         "go": {
           "monthly": 100,
-          "est5h": 43300,
-          "estMonth": 216500,
-          "perRequest": 0.000462,
-          "unlimited": false,
-          "stale": false
+          "discount": 10,
+          "estTokens5h": 1124227094,
+          "estTokensMonth": 5621135470,
+          "effectiveCostPerTask": 0.048736,
+          "affordability": 0.9395,
+          "value": 41.1,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 86700,
-          "estMonth": 433500,
-          "perRequest": 0.000461,
-          "unlimited": false,
-          "stale": false
+          "discount": 5,
+          "estTokens5h": 2248454188,
+          "estTokensMonth": 11242270940,
+          "effectiveCostPerTask": 0.097473,
+          "affordability": 0.8987,
+          "value": 39.3,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 105,
-          "est5h": 45465,
-          "estMonth": 227325,
-          "perRequest": 0.000462,
-          "unlimited": false,
-          "stale": false
+          "discount": 5.25,
+          "estTokens5h": 1180438449,
+          "estTokensMonth": 5902192245,
+          "effectiveCostPerTask": 0.092831,
+          "affordability": 0.9021,
+          "value": 39.4,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -589,11 +636,15 @@
         "quality": 43.7,
         "value": 37.1,
         "blended": 0.1842,
-        "matchedBy": "anchor"
+        "costPerTask": 0.974727,
+        "priceScale": 0.5,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 39.1,
-      "blended": 0.1027,
-      "affordability": 0.8951,
+      "value": 41.1,
+      "goCostPerTask": 0.487363,
+      "blended": 0.01779,
+      "affordability": 0.9395,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -610,7 +661,6 @@
       "openWeights": true,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-15",
       "lastUpdated": "2026-12-15",
       "knowledge": "2025-05",
@@ -695,27 +745,33 @@
       "allowance": {
         "go": {
           "monthly": 20,
-          "est5h": 4300,
-          "estMonth": 21500,
-          "perRequest": 0.00093,
-          "unlimited": false,
-          "stale": false
+          "discount": 2,
+          "estTokens5h": 112422709,
+          "estTokensMonth": 562113545,
+          "effectiveCostPerTask": 0.487363,
+          "affordability": 0.763,
+          "value": 33.3,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 80,
-          "est5h": 17200,
-          "estMonth": 86000,
-          "perRequest": 0.00093,
-          "unlimited": false,
-          "stale": false
+          "discount": 2,
+          "estTokens5h": 449690838,
+          "estTokensMonth": 2248454190,
+          "effectiveCostPerTask": 0.487363,
+          "affordability": 0.763,
+          "value": 33.3,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 25,
-          "est5h": 5375,
-          "estMonth": 26875,
-          "perRequest": 0.00093,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.25,
+          "estTokens5h": 140528387,
+          "estTokensMonth": 702641935,
+          "effectiveCostPerTask": 0.779781,
+          "affordability": 0.7211,
+          "value": 31.5,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -742,11 +798,15 @@
         "quality": 43.7,
         "value": 37.1,
         "blended": 0.1842,
-        "matchedBy": "anchor"
+        "costPerTask": 0.974727,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 36.7,
-      "blended": 0.2053,
-      "affordability": 0.8404,
+      "value": 33.3,
+      "goCostPerTask": 0.974727,
+      "blended": 0.03558,
+      "affordability": 0.763,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -763,7 +823,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-10-13",
       "lastUpdated": "2026-10-13",
       "knowledge": "2026-03",
@@ -827,27 +886,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 142,
-          "estMonth": 710,
-          "perRequest": 0.021127,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 4792332,
+          "estTokensMonth": 23961660,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 566,
-          "estMonth": 2830,
-          "perRequest": 0.021201,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 19169329,
+          "estTokensMonth": 95846645,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 189,
-          "estMonth": 945,
-          "perRequest": 0.021164,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 6389776,
+          "estTokensMonth": 31948880,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -877,11 +942,21 @@
         "quality": null,
         "value": null,
         "blended": 2.94,
-        "matchedBy": "anchor"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 56.5,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
       "value": null,
-      "blended": 3.224,
-      "affordability": 0.6088,
+      "goCostPerTask": null,
+      "blended": 0.626,
+      "affordability": null,
       "api": {
         "protocol": "generate-content",
         "baseUrl": "https://opencode.ai/inference/go/google/v1beta"
@@ -898,7 +973,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-11-11",
       "lastUpdated": "2026-11-11",
       "knowledge": null,
@@ -960,27 +1034,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 20202020,
+          "estTokensMonth": 101010100,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 80808081,
+          "estTokensMonth": 404040405,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 30303030,
+          "estTokensMonth": 151515150,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1003,8 +1083,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": null,
       "blended": 0.099,
-      "affordability": 0.8977,
+      "affordability": null,
       "api": {
         "protocol": "systemone",
         "baseUrl": "https://opencode.ai/inference/go/systemone/v1"
@@ -1021,7 +1102,6 @@
       "openWeights": false,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-15",
       "lastUpdated": "2026-12-15",
       "knowledge": null,
@@ -1083,27 +1163,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 20202020,
+          "estTokensMonth": 101010100,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 80808081,
+          "estTokensMonth": 404040405,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 30303030,
+          "estTokensMonth": 151515150,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1126,8 +1212,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": null,
       "blended": 0.099,
-      "affordability": 0.8977,
+      "affordability": null,
       "api": {
         "protocol": "systemone",
         "baseUrl": "https://opencode.ai/inference/go/systemone/v1"
@@ -1144,7 +1231,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-04-22",
       "lastUpdated": "2026-04-22",
       "knowledge": "2025-11",
@@ -1176,27 +1262,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 10101010,
+          "estTokensMonth": 50505050,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 40404040,
+          "estTokensMonth": 202020200,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 15151515,
+          "estTokensMonth": 75757575,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1219,8 +1311,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": null,
       "blended": 0.198,
-      "affordability": 0.8435,
+      "affordability": null,
       "api": {
         "protocol": "embeddings",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1237,7 +1330,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-08-14",
       "lastUpdated": "2026-08-14",
       "knowledge": null,
@@ -1273,27 +1365,33 @@
       "allowance": {
         "go": {
           "monthly": 200,
-          "est5h": 2640,
-          "estMonth": 13200,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 20,
+          "estTokens5h": 108166577,
+          "estTokensMonth": 540832885,
+          "effectiveCostPerTask": 0.250463,
+          "affordability": 0.8231,
+          "value": 34.8,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 400,
-          "est5h": 5280,
-          "estMonth": 26400,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 10,
+          "estTokens5h": 216333153,
+          "estTokensMonth": 1081665765,
+          "effectiveCostPerTask": 0.500926,
+          "affordability": 0.7606,
+          "value": 32.2,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 205,
-          "est5h": 2706,
-          "estMonth": 13530,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 10.25,
+          "estTokens5h": 110870741,
+          "estTokensMonth": 554353705,
+          "effectiveCostPerTask": 0.488709,
+          "affordability": 0.7628,
+          "value": 32.3,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1320,11 +1418,24 @@
         "quality": 42.3,
         "value": 30,
         "blended": 0.9019999999999999,
-        "matchedBy": "anchor"
+        "costPerTask": 5.009265,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "deepSwe": {
+            "passAt1": 69,
+            "meanCostUsd": 3.993,
+            "meanAgentSteps": 124,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
       },
-      "value": 29.6,
-      "blended": 1.0052,
-      "affordability": 0.6991,
+      "value": 34.8,
+      "goCostPerTask": 5.009265,
+      "blended": 0.3698,
+      "affordability": 0.8231,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1341,7 +1452,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-08-26",
       "lastUpdated": "2026-08-26",
       "knowledge": null,
@@ -1382,27 +1492,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 6320,
-          "estMonth": 31600,
-          "perRequest": 0.001899,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 286396181,
+          "estTokensMonth": 1431980905,
+          "effectiveCostPerTask": 0.134677,
+          "affordability": 0.875,
+          "value": 33.3,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 18900,
-          "estMonth": 94500,
-          "perRequest": 0.001905,
-          "unlimited": false,
-          "stale": false
+          "discount": 4.5,
+          "estTokens5h": 859188544,
+          "estTokensMonth": 4295942720,
+          "effectiveCostPerTask": 0.17957,
+          "affordability": 0.8518,
+          "value": 32.5,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 6847,
-          "estMonth": 34235,
-          "perRequest": 0.001899,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 310262530,
+          "estTokensMonth": 1551312650,
+          "effectiveCostPerTask": 0.248635,
+          "affordability": 0.8237,
+          "value": 31.4,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1429,11 +1545,24 @@
         "quality": 38.1,
         "value": 34.2,
         "blended": 0.101,
-        "matchedBy": "anchor"
+        "costPerTask": 0.808064,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "deepSwe": {
+            "passAt1": 63.4,
+            "meanCostUsd": 0.482,
+            "meanAgentSteps": 123,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
       },
-      "value": 33.9,
-      "blended": 0.1121,
-      "affordability": 0.8888,
+      "value": 33.3,
+      "goCostPerTask": 0.808064,
+      "blended": 0.0419,
+      "affordability": 0.875,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1450,7 +1579,6 @@
       "openWeights": false,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-03",
       "lastUpdated": "2026-12-03",
       "knowledge": null,
@@ -1489,27 +1617,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 198,
-          "estMonth": 990,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 8112493,
+          "estTokensMonth": 40562465,
+          "effectiveCostPerTask": 4.416247,
+          "affordability": 0.5875,
+          "value": 28.1,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 792,
-          "estMonth": 3960,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 32449973,
+          "estTokensMonth": 162249865,
+          "effectiveCostPerTask": 4.416247,
+          "affordability": 0.5875,
+          "value": 28.1,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 264,
-          "estMonth": 1320,
-          "perRequest": 0.015152,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 10816658,
+          "estTokensMonth": 54083290,
+          "effectiveCostPerTask": 6.62437,
+          "affordability": 0.5619,
+          "value": 26.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1536,11 +1670,15 @@
         "quality": 47.9,
         "value": 33.9,
         "blended": 0.9019999999999999,
-        "matchedBy": "anchor"
+        "costPerTask": 6.62437,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 33.5,
-      "blended": 1.0052,
-      "affordability": 0.6991,
+      "value": 28.1,
+      "goCostPerTask": 6.62437,
+      "blended": 0.3698,
+      "affordability": 0.5875,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1557,7 +1695,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-07-09",
       "lastUpdated": "2026-07-09",
       "knowledge": "2026-02-16",
@@ -1604,27 +1741,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 2050,
-          "estMonth": 10250,
-          "perRequest": 0.001463,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 66518847,
+          "estTokensMonth": 332594235,
+          "effectiveCostPerTask": 0.029321,
+          "affordability": 0.9604,
+          "value": 36.6,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 8200,
-          "estMonth": 41000,
-          "perRequest": 0.001463,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 266075388,
+          "estTokensMonth": 1330376940,
+          "effectiveCostPerTask": 0.029321,
+          "affordability": 0.9604,
+          "value": 36.6,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 2733,
-          "estMonth": 13665,
-          "perRequest": 0.001464,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 88691796,
+          "estTokensMonth": 443458980,
+          "effectiveCostPerTask": 0.043982,
+          "affordability": 0.9444,
+          "value": 35.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1654,11 +1797,29 @@
         "quality": 38.1,
         "value": 32.5,
         "blended": 0.174,
-        "matchedBy": "anchor"
+        "costPerTask": 0.043982,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 29.4,
+            "version": "4.0",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          },
+          "deepSwe": {
+            "passAt1": 44.2,
+            "meanCostUsd": 0.778,
+            "meanAgentSteps": 49,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
       },
-      "value": 32.2,
-      "blended": 0.1929,
-      "affordability": 0.8457,
+      "value": 36.6,
+      "goCostPerTask": 0.043982,
+      "blended": 0.0451,
+      "affordability": 0.9604,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1675,7 +1836,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": "2026-05-18",
@@ -1722,27 +1882,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 4230,
-          "estMonth": 21150,
-          "perRequest": 0.000709,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 139211137,
+          "estTokensMonth": 696055685,
+          "effectiveCostPerTask": 0.179714,
+          "affordability": 0.8517,
+          "value": 29.9,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 16900,
-          "estMonth": 84500,
-          "perRequest": 0.00071,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 556844548,
+          "estTokensMonth": 2784222740,
+          "effectiveCostPerTask": 0.179714,
+          "affordability": 0.8517,
+          "value": 29.9,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 5640,
-          "estMonth": 28200,
-          "perRequest": 0.000709,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 185614849,
+          "estTokensMonth": 928074245,
+          "effectiveCostPerTask": 0.269571,
+          "affordability": 0.8166,
+          "value": 28.7,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1772,11 +1938,21 @@
         "quality": 35.1,
         "value": 32.1,
         "blended": 0.077,
-        "matchedBy": "anchor"
+        "costPerTask": 0.269571,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 32.8,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
-      "value": 31.9,
-      "blended": 0.0864,
-      "affordability": 0.9068,
+      "value": 29.9,
+      "goCostPerTask": 0.269571,
+      "blended": 0.02155,
+      "affordability": 0.8517,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -1793,7 +1969,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": "2026-05-18",
@@ -1832,27 +2007,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 120845921,
+          "estTokensMonth": 604229605,
+          "effectiveCostPerTask": 0.094525,
+          "affordability": 0.9009,
+          "value": 31.6,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 483383686,
+          "estTokensMonth": 2416918430,
+          "effectiveCostPerTask": 0.094525,
+          "affordability": 0.9009,
+          "value": 31.6,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 181268882,
+          "estTokensMonth": 906344410,
+          "effectiveCostPerTask": 0.126033,
+          "affordability": 0.8801,
+          "value": 30.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1879,11 +2060,21 @@
         "quality": 35.1,
         "value": 32.1,
         "blended": 0.077,
-        "matchedBy": "canonical"
+        "costPerTask": 0.269571,
+        "priceScale": 0.3506,
+        "matchedBy": "canonical",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 32.8,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
-      "value": 33.5,
-      "blended": 0.0364,
-      "affordability": 0.9524,
+      "value": 31.6,
+      "goCostPerTask": 0.094525,
+      "blended": 0.01655,
+      "affordability": 0.9009,
       "api": {
         "protocol": "systemone",
         "baseUrl": "https://opencode.ai/inference/go/systemone/v1"
@@ -1900,7 +2091,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-09-21",
       "lastUpdated": "2026-09-21",
       "knowledge": "2026-05",
@@ -1940,27 +2130,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 169,
-          "estMonth": 845,
-          "perRequest": 0.017751,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 4651163,
+          "estTokensMonth": 23255815,
+          "effectiveCostPerTask": 9.924046,
+          "affordability": 0.5384,
+          "value": 26.8,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 676,
-          "estMonth": 3380,
-          "perRequest": 0.017751,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 18604651,
+          "estTokensMonth": 93023255,
+          "effectiveCostPerTask": 9.924046,
+          "affordability": 0.5384,
+          "value": 26.8,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 225,
-          "estMonth": 1125,
-          "perRequest": 0.017778,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 6201550,
+          "estTokensMonth": 31007750,
+          "effectiveCostPerTask": 14.886069,
+          "affordability": 0.5166,
+          "value": 25.7,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -1990,11 +2186,21 @@
         "quality": 49.8,
         "value": 33.6,
         "blended": 1.35,
-        "matchedBy": "anchor"
+        "costPerTask": 14.886069,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 48.6,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
-      "value": 33.2,
-      "blended": 1.5,
-      "affordability": 0.6661,
+      "value": 26.8,
+      "goCostPerTask": 14.886069,
+      "blended": 0.645,
+      "affordability": 0.5384,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2011,7 +2217,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-11-04",
       "lastUpdated": "2026-11-04",
       "knowledge": null,
@@ -2050,27 +2255,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 2710,
-          "estMonth": 13550,
-          "perRequest": 0.004428,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 105161686,
+          "estTokensMonth": 525808430,
+          "effectiveCostPerTask": 0.198058,
+          "affordability": 0.8435,
+          "value": 35.8,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 10800,
-          "estMonth": 54000,
-          "perRequest": 0.004444,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 420646744,
+          "estTokensMonth": 2103233720,
+          "effectiveCostPerTask": 0.198058,
+          "affordability": 0.8435,
+          "value": 35.8,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 2936,
-          "estMonth": 14680,
-          "perRequest": 0.004428,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 113925160,
+          "estTokensMonth": 569625800,
+          "effectiveCostPerTask": 0.365645,
+          "affordability": 0.7891,
+          "value": 33.5,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2097,11 +2308,15 @@
         "quality": 42.5,
         "value": 32.7,
         "blended": 0.44630000000000003,
-        "matchedBy": "anchor"
+        "costPerTask": 1.188348,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 32.3,
-      "blended": 0.5055,
-      "affordability": 0.7597,
+      "value": 35.8,
+      "goCostPerTask": 1.188348,
+      "blended": 0.11411,
+      "affordability": 0.8435,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2118,7 +2333,6 @@
       "openWeights": true,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-11-30",
       "lastUpdated": "2026-11-30",
       "knowledge": null,
@@ -2157,27 +2371,33 @@
       "allowance": {
         "go": {
           "monthly": 100,
-          "est5h": 60700,
-          "estMonth": 303500,
-          "perRequest": 0.000329,
-          "unlimited": false,
-          "stale": false
+          "discount": 10,
+          "estTokens5h": 2040816327,
+          "estTokensMonth": 10204081635,
+          "effectiveCostPerTask": 0.006746,
+          "affordability": 0.9898,
+          "value": 29.7,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 200,
-          "est5h": 121000,
-          "estMonth": 605000,
-          "perRequest": 0.000331,
-          "unlimited": false,
-          "stale": false
+          "discount": 5,
+          "estTokens5h": 4081632653,
+          "estTokensMonth": 20408163265,
+          "effectiveCostPerTask": 0.013492,
+          "affordability": 0.9804,
+          "value": 29.4,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 105,
-          "est5h": 63735,
-          "estMonth": 318675,
-          "perRequest": 0.000329,
-          "unlimited": false,
-          "stale": false
+          "discount": 5.25,
+          "estTokens5h": 2142857143,
+          "estTokensMonth": 10714285715,
+          "effectiveCostPerTask": 0.01285,
+          "affordability": 0.9812,
+          "value": 29.4,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2204,11 +2424,15 @@
         "quality": 30,
         "value": 28.3,
         "blended": 0.0442,
-        "matchedBy": "anchor"
+        "costPerTask": 0.067461,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 28.1,
-      "blended": 0.0492,
-      "affordability": 0.9391,
+      "value": 29.7,
+      "goCostPerTask": 0.067461,
+      "blended": 0.0098,
+      "affordability": 0.9898,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2225,7 +2449,6 @@
       "openWeights": false,
       "new": false,
       "free": true,
-      "limitsStale": false,
       "releaseDate": "2026-10-24",
       "lastUpdated": "2026-10-24",
       "knowledge": null,
@@ -2257,27 +2480,33 @@
       "allowance": {
         "go": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         },
         "go-plus": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         },
         "go-teams": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         }
       },
       "privacy": {
@@ -2303,8 +2532,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": 0,
       "blended": 0,
-      "affordability": 1,
+      "affordability": null,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2321,7 +2551,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-10-14",
       "lastUpdated": "2026-10-14",
       "knowledge": null,
@@ -2355,27 +2584,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 48100048,
+          "estTokensMonth": 240500240,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 192400192,
+          "estTokensMonth": 962000960,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 72150072,
+          "estTokensMonth": 360750360,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2398,8 +2633,9 @@
       },
       "deggo": null,
       "value": null,
-      "blended": 0.0416,
-      "affordability": 0.9469,
+      "goCostPerTask": null,
+      "blended": 0.04158,
+      "affordability": null,
       "api": {
         "protocol": "systemone",
         "baseUrl": "https://opencode.ai/inference/go/systemone/v1"
@@ -2416,7 +2652,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-07-16",
       "lastUpdated": "2026-07-16",
       "knowledge": null,
@@ -2466,27 +2701,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 98,
-          "estMonth": 490,
-          "perRequest": 0.030612,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 4926108,
+          "estTokensMonth": 24630540,
+          "effectiveCostPerTask": 0.764204,
+          "affordability": 0.7228,
+          "value": 29.6,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 392,
-          "estMonth": 1960,
-          "perRequest": 0.030612,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 19704433,
+          "estTokensMonth": 98522165,
+          "effectiveCostPerTask": 0.764204,
+          "affordability": 0.7228,
+          "value": 29.6,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 131,
-          "estMonth": 655,
-          "perRequest": 0.030534,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 6568144,
+          "estTokensMonth": 32840720,
+          "effectiveCostPerTask": 1.146306,
+          "affordability": 0.6881,
+          "value": 28.2,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2513,11 +2754,15 @@
         "quality": 41,
         "value": 26,
         "blended": 2.31,
-        "matchedBy": "anchor"
+        "costPerTask": 1.146306,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 25.7,
-      "blended": 2.526,
-      "affordability": 0.6262,
+      "value": 29.6,
+      "goCostPerTask": 1.146306,
+      "blended": 0.609,
+      "affordability": 0.7228,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2534,7 +2779,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-10-23",
       "lastUpdated": "2026-10-23",
       "knowledge": null,
@@ -2586,27 +2830,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 588,
-          "estMonth": 2940,
-          "perRequest": 0.020408,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 29556650,
+          "estTokensMonth": 147783250,
+          "effectiveCostPerTask": 0.765606,
+          "affordability": 0.7227,
+          "value": 39,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 120,
-          "est5h": 1180,
-          "estMonth": 5900,
-          "perRequest": 0.020339,
-          "unlimited": false,
-          "stale": false
+          "discount": 3,
+          "estTokens5h": 59113300,
+          "estTokensMonth": 295566500,
+          "effectiveCostPerTask": 1.531213,
+          "affordability": 0.6645,
+          "value": 35.9,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 637,
-          "estMonth": 3185,
-          "perRequest": 0.020408,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 32019704,
+          "estTokensMonth": 160098520,
+          "effectiveCostPerTask": 1.413427,
+          "affordability": 0.6709,
+          "value": 36.2,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2633,11 +2883,15 @@
         "quality": 54,
         "value": 35.9,
         "blended": 1.54,
-        "matchedBy": "anchor"
+        "costPerTask": 4.593638,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 35.5,
-      "blended": 1.684,
-      "affordability": 0.6569,
+      "value": 39,
+      "goCostPerTask": 4.593638,
+      "blended": 0.406,
+      "affordability": 0.7227,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2654,7 +2908,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-11-02",
       "lastUpdated": "2026-11-02",
       "knowledge": null,
@@ -2690,27 +2943,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 11400,
-          "estMonth": 57000,
-          "perRequest": 0.001053,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 583090379,
+          "estTokensMonth": 2915451895,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 45700,
-          "estMonth": 228500,
-          "perRequest": 0.00105,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 2332361516,
+          "estTokensMonth": 11661807580,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 12350,
-          "estMonth": 61750,
-          "perRequest": 0.001053,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 631681244,
+          "estTokensMonth": 3158406220,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2738,8 +2997,9 @@
       },
       "deggo": null,
       "value": null,
-      "blended": 0.1783,
-      "affordability": 0.8523,
+      "goCostPerTask": null,
+      "blended": 0.02058,
+      "affordability": null,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2756,7 +3016,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": null,
@@ -2802,27 +3061,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 30100,
-          "estMonth": 150500,
-          "perRequest": 0.000399,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 869313243,
+          "estTokensMonth": 4346566215,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 120,
-          "est5h": 60200,
-          "estMonth": 301000,
-          "perRequest": 0.000399,
-          "unlimited": false,
-          "stale": false
+          "discount": 3,
+          "estTokens5h": 1738626485,
+          "estTokensMonth": 8693132425,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 32608,
-          "estMonth": 163040,
-          "perRequest": 0.000399,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 941756013,
+          "estTokensMonth": 4708780065,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2849,11 +3114,15 @@
         "quality": null,
         "value": null,
         "blended": 0.05796000000000001,
-        "matchedBy": "anchor"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
       "value": null,
-      "blended": 0.0678,
-      "affordability": 0.9219,
+      "goCostPerTask": null,
+      "blended": 0.013804,
+      "affordability": null,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2870,7 +3139,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledge": null,
@@ -2916,27 +3184,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 3260,
-          "estMonth": 16300,
-          "perRequest": 0.00092,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 78593182,
+          "estTokensMonth": 392965910,
+          "effectiveCostPerTask": 0.215299,
+          "affordability": 0.8363,
+          "value": 31.4,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 13000,
-          "estMonth": 65000,
-          "perRequest": 0.000923,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 314372728,
+          "estTokensMonth": 1571863640,
+          "effectiveCostPerTask": 0.215299,
+          "affordability": 0.8363,
+          "value": 31.4,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 4347,
-          "estMonth": 21735,
-          "perRequest": 0.00092,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 104790909,
+          "estTokensMonth": 523954545,
+          "effectiveCostPerTask": 0.322949,
+          "affordability": 0.8004,
+          "value": 30.1,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -2963,11 +3237,15 @@
         "quality": 37.6,
         "value": 32.1,
         "blended": 0.17652,
-        "matchedBy": "anchor"
+        "costPerTask": 0.322917,
+        "priceScale": 1.0001,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 31.6,
-      "blended": 0.2071,
-      "affordability": 0.8397,
+      "value": 31.4,
+      "goCostPerTask": 0.322949,
+      "blended": 0.038171,
+      "affordability": 0.8363,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -2984,7 +3262,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-10-19",
       "lastUpdated": "2026-10-19",
       "knowledge": null,
@@ -3030,27 +3307,33 @@
       "allowance": {
         "go": {
           "monthly": 20,
-          "est5h": 3880,
-          "estMonth": 19400,
-          "perRequest": 0.001031,
-          "unlimited": false,
-          "stale": false
+          "discount": 2,
+          "estTokens5h": 138169257,
+          "estTokensMonth": 690846285,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 80,
-          "est5h": 15500,
-          "estMonth": 77500,
-          "perRequest": 0.001032,
-          "unlimited": false,
-          "stale": false
+          "discount": 2,
+          "estTokens5h": 552677029,
+          "estTokensMonth": 2763385145,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 25,
-          "est5h": 4850,
-          "estMonth": 24250,
-          "perRequest": 0.001031,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.25,
+          "estTokens5h": 172711572,
+          "estTokensMonth": 863557860,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3077,11 +3360,15 @@
         "quality": null,
         "value": null,
         "blended": 0.10049999999999999,
-        "matchedBy": "anchor"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
       "value": null,
-      "blended": 0.1113,
-      "affordability": 0.8893,
+      "goCostPerTask": null,
+      "blended": 0.02895,
+      "affordability": null,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -3098,7 +3385,6 @@
       "openWeights": false,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-03",
       "lastUpdated": "2026-12-03",
       "knowledge": null,
@@ -3144,27 +3430,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 790,
-          "estMonth": 3950,
-          "perRequest": 0.003797,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 23904382,
+          "estTokensMonth": 119521910,
+          "effectiveCostPerTask": 1.271332,
+          "affordability": 0.6795,
+          "value": 34.3,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 3160,
-          "estMonth": 15800,
-          "perRequest": 0.003797,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 95617530,
+          "estTokensMonth": 478087650,
+          "effectiveCostPerTask": 1.271332,
+          "affordability": 0.6795,
+          "value": 34.3,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 1053,
-          "estMonth": 5265,
-          "perRequest": 0.003799,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 31872510,
+          "estTokensMonth": 159362550,
+          "effectiveCostPerTask": 1.906998,
+          "affordability": 0.6473,
+          "value": 32.7,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3191,11 +3483,15 @@
         "quality": 50.5,
         "value": 38.3,
         "blended": 0.5050000000000001,
-        "matchedBy": "anchor"
+        "costPerTask": 1.906998,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 37.9,
-      "blended": 0.562,
-      "affordability": 0.7502,
+      "value": 34.3,
+      "goCostPerTask": 1.906998,
+      "blended": 0.1255,
+      "affordability": 0.6795,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -3212,7 +3508,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-06-01",
       "lastUpdated": "2026-06-01",
       "knowledge": "2025-01",
@@ -3252,27 +3547,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 3210,
-          "estMonth": 16050,
-          "perRequest": 0.003738,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 139860140,
+          "estTokensMonth": 699300700,
+          "effectiveCostPerTask": 0.215161,
+          "affordability": 0.8364,
+          "value": 27.7,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 9620,
-          "estMonth": 48100,
-          "perRequest": 0.003742,
-          "unlimited": false,
-          "stale": false
+          "discount": 4.5,
+          "estTokens5h": 419580420,
+          "estTokensMonth": 2097902100,
+          "effectiveCostPerTask": 0.286881,
+          "affordability": 0.811,
+          "value": 26.9,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 3477,
-          "estMonth": 17385,
-          "perRequest": 0.003739,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 151515152,
+          "estTokensMonth": 757575760,
+          "effectiveCostPerTask": 0.39722,
+          "affordability": 0.7816,
+          "value": 25.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3299,11 +3600,21 @@
         "quality": 33.1,
         "value": 27.6,
         "blended": 0.22199999999999998,
-        "matchedBy": "anchor"
+        "costPerTask": 1.290965,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "epochEci": {
+            "score": 147.8,
+            "percentile": 68,
+            "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+          }
+        }
       },
-      "value": 27.4,
-      "blended": 0.2442,
-      "affordability": 0.8253,
+      "value": 27.7,
+      "goCostPerTask": 1.290965,
+      "blended": 0.0858,
+      "affordability": 0.8364,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -3320,7 +3631,6 @@
       "openWeights": false,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-16",
       "lastUpdated": "2026-12-16",
       "knowledge": null,
@@ -3365,27 +3675,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 41200,
-          "estMonth": 206000,
-          "perRequest": 0.000291,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 1255230126,
+          "estTokensMonth": 6276150630,
+          "effectiveCostPerTask": 0.014695,
+          "affordability": 0.9787,
+          "value": 44.3,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 240,
-          "est5h": 165000,
-          "estMonth": 825000,
-          "perRequest": 0.000291,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 5020920502,
+          "estTokensMonth": 25104602510,
+          "effectiveCostPerTask": 0.014695,
+          "affordability": 0.9787,
+          "value": 44.3,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 44633,
-          "estMonth": 223165,
-          "perRequest": 0.000291,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 1359832636,
+          "estTokensMonth": 6799163180,
+          "effectiveCostPerTask": 0.02713,
+          "affordability": 0.963,
+          "value": 43.6,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3412,11 +3728,21 @@
         "quality": 45.3,
         "value": 42.4,
         "blended": 0.0504,
-        "matchedBy": "anchor"
+        "costPerTask": 0.088171,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "cursorBench": {
+            "score": 47.1,
+            "version": "4.1",
+            "sourceUrl": "https://cursor.com/cursorbench"
+          }
+        }
       },
-      "value": 42.2,
-      "blended": 0.0553,
-      "affordability": 0.9332,
+      "value": 44.3,
+      "goCostPerTask": 0.088171,
+      "blended": 0.00956,
+      "affordability": 0.9787,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -3433,7 +3759,6 @@
       "openWeights": true,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2025-06-05",
       "lastUpdated": "2025-06-05",
       "knowledge": null,
@@ -3465,27 +3790,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 202020202,
+          "estTokensMonth": 1010101010,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 808080808,
+          "estTokensMonth": 4040404040,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 303030303,
+          "estTokensMonth": 1515151515,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3508,8 +3839,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": null,
       "blended": 0.0099,
-      "affordability": 0.9853,
+      "affordability": null,
       "api": {
         "protocol": "embeddings",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -3526,7 +3858,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-06-02",
       "lastUpdated": "2026-06-02",
       "knowledge": null,
@@ -3570,27 +3901,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 4310,
-          "estMonth": 21550,
-          "perRequest": 0.002784,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 145985401,
+          "estTokensMonth": 729927005,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 12900,
-          "estMonth": 64500,
-          "perRequest": 0.002791,
-          "unlimited": false,
-          "stale": false
+          "discount": 4.5,
+          "estTokens5h": 437956204,
+          "estTokensMonth": 2189781020,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 4669,
-          "estMonth": 23345,
-          "perRequest": 0.002784,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 158150852,
+          "estTokensMonth": 790754260,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3617,11 +3954,15 @@
         "quality": null,
         "value": null,
         "blended": 0.296,
-        "matchedBy": "normalized"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "normalized",
+        "crossChecks": null
       },
       "value": null,
-      "blended": 0.3058,
-      "affordability": 0.8053,
+      "goCostPerTask": null,
+      "blended": 0.0822,
+      "affordability": null,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -3638,7 +3979,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-08-26",
       "lastUpdated": "2026-08-26",
       "knowledge": null,
@@ -3686,27 +4026,33 @@
       "allowance": {
         "go": {
           "monthly": 30,
-          "est5h": 5400,
-          "estMonth": 27000,
-          "perRequest": 0.001111,
-          "unlimited": false,
-          "stale": false
+          "discount": 3,
+          "estTokens5h": 193050193,
+          "estTokensMonth": 965250965,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 90,
-          "est5h": 16200,
-          "estMonth": 81000,
-          "perRequest": 0.001111,
-          "unlimited": false,
-          "stale": false
+          "discount": 2.25,
+          "estTokens5h": 579150579,
+          "estTokensMonth": 2895752895,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 35,
-          "est5h": 6300,
-          "estMonth": 31500,
-          "perRequest": 0.001111,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.75,
+          "estTokens5h": 225225225,
+          "estTokensMonth": 1126126125,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3733,11 +4079,15 @@
         "quality": null,
         "value": null,
         "blended": 0.08819999999999999,
-        "matchedBy": "anchor"
+        "costPerTask": null,
+        "priceScale": null,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
       "value": null,
-      "blended": 0.1035,
-      "affordability": 0.8945,
+      "goCostPerTask": null,
+      "blended": 0.03108,
+      "affordability": null,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -3754,7 +4104,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-08-03",
       "lastUpdated": "2026-08-03",
       "knowledge": null,
@@ -3802,27 +4151,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 162,
-          "estMonth": 810,
-          "perRequest": 0.018519,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 6857143,
+          "estTokensMonth": 34285715,
+          "effectiveCostPerTask": 6.682594,
+          "affordability": 0.5614,
+          "value": 25,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 647,
-          "estMonth": 3235,
-          "perRequest": 0.018547,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 27428571,
+          "estTokensMonth": 137142855,
+          "effectiveCostPerTask": 6.682594,
+          "affordability": 0.5614,
+          "value": 25,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 216,
-          "estMonth": 1080,
-          "perRequest": 0.018519,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 9142857,
+          "estTokensMonth": 45714285,
+          "effectiveCostPerTask": 10.023892,
+          "affordability": 0.5378,
+          "value": 23.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3849,11 +4204,24 @@
         "quality": 44.4,
         "value": 30.5,
         "blended": 1.175,
-        "matchedBy": "anchor"
+        "costPerTask": 10.023892,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": {
+          "deepSwe": {
+            "passAt1": 57.5,
+            "meanCostUsd": 3.729,
+            "meanAgentSteps": 111,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
       },
-      "value": 29.9,
-      "blended": 1.365,
-      "affordability": 0.6737,
+      "value": 25,
+      "goCostPerTask": 10.023892,
+      "blended": 0.4375,
+      "affordability": 0.5614,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -3870,7 +4238,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-11-16",
       "lastUpdated": "2026-11-16",
       "knowledge": null,
@@ -3921,27 +4288,33 @@
       "allowance": {
         "go": {
           "monthly": 15,
-          "est5h": 463,
-          "estMonth": 2315,
-          "perRequest": 0.006479,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 13422819,
+          "estTokensMonth": 67114095,
+          "effectiveCostPerTask": 2.476898,
+          "affordability": 0.6276,
+          "value": 32.4,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 60,
-          "est5h": 1850,
-          "estMonth": 9250,
-          "perRequest": 0.006486,
-          "unlimited": false,
-          "stale": false
+          "discount": 1.5,
+          "estTokens5h": 53691275,
+          "estTokensMonth": 268456375,
+          "effectiveCostPerTask": 2.476898,
+          "affordability": 0.6276,
+          "value": 32.4,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 20,
-          "est5h": 617,
-          "estMonth": 3085,
-          "perRequest": 0.006483,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 17897092,
+          "estTokensMonth": 89485460,
+          "effectiveCostPerTask": 3.715347,
+          "affordability": 0.599,
+          "value": 30.9,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -3968,11 +4341,15 @@
         "quality": 51.5,
         "value": 37,
         "blended": 0.8025,
-        "matchedBy": "anchor"
+        "costPerTask": 3.715347,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 36.3,
-      "blended": 0.9427,
-      "affordability": 0.7046,
+      "value": 32.4,
+      "goCostPerTask": 3.715347,
+      "blended": 0.2235,
+      "affordability": 0.6276,
       "api": {
         "protocol": "messages",
         "baseUrl": "https://opencode.ai/inference/go/anthropic/v1"
@@ -3989,7 +4366,6 @@
       "openWeights": false,
       "new": true,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2026-12-01",
       "lastUpdated": "2026-12-01",
       "knowledge": null,
@@ -4034,27 +4410,33 @@
       "allowance": {
         "go": {
           "monthly": 60,
-          "est5h": 1700,
-          "estMonth": 8500,
-          "perRequest": 0.007059,
-          "unlimited": false,
-          "stale": false
+          "discount": 6,
+          "estTokens5h": 66666667,
+          "estTokensMonth": 333333335,
+          "effectiveCostPerTask": 0.32158,
+          "affordability": 0.8007,
+          "value": 41,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 180,
-          "est5h": 5110,
-          "estMonth": 25550,
-          "perRequest": 0.007045,
-          "unlimited": false,
-          "stale": false
+          "discount": 4.5,
+          "estTokens5h": 200000000,
+          "estTokensMonth": 1000000000,
+          "effectiveCostPerTask": 0.428773,
+          "affordability": 0.7747,
+          "value": 39.7,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 65,
-          "est5h": 1842,
-          "estMonth": 9210,
-          "perRequest": 0.007058,
-          "unlimited": false,
-          "stale": false
+          "discount": 3.25,
+          "estTokens5h": 72222222,
+          "estTokensMonth": 361111110,
+          "effectiveCostPerTask": 0.593686,
+          "affordability": 0.7452,
+          "value": 38.2,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -4081,11 +4463,15 @@
         "quality": 51.3,
         "value": 38.6,
         "blended": 0.54,
-        "matchedBy": "anchor"
+        "costPerTask": 1.929479,
+        "priceScale": 1,
+        "matchedBy": "anchor",
+        "crossChecks": null
       },
-      "value": 38.1,
-      "blended": 0.612,
-      "affordability": 0.7425,
+      "value": 41,
+      "goCostPerTask": 1.929479,
+      "blended": 0.18,
+      "affordability": 0.8007,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -4102,7 +4488,6 @@
       "openWeights": false,
       "new": true,
       "free": true,
-      "limitsStale": false,
       "releaseDate": "2026-12-06",
       "lastUpdated": "2026-12-06",
       "knowledge": null,
@@ -4142,27 +4527,33 @@
       "allowance": {
         "go": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         },
         "go-plus": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         },
         "go-teams": {
           "monthly": null,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": true,
-          "stale": false
+          "discount": null,
+          "estTokens5h": null,
+          "estTokensMonth": null,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": true
         }
       },
       "privacy": {
@@ -4185,8 +4576,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": 0,
       "blended": 0,
-      "affordability": 1,
+      "affordability": null,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -4203,7 +4595,6 @@
       "openWeights": false,
       "new": false,
       "free": false,
-      "limitsStale": false,
       "releaseDate": "2024-01-25",
       "lastUpdated": "2024-01-25",
       "knowledge": null,
@@ -4235,27 +4626,33 @@
       "allowance": {
         "go": {
           "monthly": 10,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 101010101,
+          "estTokensMonth": 505050505,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-plus": {
           "monthly": 40,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 1,
+          "estTokens5h": 404040404,
+          "estTokensMonth": 2020202020,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         },
         "go-teams": {
           "monthly": 15,
-          "est5h": null,
-          "estMonth": null,
-          "perRequest": null,
-          "unlimited": false,
-          "stale": false
+          "discount": 0.75,
+          "estTokens5h": 151515152,
+          "estTokensMonth": 757575760,
+          "effectiveCostPerTask": null,
+          "affordability": null,
+          "value": null,
+          "unlimited": false
         }
       },
       "privacy": {
@@ -4278,8 +4675,9 @@
       },
       "deggo": null,
       "value": null,
+      "goCostPerTask": null,
       "blended": 0.0198,
-      "affordability": 0.9721,
+      "affordability": null,
       "api": {
         "protocol": "embeddings",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"

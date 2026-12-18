@@ -10,13 +10,17 @@ const assert = require('node:assert/strict');
 const {
   prerender,
   defaultBoard,
+  paretoFrontierIds,
   formatContext,
+  formatTokens,
   formatInt,
   formatMoney,
   escapeHtml
 } = require('./prerender');
 
 function row(overrides) {
+  const val = overrides && 'value' in overrides ? overrides.value : 30;
+  const eff = overrides && 'effCost' in overrides ? overrides.effCost : 0.25;
   return {
     id: 'm1',
     name: 'Model One',
@@ -34,15 +38,16 @@ function row(overrides) {
     capabilities: { tools: true, reasoning: false, effort: [], structuredOutput: false, temperature: true },
     modalities: { input: ['text'], output: ['text'] },
     allowance: {
-      go: { monthly: 10, est5h: 100, estMonth: 500, perRequest: 0.02, unlimited: false, stale: false },
-      'go-plus': { monthly: 40, est5h: 400, estMonth: 2000, perRequest: 0.02, unlimited: false, stale: false },
-      'go-teams': { monthly: 20, est5h: 200, estMonth: 1000, perRequest: 0.02, unlimited: false, stale: false }
+      go: { monthly: 60, discount: 6, estTokens5h: 66700000, estTokensMonth: 333500000, effectiveCostPerTask: eff, affordability: 0.75, value: val, unlimited: false },
+      'go-plus': { monthly: 180, discount: 4.5, estTokens5h: 200000000, estTokensMonth: 1000000000, effectiveCostPerTask: eff === null ? null : eff * (6 / 4.5), affordability: 0.72, value: val === null ? null : val - 1, unlimited: false },
+      'go-teams': { monthly: 65, discount: 3.25, estTokens5h: 72200000, estTokensMonth: 361000000, effectiveCostPerTask: eff === null ? null : eff * (6 / 3.25), affordability: 0.7, value: val === null ? null : val - 2, unlimited: false }
     },
     privacy: { training: false, zdr: false, retentionDays: 30, retentionLabel: '30 days', retentionRaw: '30 days', limitedRegions: false, notes: null },
     region: { code: 'US/EU', label: 'Europe & United States', flags: '🇺🇸🇪🇺', globalRequired: false, title: 't', source: 's' },
-    deggo: { slug: 'm1', variant: null, quality: 40, value: null, blended: null, matchedBy: 'slug' },
-    value: 30,
-    blended: 0.5,
+    deggo: { slug: 'm1', variant: null, quality: 40, value: null, blended: null, costPerTask: 1.5, priceScale: 1, matchedBy: 'slug', crossChecks: null },
+    value: val,
+    goCostPerTask: 1.5,
+    blended: 0.18,
     affordability: 0.75,
     ...overrides
   };
@@ -54,9 +59,9 @@ function data(rows) {
     rules: { rollingShare: 0.2, weeklyShare: 0.5 },
     scoring: { qualityVersion: 'v7', valueVersion: 'v3', deggoUpdatedAt: '2026-12-05T10:26:01.961Z' },
     plans: [
-      { id: 'go', name: 'Go', price: 10, priceLabel: '$10', monthlyKey: 'go', requestsKey: 'go', note: 'n' },
-      { id: 'go-plus', name: 'Go Plus', price: 40, priceLabel: '$40', monthlyKey: 'go-plus', requestsKey: 'go-plus', note: 'n' },
-      { id: 'go-teams', name: 'Go Teams', price: 20, priceLabel: '$20/seat', monthlyKey: 'go-teams', requestsKey: 'derived', note: 'n' }
+      { id: 'go', name: 'Go', price: 10, priceLabel: '$10', monthlyKey: 'go', note: 'n' },
+      { id: 'go-plus', name: 'Go Plus', price: 40, priceLabel: '$40', monthlyKey: 'go-plus', note: 'n' },
+      { id: 'go-teams', name: 'Go Teams', price: 20, priceLabel: '$20/seat', monthlyKey: 'go-teams', note: 'n' }
     ],
     rows
   };
@@ -81,6 +86,13 @@ describe('formatters mirror app.js', () => {
     assert.equal(formatContext(200000), '200k');
     assert.equal(formatContext(null), '—');
   });
+  it('formats token allowances in B / M / k', () => {
+    assert.equal(formatTokens(1250000000), '1.3B');
+    assert.equal(formatTokens(66700000), '67M');
+    assert.equal(formatTokens(4800000), '4.8M');
+    assert.equal(formatTokens(850000), '850k');
+    assert.equal(formatTokens(null), '—');
+  });
   it('groups thousands en-US and escapes HTML', () => {
     assert.equal(formatInt(3850), '3,850');
     assert.equal(formatMoney(15), '$15');
@@ -88,22 +100,30 @@ describe('formatters mirror app.js', () => {
   });
 });
 
-describe('defaultBoard selection', () => {
-  it('ranks paid by value desc, unrated last, name tiebreak', () => {
+describe('defaultBoard selection and Pareto frontier', () => {
+  it('ranks paid by plan value desc, unrated last, name tiebreak', () => {
     const board = defaultBoard(data([
       row({ id: 'low', name: 'Low', value: 10 }),
-      row({ id: 'unrated', name: 'Unrated', value: null, deggo: null }),
+      row({ id: 'unrated', name: 'Unrated', value: null, effCost: null, deggo: null }),
       row({ id: 'high', name: 'High', value: 50 })
     ]));
     assert.deepEqual(board.paid.map(r => r.id), ['high', 'low', 'unrated']);
     assert.equal(board.valueRank.get('high'), 1);
     assert.equal(board.valueRank.has('unrated'), false);
   });
+  it('marks undominated models on the Pareto frontier', () => {
+    const cheap = row({ id: 'cheap', deggo: { slug: 'c', variant: null, quality: 35, value: null, blended: null, costPerTask: 0.1, priceScale: 1, matchedBy: 'slug', crossChecks: null }, effCost: 0.05 });
+    const sweet = row({ id: 'sweet', deggo: { slug: 's', variant: null, quality: 53, value: null, blended: null, costPerTask: 1.5, priceScale: 1, matchedBy: 'slug', crossChecks: null }, effCost: 0.25 });
+    const dom = row({ id: 'dom', deggo: { slug: 'd', variant: null, quality: 46, value: null, blended: null, costPerTask: 1.8, priceScale: 1, matchedBy: 'slug', crossChecks: null }, effCost: 1.2 });
+    const top = row({ id: 'top', deggo: { slug: 't', variant: null, quality: 62, value: null, blended: null, costPerTask: 7, priceScale: 1, matchedBy: 'slug', crossChecks: null }, effCost: 4.7 });
+    const ids = paretoFrontierIds([cheap, sweet, dom, top], 'go');
+    assert.deepEqual([...ids].sort(), ['cheap', 'sweet', 'top']);
+  });
   it('splits free and unscored types out of the paid ranking', () => {
     const board = defaultBoard(data([
       row({ id: 'paid', name: 'Paid' }),
       row({ id: 'free', name: 'Free', free: true }),
-      row({ id: 'dec', name: 'Dec', type: 'decision', deggo: null, value: null })
+      row({ id: 'dec', name: 'Dec', type: 'decision', deggo: null, value: null, effCost: null })
     ]));
     assert.deepEqual(board.paid.map(r => r.id), ['paid']);
     assert.deepEqual(board.freeRows.map(r => r.id), ['free']);
@@ -119,6 +139,8 @@ describe('prerender injection', () => {
       assert.match(html, new RegExp(`<!-- PRERENDER-START:${name} -->[\\s\\S]+<!-- PRERENDER-END:${name} -->`), name);
     }
     assert.match(html, /Model One/);
+    assert.match(html, /67M/);
+    assert.doesNotMatch(html, /tag-frontier/);
     assert.match(html, /data-plan="go" class="is-active"/);
   });
   it('is idempotent: a second pass over its own output is a no-op', () => {
@@ -150,11 +172,11 @@ describe('prerender injection', () => {
     const withoutFree = prerender(data([row()]), shell()).html;
     assert.match(withoutFree, /id="free-models" aria-labelledby="free-title" hidden/);
   });
-  it('renders uncapped usage for a free model missing from the limits table', () => {
-    const allowance = { monthly: null, est5h: null, estMonth: null, perRequest: null, unlimited: false, stale: false };
+  it('renders uncapped usage for a free model', () => {
+    const allowance = { monthly: null, discount: null, estTokens5h: null, estTokensMonth: null, effectiveCostPerTask: 0, affordability: 1, value: 40, unlimited: true };
     const free = row({ id: 'f', free: true, allowance: { go: allowance, 'go-plus': allowance, 'go-teams': allowance } });
     const { html } = prerender(data([free]), shell());
-    assert.match(html, /title="Free — no request cap and no monthly cap on this plan">∞</);
+    assert.match(html, /title="Free — no token cap and no monthly cap on this plan">∞</);
     assert.doesNotMatch(html, /— · ∞/);
   });
 });

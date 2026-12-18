@@ -27,9 +27,9 @@ function row(overrides) {
     maxOutput: 32000,
     pricing: { input: 1, output: 4, cacheRead: 0.1, cacheWrite: null, cacheWriteTiers: null },
     allowance: {
-      go: { monthly: 10, est5h: 100, unlimited: false },
-      'go-plus': { monthly: 40, est5h: 400, unlimited: false },
-      'go-teams': { monthly: 20, est5h: 200, unlimited: false }
+      go: { monthly: 10, estTokens5h: 10000000, unlimited: false },
+      'go-plus': { monthly: 40, estTokens5h: 40000000, unlimited: false },
+      'go-teams': { monthly: 20, estTokens5h: 20000000, unlimited: false }
     },
     privacy: { training: false, zdr: false, retentionDays: 30, retentionLabel: '30 days', limitedRegions: false, notes: null },
     region: { code: 'US/EU', label: 'Europe & United States', globalRequired: false },
@@ -59,11 +59,11 @@ describe('diffRows membership', () => {
 });
 
 describe('diffRows field changes', () => {
-  it('reports price changes, ignores est5h jitter', () => {
+  it('reports price changes, ignores estTokens5h jitter', () => {
     const before = row();
     const after = row();
     after.pricing = { ...after.pricing, input: 2 };
-    after.allowance.go.est5h = 999; // scrape jitter: must not emit
+    after.allowance.go.estTokens5h = 99999999; // derived estimate: must not emit
     const events = diffRows([before], [after]);
     assert.equal(events.length, 1);
     assert.equal(events[0].type, 'price');
@@ -86,8 +86,8 @@ describe('diffRows field changes', () => {
       context: 1000000,
       region: { code: 'CN', label: 'China', globalRequired: true }
     });
-    after.allowance['go-plus'] = { monthly: 80, est5h: 400, unlimited: false };
-    after.allowance.go = { monthly: 10, est5h: 100, unlimited: true };
+    after.allowance['go-plus'] = { monthly: 80, estTokens5h: 40000000, unlimited: false };
+    after.allowance.go = { monthly: 10, estTokens5h: 10000000, unlimited: true };
     const types = new Set(diffRows([before], [after]).map(e => e.type));
     for (const t of ['monthly', 'free', 'unlimited', 'region', 'context']) {
       assert.ok(types.has(t), `missing ${t}`);
@@ -168,6 +168,25 @@ describe('renderers', () => {
     assert.ok(feed.includes('Model &lt;Two&gt; &amp; friends joined Go'));
     assert.ok(feed.includes('<link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261204" />'));
     assert.ok(!feed.includes('<Two>'));
+  });
+  it('uses an optional custom entry title in HTML and Atom', () => {
+    const manual = {
+      updatedAt: '2026-12-18T15:15:00Z',
+      entries: [{
+        id: 'c20261218151500',
+        date: '2026-12-18T15:15:00Z',
+        title: 'Site update: new scoring & chart',
+        events: [
+          { type: 'site', id: 's1', name: 'A', text: 'First item' },
+          { type: 'site', id: 's2', name: 'B', text: 'Second item' }
+        ]
+      }]
+    };
+    const html = renderChangelogHtml(manual, { updatedAt: '2026-12-18T15:15:00Z' });
+    assert.ok(html.includes('Site update: new scoring &amp; chart'));
+    const feed = renderAtomFeed(manual);
+    assert.ok(feed.includes('<title>Site update: new scoring &amp; chart</title>'));
+    assert.ok(!feed.includes('2 Go model changes'));
   });
   it('renders an empty state without entries', () => {
     const html = renderChangelogHtml({ updatedAt: '2026-12-04T12:00:00Z', entries: [] }, null);

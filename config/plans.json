@@ -7,7 +7,6 @@
       "price": 10,
       "priceLabel": "$10",
       "monthlyKey": "go",
-      "requestsKey": "go",
       "note": "Curated models, one shared allowance."
     },
     {
@@ -16,7 +15,6 @@
       "price": 40,
       "priceLabel": "$40",
       "monthlyKey": "go-plus",
-      "requestsKey": "go-plus",
       "note": "Higher limits on the same models."
     },
     {
@@ -25,7 +23,6 @@
       "price": 20,
       "priceLabel": "$20/seat",
       "monthlyKey": "go-teams",
-      "requestsKey": "derived",
       "note": "Per member, 2-seat minimum. Own allowance per member."
     }
   ],

@@ -45,11 +45,8 @@ function isSorted(keys) {
       for (const plan of plans.plans) {
         if (!plan.id || !plan.name) fail(`plans.json: plan missing id/name (${JSON.stringify(plan).slice(0, 80)})`);
         if (!plan.priceLabel) fail(`plans.json: plan ${plan.id} missing priceLabel (plan switch renders from data)`);
+        if (typeof plan.price !== 'number' || !(plan.price > 0)) fail(`plans.json: plan ${plan.id} price must be a positive number`);
         if (!plan.monthlyKey) fail(`plans.json: plan ${plan.id} missing monthlyKey`);
-        if (!plan.requestsKey) fail(`plans.json: plan ${plan.id} missing requestsKey`);
-        if (plan.requestsKey !== 'derived' && plan.requestsKey !== plan.monthlyKey) {
-          fail(`plans.json: plan ${plan.id} requestsKey=${plan.requestsKey} matches neither a console plan nor "derived"`);
-        }
       }
     }
     const rules = plans.rules || {};

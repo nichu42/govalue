@@ -60,6 +60,29 @@ function formatMoney(value) {
   return '$' + formatInt(value);
 }
 
+function formatCostPerTask(value) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  if (value === 0) return '$0';
+  if (value < 0.01) return '$' + value.toFixed(3);
+  if (value < 0.1) return '$' + value.toFixed(3);
+  if (value < 1) return '$' + value.toFixed(2);
+  return '$' + value.toFixed(2);
+}
+
+function formatTokens(value) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  if (value >= 1e9) {
+    const b = value / 1e9;
+    return (b >= 10 ? Math.round(b) : Math.round(b * 10) / 10) + 'B';
+  }
+  if (value >= 1e6) {
+    const m = value / 1e6;
+    return (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10) + 'M';
+  }
+  if (value >= 1e3) return Math.round(value / 1e3) + 'k';
+  return formatInt(Math.round(value));
+}
+
 function formatContext(value) {
   if (!value) return '—';
   if (value >= 1000000) {
@@ -85,6 +108,32 @@ function qualityTitle(row) {
   if (row.deggo.variant) parts.push('variant: ' + row.deggo.variant);
   parts.push('anchor: ' + row.deggo.slug);
   return parts.join(' · ');
+}
+
+function planValue(row, planId) {
+  const a = row.allowance && row.allowance[planId];
+  if (a && typeof a.value === 'number') return a.value;
+  return typeof row.value === 'number' ? row.value : null;
+}
+
+function paretoFrontierIds(rows, planId) {
+  const pts = rows.filter(r => {
+    const a = r.allowance && r.allowance[planId];
+    return r.deggo && r.deggo.quality !== null && a && a.effectiveCostPerTask !== null && a.effectiveCostPerTask > 0;
+  });
+  const ids = new Set();
+  for (const a of pts) {
+    const aq = a.deggo.quality;
+    const ac = a.allowance[planId].effectiveCostPerTask;
+    const dominated = pts.some(b => {
+      if (b === a) return false;
+      const bq = b.deggo.quality;
+      const bc = b.allowance[planId].effectiveCostPerTask;
+      return bq >= aq && bc <= ac && (bq > aq || bc < ac);
+    });
+    if (!dominated) ids.add(a.id);
+  }
+  return ids;
 }
 
 // ---------------------------------------------------------------------------
@@ -119,18 +168,18 @@ function barClass(planId) {
   return 'allow-other';
 }
 
-function allowanceCell(row, maxEst) {
+function allowanceCell(row, maxTokens) {
   const plan = row.allowance[PLAN];
-  const max = maxEst || 1;
-  if (!plan || plan.est5h === null) {
+  const max = maxTokens || 1;
+  if (!plan || plan.estTokens5h === null) {
     if (plan && plan.unlimited) {
-      return '<div class="allow-cell"><span class="allow-num" title="No request cap on this plan">∞</span></div>';
+      return '<div class="allow-cell"><span class="allow-num" title="No usage cap on this plan">∞</span></div>';
     }
-    return '<div class="allow-cell"><span class="allow-num num-null" title="Limits unavailable">—</span></div>';
+    return '<div class="allow-cell"><span class="allow-num num-null" title="Token allowance unavailable">—</span></div>';
   }
-  const width = Math.max(2, Math.round((plan.est5h / max) * 100));
-  const staleNote = plan.stale ? ' (last good snapshot)' : '';
-  return `<div class="allow-cell">\n      <span class="allow-num" title="Go: ${formatInt(plan.est5h)} estimated requests per 5 hours${staleNote}">${formatInt(plan.est5h)}</span>\n      <span class="allow-bar ${barClass(PLAN)}" aria-hidden="true"><i style="width:${width}%"></i></span>\n    </div>`;
+  const width = Math.max(2, Math.round((plan.estTokens5h / max) * 100));
+  const formatted = formatTokens(plan.estTokens5h);
+  return `<div class="allow-cell">\n      <span class="allow-num" title="Go: ~${formatted} coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">${formatted}</span>\n      <span class="allow-bar ${barClass(PLAN)}" aria-hidden="true"><i style="width:${width}%"></i></span>\n    </div>`;
 }
 
 function monthlyCell(row) {
@@ -138,7 +187,8 @@ function monthlyCell(row) {
   if (!plan || plan.monthly === null) {
     return '<div class="allow-cell"><span class="num" title="No monthly cap">∞</span></div>';
   }
-  return `<div class="allow-cell">\n      <span class="num" title="USD of included usage per month">${formatMoney(plan.monthly)}</span>\n    </div>`;
+  const disc = plan.discount ? ` (${Number(plan.discount.toFixed(1))}× Go discount vs list price)` : '';
+  return `<div class="allow-cell">\n      <span class="num" title="USD of included list-price usage per month${disc}">${formatMoney(plan.monthly)}</span>\n    </div>`;
 }
 
 function trainCell(row) {
@@ -154,17 +204,9 @@ function trainCell(row) {
   return '<span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span>';
 }
 
-function displayRetentionLabel(privacy) {
-  if (privacy.retentionLabel === 'Not ZDR') return 'No ZDR';
-  if (privacy.retentionLabel === '0 days') return 'ZDR';
-  return privacy.retentionLabel;
-}
-
 function retentionCell(row) {
   const privacy = row.privacy;
   if (!privacy.zdr && privacy.retentionDays === 0) {
-    // API flag and docs table disagree (API: no ZDR, docs: still "0 days").
-    // Fail closed: never a green ZDR badge in this state.
     const raw = privacy.retentionRaw || '0 days';
     return `<span class="flag flag-bad" title="Conflict: the OpenCode API reports no ZDR, but the docs still list &quot;${escapeHtml(raw)}&quot;. Treated as no ZDR until the sources agree — verify before sending sensitive data.">No ZDR ⚠</span>`;
   }
@@ -179,29 +221,37 @@ function retentionCell(row) {
   return '<span class="flag flag-bad" title="No zero-data-retention guarantee; no period published">No ZDR</span>';
 }
 
-function rowHtml(row, valueRank, maxValue, maxQuality, maxEst) {
+function valueTitle(row) {
+  const a = row.allowance && row.allowance[PLAN];
+  const val = planValue(row, PLAN);
+  if (val === null || !a) return 'No value score for this model';
+  const eff = a.effectiveCostPerTask !== null ? formatCostPerTask(a.effectiveCostPerTask) + '/task on Go' : '';
+  const list = row.goCostPerTask !== null ? formatCostPerTask(row.goCostPerTask) + ' list' : '';
+  const disc = a.discount ? `${Number(a.discount.toFixed(1))}× discount` : '';
+  return ['Go Value ' + val.toFixed(1), eff, list && disc ? `(${list}, ${disc})` : list].filter(Boolean).join(' · ');
+}
+
+function rowHtml(row, valueRank, maxValue, maxQuality, maxTokens) {
   const rank = valueRank.get(row.id);
-  const value = row.value === null ? '<span class="num num-null">—</span>' : `<span class="value-num">${row.value.toFixed(1)}</span>`;
-  const valueBar = row.value === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.value / maxValue) * 100)))}%"></i></span>`;
+  const val = planValue(row, PLAN);
+  const value = val === null ? '<span class="num num-null">—</span>' : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
+  const valueBar = val === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((val / maxValue) * 100)))}%"></i></span>`;
   const quality = row.deggo && row.deggo.quality !== null
     ? `<div class="quality-cell">\n          <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>\n          <span class="quality-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.deggo.quality / maxQuality) * 100)))}%"></i></span>\n        </div>`
     : '<span class="num num-null" title="No deggo quality score">—</span>';
-  return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">\n      <td class="col-rank">${rank || '—'}</td>\n      <td class="col-model">\n        <div class="model-cell">\n          <span class="model-name">${escapeHtml(row.name)}${chips(row)}</span>\n          <span class="model-sub">${escapeHtml(row.creator)} · ${formatContext(row.context)} context</span>\n        </div>\n      </td>\n      <td class="col-region">${regionChip(row)}</td>\n      <td class="col-value col-bar"><div class="value-cell">${value}${valueBar}</div></td>\n      <td class="col-num col-bar">${quality}</td>\n      <td class="col-allowance col-bar">${allowanceCell(row, maxEst)}</td>\n      <td class="col-allowance col-monthly">${monthlyCell(row)}</td>\n      <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>\n      <td class="col-flag">${trainCell(row)}</td>\n      <td class="col-flag">${retentionCell(row)}</td>\n    </tr>`;
+  return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">\n      <td class="col-rank">${rank || '—'}</td>\n      <td class="col-model">\n        <div class="model-cell">\n          <span class="model-name">${escapeHtml(row.name)}${chips(row)}</span>\n          <span class="model-sub">${escapeHtml(row.creator)} · ${formatContext(row.context)} context</span>\n        </div>\n      </td>\n      <td class="col-region">${regionChip(row)}</td>\n      <td class="col-value col-bar"><div class="value-cell">${value}${valueBar}</div></td>\n      <td class="col-num col-bar">${quality}</td>\n      <td class="col-allowance col-bar">${allowanceCell(row, maxTokens)}</td>\n      <td class="col-allowance col-monthly">${monthlyCell(row)}</td>\n      <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>\n      <td class="col-flag">${trainCell(row)}</td>\n      <td class="col-flag">${retentionCell(row)}</td>\n    </tr>`;
 }
 
 function freeUsageCell(row) {
   const plan = row.allowance[PLAN];
   const unlimited = Boolean(plan && plan.unlimited);
   const noCap = !plan || plan.monthly === null;
-  // Free promos never carry request estimates: with no monthly cap the usage
-  // is uncapped, even before OpenCode's limits table lists the row. A
-  // published finite estimate still wins when present.
   if (noCap && (unlimited || row.free)) {
-    return '<div class="allow-cell"><span class="num" title="Free — no request cap and no monthly cap on this plan">∞</span></div>';
+    return '<div class="allow-cell"><span class="num" title="Free — no token cap and no monthly cap on this plan">∞</span></div>';
   }
-  const req = plan && plan.est5h !== null ? formatInt(plan.est5h) + ' / 5h' : (unlimited ? '∞' : '—');
+  const tok = plan && plan.estTokens5h !== null ? formatTokens(plan.estTokens5h) + ' / 5h' : (unlimited ? '∞' : '—');
   const mon = noCap ? '∞' : formatMoney(plan.monthly);
-  return `<div class="allow-cell"><span class="num" title="Est. requests per 5 hours · monthly cap">${escapeHtml(req)} · ${escapeHtml(mon)}</span></div>`;
+  return `<div class="allow-cell"><span class="num" title="Est. tokens per 5 hours · monthly cap">${escapeHtml(tok)} · ${escapeHtml(mon)}</span></div>`;
 }
 
 function freeRowHtml(row, maxQuality) {
@@ -244,17 +294,18 @@ function defaultBoard(data) {
   const chat = chatAll.filter(row => !row.free);
   const other = rows.filter(row => row.type !== 'chat');
 
-  const maxValue = Math.max(...chat.map(row => row.value || 0), 0);
+  const maxValue = Math.max(...chat.map(row => planValue(row, PLAN) || 0), 0);
   const maxQuality = Math.max(...chat.map(row => row.deggo && row.deggo.quality ? row.deggo.quality : 0), 0);
-  const maxEst = Math.max(...chat.map(row => row.allowance[PLAN] && row.allowance[PLAN].est5h || 0), 0);
+  const maxTokens = Math.max(...chat.map(row => row.allowance[PLAN] && row.allowance[PLAN].estTokens5h || 0), 0);
 
   const valueRank = new Map();
-  chat.filter(row => row.value !== null)
+  chat.filter(row => planValue(row, PLAN) !== null)
     .slice()
-    .sort((a, b) => b.value - a.value || (b.deggo ? b.deggo.quality : 0) - (a.deggo ? a.deggo.quality : 0))
+    .sort((a, b) => planValue(b, PLAN) - planValue(a, PLAN) || (b.deggo ? b.deggo.quality : 0) - (a.deggo ? a.deggo.quality : 0))
     .forEach((row, index) => valueRank.set(row.id, index + 1));
 
-  const paid = chat.slice().sort(compareNullable(row => row.value, 'desc', true));
+  const frontierIds = paretoFrontierIds(chat, PLAN);
+  const paid = chat.slice().sort(compareNullable(row => planValue(row, PLAN), 'desc', true));
   const freeRows = free.slice().sort((a, b) => {
     const aq = a.deggo ? a.deggo.quality : null;
     const bq = b.deggo ? b.deggo.quality : null;
@@ -268,7 +319,7 @@ function defaultBoard(data) {
   });
   const otherRows = other.slice().sort(compareNullable(row => row.name.toLowerCase(), 'asc', true));
 
-  return { plans, chat, free, other, paid, freeRows, otherRows, valueRank, maxValue, maxQuality, maxEst };
+  return { plans, chat, free, other, paid, freeRows, otherRows, valueRank, frontierIds, maxValue, maxQuality, maxTokens };
 }
 
 // ---------------------------------------------------------------------------
@@ -318,14 +369,14 @@ function regionOptionsHtml(data) {
 function boardMetaHtml(data) {
   const openCodeTime = escapeHtml(formatTimestamp(data.updatedAt));
   const deggoTime = escapeHtml(formatTimestamp(data.scoring && data.scoring.deggoUpdatedAt));
-  return `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, limits and retention docs pulled at this time">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
+  return `<a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, monthly limits and retention docs pulled at this time">OpenCode</a> info ${openCodeTime} · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> ${deggoTime}</span>`;
 }
 
 function modelRowsHtml(board) {
   if (!board.paid.length) {
     return '<tr><td colspan="10"><div class="empty">No models match these filters.</div></td></tr>';
   }
-  return board.paid.map(row => rowHtml(row, board.valueRank, board.maxValue, board.maxQuality, board.maxEst)).join('\n    ');
+  return board.paid.map(row => rowHtml(row, board.valueRank, board.maxValue, board.maxQuality, board.maxTokens)).join('\n    ');
 }
 
 function freeRowsHtml(board) {
@@ -345,21 +396,22 @@ function inject(html, name, content) {
     `(<!-- PRERENDER-START:${name} -->)[\\s\\S]*?(<!-- PRERENDER-END:${name} -->)`
   );
   if (!pattern.test(html)) throw new Error(`prerender markers missing for ${name}`);
-  // Replacer function: injected prices contain "$10"-style sequences that a
-  // replacement string would misread as capture-group references.
   return html.replace(pattern, () => `<!-- PRERENDER-START:${name} -->\n${content}\n<!-- PRERENDER-END:${name} -->`);
 }
 
 function prerender(data, html) {
   const board = defaultBoard(data);
   let next = html;
+  const regionOpts = `      ${regionOptionsHtml(data)}`;
   next = inject(next, 'plan-switch', `    ${planSwitchHtml(board, data)}`);
-  next = inject(next, 'filter-region', `      ${regionOptionsHtml(data)}`);
+  next = inject(next, 'filter-region', regionOpts);
+  if (next.includes('<!-- PRERENDER-START:pareto-filter-region -->')) {
+    next = inject(next, 'pareto-filter-region', regionOpts);
+  }
   next = inject(next, 'board-meta', `    ${boardMetaHtml(data)}`);
   next = inject(next, 'model-rows', `    ${modelRowsHtml(board)}`);
   next = inject(next, 'free-rows', `    ${freeRowsHtml(board)}`);
   next = inject(next, 'other-rows', `      ${otherRowsHtml(board)}`);
-  // Free section visibility matches renderFree(): hidden only when empty.
   const wanted = board.free.length ? FREE_OPEN : `${FREE_OPEN.slice(0, -1)} hidden>`;
   next = next.replace(
     /<section class="free-models" id="free-models" aria-labelledby="free-title"( hidden)?>/,
@@ -403,7 +455,10 @@ module.exports = {
   prerender,
   rebuild,
   defaultBoard,
+  paretoFrontierIds,
   formatContext,
+  formatTokens,
+  formatCostPerTask,
   formatInt,
   formatMoney,
   formatPrice,
