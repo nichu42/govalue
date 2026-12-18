@@ -123,9 +123,11 @@ describe('renderMarkdown', () => {
     const md = renderMarkdown({
       generatedAt: '2026-12-09T00:00:00.000Z',
       needs: [],
-      awaiting: [{ id: 'qwen3.7-plus', slug: 'qwen3-7-plus', release: '2026-06-01' }]
+      awaiting: [{ id: 'qwen3.7-plus', slug: 'qwen3-7-plus', release: '2026-06-01', reason: 'awaiting GDP.pdf for AA v5.0.2' }]
     });
+    assert.ok(md.includes('<!-- suggest-anchors:awaiting-start -->'));
     assert.ok(md.includes('awaiting deggo score'));
     assert.ok(md.includes('qwen3-7-plus'));
+    assert.ok(md.includes('awaiting GDP.pdf for AA v5.0.2'));
   });
 });

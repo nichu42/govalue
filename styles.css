@@ -442,6 +442,38 @@ td.col-rank { color: var(--muted); font-size: 12px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13.5px; }
 .num-dim { color: var(--muted); }
 .num-null { color: var(--faint); }
+.is-unrated-tip {
+  display: inline-block;
+  padding: 0 3px;
+  border-bottom: 1px dotted var(--faint);
+  cursor: help;
+}
+.is-unrated-tip:hover { color: var(--muted); border-bottom-color: var(--muted); }
+.unrated-tooltip {
+  position: fixed;
+  z-index: 40;
+  max-width: 290px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.unrated-tooltip strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
+.unrated-tooltip .ut-body { color: var(--muted); }
+.unrated-tooltip .ut-cached {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+}
+.unrated-tooltip .ut-cta { margin-top: 5px; font-size: 10.5px; color: var(--faint); }
 
 .value-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .value-num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14.5px; }

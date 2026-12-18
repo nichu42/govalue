@@ -208,11 +208,104 @@
   function valueTitle(row) {
     const a = row.allowance && row.allowance[state.plan];
     const val = planValue(row, state.plan);
-    if (val === null || !a) return 'No value score for this model';
+    if (val === null || !a) return unratedContext(row, 'value').title;
     const eff = a.effectiveCostPerTask !== null ? formatCostPerTask(a.effectiveCostPerTask) + '/task on ' + planName(state.plan) : '';
     const list = row.goCostPerTask !== null ? formatCostPerTask(row.goCostPerTask) + ' list' : '';
     const disc = a.discount ? formatDiscount(a.discount) + ' discount' : '';
     return ['Go Value ' + val.toFixed(1), eff, list && disc ? `(${list}, ${disc})` : list].filter(Boolean).join(' · ');
+  }
+
+  function unratedContext(row, kind) {
+    const dg = row.deggo;
+    if (kind === 'value' && dg && dg.quality !== null && row.goCostPerTask === null) {
+      const heading = 'No task cost published';
+      const detail = 'deggo rates Quality for this model, but does not publish a benchmark task cost yet, so Go Value cannot be computed.';
+      return { heading, detail, detailFull: detail, cached: null, title: `${heading} — ${detail}` };
+    }
+    if (!dg) {
+      const heading = 'Not yet listed on deggo';
+      const detail = 'No matching deggo entry exists for this release yet. Nothing is imputed.';
+      return { heading, detail, detailFull: detail, cached: null, title: `${heading} — ${detail}` };
+    }
+    const aaVer = dg.aaIndexVersion ? 'AA v' + dg.aaIndexVersion : 'the current AA index';
+    const prev = dg.previousScore && typeof dg.previousScore.quality === 'number' ? dg.previousScore : null;
+    const heading = prev
+      ? `Temporarily unrated${dg.aaIndexVersion ? ' (AA v' + dg.aaIndexVersion + ')' : ''}`
+      : 'Awaiting deggo benchmark score';
+    const missing = Array.isArray(dg.missingBenchmarks) ? dg.missingBenchmarks : [];
+    const rel = dg.missingReliability ? ' and factual reliability data' : '';
+    let detail;
+    let detailFull;
+    if (missing.length) {
+      const shortList = missing.length <= 3
+        ? missing.join(', ')
+        : `${missing.length} required benchmarks`;
+      const fullList = missing.join(', ');
+      detail = `Matched to ${dg.slug}, awaiting ${shortList}${rel} for ${aaVer}.`;
+      detailFull = `Matched to ${dg.slug}, awaiting ${fullList}${rel} for ${aaVer}.`;
+    } else if (dg.missingReliability) {
+      detail = `Matched to ${dg.slug}, awaiting factual reliability data on deggo.`;
+      detailFull = detail;
+    } else {
+      detail = `Matched to ${dg.slug}, awaiting a published deggo quality score.`;
+      detailFull = detail;
+    }
+    let cached = null;
+    if (prev) {
+      const prevVer = prev.aaIndexVersion ? 'AA v' + prev.aaIndexVersion : 'prior index';
+      const when = prev.observedAt ? ', cached ' + formatDate(prev.observedAt) : '';
+      cached = `Previous score: ${prev.quality.toFixed(1)} (${prevVer}${when}) — excluded from current ranking.`;
+    }
+    const title = [heading, detail, cached].filter(Boolean).join(' · ');
+    return { heading, detail, detailFull, cached, title };
+  }
+
+  function unratedSpan(row, kind) {
+    const ctx = unratedContext(row, kind);
+    return `<span class="num num-null is-unrated-tip" data-unrated-id="${escapeHtml(row.id)}" data-unrated-kind="${kind}" aria-label="${escapeHtml(ctx.title)}">—</span>`;
+  }
+
+  let unratedTooltipEl = null;
+  function ensureUnratedTooltip() {
+    if (unratedTooltipEl) return unratedTooltipEl;
+    const el = document.createElement('div');
+    el.id = 'unrated-tooltip';
+    el.className = 'unrated-tooltip';
+    el.setAttribute('role', 'tooltip');
+    el.hidden = true;
+    document.body.appendChild(el);
+    unratedTooltipEl = el;
+    return el;
+  }
+
+  function showUnratedTooltip(target) {
+    const id = target && target.dataset && target.dataset.unratedId;
+    if (!id) return;
+    const row = DATA.rows.find(r => r.id === id);
+    if (!row) return;
+    const kind = target.dataset.unratedKind || 'quality';
+    const ctx = unratedContext(row, kind);
+    const tip = ensureUnratedTooltip();
+    tip.innerHTML = `
+      <strong>${escapeHtml(ctx.heading)}</strong>
+      <div class="ut-body">${escapeHtml(ctx.detail)}</div>
+      ${ctx.cached ? `<div class="ut-cached">${escapeHtml(ctx.cached)}</div>` : ''}
+      <div class="ut-cta">Click row for full Score details</div>
+    `;
+    tip.hidden = false;
+    const rect = target.getBoundingClientRect();
+    const tw = tip.offsetWidth || 260;
+    const th = tip.offsetHeight || 90;
+    let left = rect.left + rect.width / 2 - tw / 2;
+    left = Math.max(12, Math.min(window.innerWidth - tw - 12, left));
+    let top = rect.top - th - 10;
+    if (top < 12) top = rect.bottom + 10;
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  }
+
+  function hideUnratedTooltip() {
+    if (unratedTooltipEl) unratedTooltipEl.hidden = true;
   }
 
   // -------------------------------------------------------------------------
@@ -570,14 +663,14 @@
   function rowHtml(row, valueRank, maxValue, maxTokens) {
     const rank = valueRank.get(row.id);
     const val = planValue(row, state.plan);
-    const value = val === null ? '<span class="num num-null">—</span>' : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
+    const value = val === null ? unratedSpan(row, 'value') : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
     const valueBar = val === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((val / maxValue) * 100)))}%"></i></span>`;
     const quality = row.deggo && row.deggo.quality !== null
       ? `<div class="quality-cell">
           <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>
           <span class="quality-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.deggo.quality / MAX_QUALITY) * 100)))}%"></i></span>
         </div>`
-      : '<span class="num num-null" title="No deggo quality score">—</span>';
+      : unratedSpan(row, 'quality');
     return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">
       <td class="col-rank">${rank || '—'}</td>
       <td class="col-model">
@@ -895,7 +988,7 @@
           <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>
           <span class="quality-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.deggo.quality / MAX_QUALITY) * 100)))}%"></i></span>
         </div>`
-      : '<span class="num num-null" title="No deggo quality score">—</span>';
+      : unratedSpan(row, 'quality');
     return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">
       <td class="col-model">
         <div class="model-cell">
@@ -1081,8 +1174,27 @@
         `affordability   = 1 / (1 + log10(1 + ${eff}×8) × 0.45) = ${aff}`,
         `Go Value (${plan.name}) = ${q === null ? '—' : q} × ${aff} = ${valueText}`
       ].join('\n');
+    } else if (row.deggo && row.deggo.quality === null) {
+      const ctx = unratedContext(row, 'quality');
+      formula = `${ctx.heading}: ${ctx.detailFull}`;
+    } else if (row.deggo && row.goCostPerTask === null) {
+      formula = 'deggo rates Quality, but publishes no task cost for this model yet — Go Value is unavailable.';
     } else {
       formula = 'No deggo quality score or task cost available for this model.';
+    }
+
+    let unratedBanner = '';
+    if (!row.deggo) {
+      unratedBanner = '<div class="note warn">No deggo quality score is available for this model. It stays visible and unrated; nothing is imputed. <a href="methodology.html#unrated">Why</a>.</div>';
+    } else if (row.deggo.quality === null) {
+      const ctx = unratedContext(row, 'quality');
+      const prev = row.deggo.previousScore && typeof row.deggo.previousScore.quality === 'number'
+        ? row.deggo.previousScore
+        : null;
+      const prevLine = prev
+        ? `<br><strong>Previous score (reference only):</strong> <code>${prev.quality.toFixed(1)}</code> (${escapeHtml(prev.aaIndexVersion ? 'AA v' + prev.aaIndexVersion : 'prior index')}${prev.observedAt ? ', cached ' + escapeHtml(formatDate(prev.observedAt)) : ''}) — excluded from the current Go Value ranking and Pareto frontier so all ranked models stay on the same benchmark suite.`
+        : '';
+      unratedBanner = `<div class="note warn"><strong>${escapeHtml(ctx.heading)}:</strong> ${escapeHtml(ctx.detailFull)}${prevLine} <a href="methodology.html#unrated">Why</a>.</div>`;
     }
 
     const anchorRows = row.deggo
@@ -1103,7 +1215,8 @@
         <div class="score-card"><dt>Eff. cost / task</dt><dd>${effCostText}<small>${escapeHtml(effSub)}</small></dd></div>
       </div>
       ${row.free ? '<div class="note warn">Free promo: $0 list price, excluded from the paid ranking. A $0 price makes per-dollar comparison meaningless against paid models, so it carries no rank.<br>Free models can disappear without notice and usually require training opt-in.</div>' : ''}
-      ${row.deggo ? kv(anchorRows) : '<div class="note warn">No deggo quality score is available for this model. It stays visible and unrated; nothing is imputed. <a href="methodology.html#unrated">Why</a>.</div>'}
+      ${unratedBanner}
+      ${row.deggo ? kv(anchorRows) : ''}
       <div class="formula">${escapeHtml(formula)}</div>
       ${crossChecksHtml(row)}
       <p class="note">Go Value pairs the <a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality score</a> with deggo’s published task cost, scaled by your selected plan’s real discount (<code>plan price ÷ monthly limit</code>). Switching between Go, Go Plus and Go Teams updates this score because OpenCode’s allowance multipliers vary by plan.</p>
@@ -1387,9 +1500,24 @@
     });
 
     els.rows.addEventListener('click', event => {
+      hideUnratedTooltip();
       const row = event.target.closest('tr[data-id]');
       if (row) openDetail(row.dataset.id);
     });
+    const bindUnratedTips = tbody => {
+      if (!tbody) return;
+      tbody.addEventListener('pointerover', event => {
+        const tip = event.target.closest('.is-unrated-tip');
+        if (tip) showUnratedTooltip(tip);
+      });
+      tbody.addEventListener('pointerout', event => {
+        const tip = event.target.closest('.is-unrated-tip');
+        if (tip) hideUnratedTooltip();
+      });
+    };
+    bindUnratedTips(els.rows);
+    bindUnratedTips(els.freeRows);
+    window.addEventListener('scroll', hideUnratedTooltip, { passive: true });
     els.rows.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       const row = event.target.closest('tr[data-id]');

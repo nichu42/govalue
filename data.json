@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:29:57.469Z",
+  "updatedAt": "2026-12-18T16:24:26.978Z",
   "catalogHash": "8b3516840350f0f4003b6cf8c70b60bef82d0630c46ae6bf15417e84a2ba2c9e",
   "sources": {
     "catalog": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-18T15:29:27.717Z"
+    "deggoUpdatedAt": "2026-12-18T16:24:26.251Z"
   },
   "plans": [
     {
@@ -172,6 +172,10 @@
         "costPerTask": 0.406131,
         "priceScale": 0,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 33.3,
@@ -295,6 +299,10 @@
         "costPerTask": 2.280631,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 48.4,
@@ -463,6 +471,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "GDP.pdf"
+        ],
+        "missingReliability": false,
+        "previousScore": {
+          "quality": 34.9,
+          "aaIndexVersion": "5.0",
+          "qualityVersion": "v7",
+          "observedAt": "2026-12-18T13:28:50.952Z"
+        },
         "crossChecks": {
           "deepSwe": {
             "passAt1": 62.8,
@@ -639,6 +658,10 @@
         "costPerTask": 0.974727,
         "priceScale": 0.5,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 41.1,
@@ -801,6 +824,10 @@
         "costPerTask": 0.974727,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 33.3,
@@ -945,6 +972,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "GDP.pdf"
+        ],
+        "missingReliability": false,
+        "previousScore": {
+          "quality": 61.8,
+          "aaIndexVersion": "5.0",
+          "qualityVersion": "v7",
+          "observedAt": "2026-12-18T13:28:50.952Z"
+        },
         "crossChecks": {
           "cursorBench": {
             "score": 56.5,
@@ -1421,6 +1459,10 @@
         "costPerTask": 5.009265,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "deepSwe": {
             "passAt1": 69,
@@ -1548,6 +1590,10 @@
         "costPerTask": 0.808064,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "deepSwe": {
             "passAt1": 63.4,
@@ -1673,6 +1719,10 @@
         "costPerTask": 6.62437,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 28.1,
@@ -1800,6 +1850,10 @@
         "costPerTask": 0.043982,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": null,
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 29.4,
@@ -1941,6 +1995,10 @@
         "costPerTask": 0.269571,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 32.8,
@@ -2063,6 +2121,10 @@
         "costPerTask": 0.269571,
         "priceScale": 0.3506,
         "matchedBy": "canonical",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 32.8,
@@ -2189,6 +2251,10 @@
         "costPerTask": 14.886069,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 48.6,
@@ -2311,6 +2377,10 @@
         "costPerTask": 1.188348,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 35.8,
@@ -2427,6 +2497,10 @@
         "costPerTask": 0.067461,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 29.7,
@@ -2757,6 +2831,10 @@
         "costPerTask": 1.146306,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": null,
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 29.6,
@@ -2886,6 +2964,10 @@
         "costPerTask": 4.593638,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 39,
@@ -3117,6 +3199,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "GDP.pdf"
+        ],
+        "missingReliability": false,
+        "previousScore": {
+          "quality": 35.7,
+          "aaIndexVersion": "5.0",
+          "qualityVersion": "v7",
+          "observedAt": "2026-12-18T13:28:50.952Z"
+        },
         "crossChecks": null
       },
       "value": null,
@@ -3240,6 +3333,10 @@
         "costPerTask": 0.322917,
         "priceScale": 1.0001,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 31.4,
@@ -3363,6 +3460,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "GDP.pdf"
+        ],
+        "missingReliability": false,
+        "previousScore": {
+          "quality": 37.9,
+          "aaIndexVersion": "5.0",
+          "qualityVersion": "v7",
+          "observedAt": "2026-12-18T13:28:50.952Z"
+        },
         "crossChecks": null
       },
       "value": null,
@@ -3486,6 +3594,10 @@
         "costPerTask": 1.906998,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 34.3,
@@ -3603,6 +3715,10 @@
         "costPerTask": 1.290965,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "epochEci": {
             "score": 147.8,
@@ -3731,6 +3847,10 @@
         "costPerTask": 0.088171,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "cursorBench": {
             "score": 47.1,
@@ -3957,6 +4077,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "normalized",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "AutomationBench-AA",
+          "GDP.pdf",
+          "FrontierCode",
+          "AA-Omniscience",
+          "CritPt v2 Hard",
+          "Terminal-Bench-Science"
+        ],
+        "missingReliability": true,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": null,
@@ -4082,6 +4213,17 @@
         "costPerTask": null,
         "priceScale": null,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": [
+          "GDP.pdf"
+        ],
+        "missingReliability": false,
+        "previousScore": {
+          "quality": 36.2,
+          "aaIndexVersion": "5.0",
+          "qualityVersion": "v7",
+          "observedAt": "2026-12-18T13:28:50.952Z"
+        },
         "crossChecks": null
       },
       "value": null,
@@ -4207,6 +4349,10 @@
         "costPerTask": 10.023892,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": {
           "deepSwe": {
             "passAt1": 57.5,
@@ -4344,6 +4490,10 @@
         "costPerTask": 3.715347,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 32.4,
@@ -4466,6 +4616,10 @@
         "costPerTask": 1.929479,
         "priceScale": 1,
         "matchedBy": "anchor",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
         "crossChecks": null
       },
       "value": 41,

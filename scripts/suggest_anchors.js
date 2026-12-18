@@ -167,11 +167,13 @@ function renderMarkdown({ generatedAt, needs, awaiting }) {
     lines.push('');
   }
   if (awaiting.length) {
+    lines.push('<!-- suggest-anchors:awaiting-start -->');
     lines.push(`## Matched, awaiting deggo score (${awaiting.length})`);
     lines.push('');
     for (const a of awaiting) {
       const rel = a.release ? ` (released ${a.release})` : '';
-      lines.push(`- \`${a.id}\` → slug \`${a.slug}\`${rel} — deggo publishes no score yet; no anchor needed.`);
+      const why = a.reason ? a.reason : 'deggo publishes no score yet';
+      lines.push(`- \`${a.id}\` → slug \`${a.slug}\`${rel} — ${why}; no anchor needed.`);
     }
     lines.push('');
   }
@@ -202,7 +204,18 @@ async function main() {
   }
   const awaiting = rows
     .filter(r => r.deggo && r.deggo.quality === null)
-    .map(r => ({ id: r.id, slug: r.deggo.slug, release: null }));
+    .map(r => {
+      const missing = Array.isArray(r.deggo.missingBenchmarks) ? r.deggo.missingBenchmarks : [];
+      const ver = r.deggo.aaIndexVersion ? `AA v${r.deggo.aaIndexVersion}` : 'deggo';
+      let reason = null;
+      if (missing.length) {
+        const list = missing.length <= 3 ? missing.join(', ') : `${missing.length} required benchmarks`;
+        reason = `awaiting ${list} for ${ver}`;
+      } else if (r.deggo.missingReliability) {
+        reason = 'awaiting factual reliability data on deggo';
+      }
+      return { id: r.id, slug: r.deggo.slug, release: null, reason };
+    });
   // deggo release dates for the awaiting rows (informational only).
   const bySlug = new Map(deggoModels.filter(e => e && e.slug).map(e => [String(e.slug), e]));
   for (const a of awaiting) {

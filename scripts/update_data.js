@@ -231,6 +231,53 @@ function extractCrossChecks(entry) {
   return Object.keys(out).length ? out : null;
 }
 
+function extractDeggoDiagnostics(entry) {
+  if (!entry) return { aaIndexVersion: null, missingBenchmarks: null, missingReliability: false };
+  const aaIndexVersion = entry.aaV5 && entry.aaV5.intelligenceIndexVersion
+    ? String(entry.aaV5.intelligenceIndexVersion)
+    : null;
+  if (Number.isFinite(entry.qualityValue)) {
+    return { aaIndexVersion, missingBenchmarks: null, missingReliability: false };
+  }
+  const rows = entry.aaV5 && Array.isArray(entry.aaV5.rows) ? entry.aaV5.rows : [];
+  const missing = rows
+    .filter(r => r && r.group === 'current' && !Number.isFinite(r.value))
+    .map(r => r.label || r.key)
+    .filter(Boolean);
+  const missingReliability = !(Number.isFinite(entry.correct) && Number.isFinite(entry.incorrect));
+  return {
+    aaIndexVersion,
+    missingBenchmarks: missing.length ? missing : null,
+    missingReliability
+  };
+}
+
+// Carry forward the last published deggo Quality score as a reference-only
+// cached value when a previously-rated model temporarily loses its score (e.g.
+// an AA Intelligence Index bump adding a new required benchmark). Never used
+// for ranking, Go Value, or Pareto — strictly for the Score modal & hover tip.
+function carryPreviousScore(prevRow, prevSnapshot, model, match) {
+  if (!match || Number.isFinite(match.entry.qualityValue)) return null;
+  if (!prevRow || !prevRow.deggo || prevRow.deggo.slug !== match.entry.slug) return null;
+  const prevCanonical = prevRow.canonicalId || null;
+  const currCanonical = model.canonical_id || model.canonicalId || null;
+  if (prevCanonical !== currCanonical) return null;
+  if (Number.isFinite(prevRow.deggo.quality)) {
+    return {
+      quality: prevRow.deggo.quality,
+      aaIndexVersion: prevRow.deggo.aaIndexVersion || null,
+      qualityVersion: (prevSnapshot && prevSnapshot.scoring && prevSnapshot.scoring.qualityVersion) || null,
+      observedAt: (prevSnapshot && prevSnapshot.scoring && prevSnapshot.scoring.deggoUpdatedAt)
+        || (prevSnapshot && prevSnapshot.updatedAt)
+        || null
+    };
+  }
+  if (prevRow.deggo.previousScore && Number.isFinite(prevRow.deggo.previousScore.quality)) {
+    return prevRow.deggo.previousScore;
+  }
+  return null;
+}
+
 function previousSnapshot() {
   if (!fs.existsSync(DATA_JSON)) return null;
   try {
@@ -476,6 +523,9 @@ async function main() {
     console.warn(`docs retention unavailable: ${err.message}`);
   }
 
+  const prev = previousSnapshot();
+  const prevById = new Map((prev && Array.isArray(prev.rows) ? prev.rows : []).map(r => [r.id, r]));
+
   const rows = models.map(model => {
     const go = model.go || {};
     const monthly = go.monthly_usage || null;
@@ -561,6 +611,10 @@ async function main() {
       : false;
 
     const crossChecks = match ? extractCrossChecks(match.entry) : null;
+    const diagnostics = match ? extractDeggoDiagnostics(match.entry) : null;
+    const previousScore = match
+      ? carryPreviousScore(prevById.get(model.id), prev, model, match)
+      : null;
 
     return {
       id: model.id,
@@ -614,6 +668,10 @@ async function main() {
             costPerTask: Number.isFinite(match.entry.costPerTask) ? Number(match.entry.costPerTask.toFixed(6)) : null,
             priceScale: taskCost.priceScale === null ? null : Number(taskCost.priceScale.toFixed(4)),
             matchedBy: match.matchedBy,
+            aaIndexVersion: diagnostics.aaIndexVersion,
+            missingBenchmarks: diagnostics.missingBenchmarks,
+            missingReliability: diagnostics.missingReliability,
+            previousScore,
             crossChecks
           }
         : null,
@@ -720,7 +778,7 @@ async function main() {
 
   let changelogInfo = null;
   try {
-    changelogInfo = updateChangelog(previousSnapshot(), data, data.updatedAt);
+    changelogInfo = updateChangelog(prev, data, data.updatedAt);
   } catch (err) {
     console.warn(`Changelog update skipped: ${err.message}`);
   }
@@ -766,6 +824,8 @@ module.exports = {
   affordabilityScore,
   computePlanAllowance,
   extractCrossChecks,
+  extractDeggoDiagnostics,
+  carryPreviousScore,
   isFreeModel,
   deggoLookup,
   parseRetention,

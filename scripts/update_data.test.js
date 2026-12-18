@@ -15,6 +15,8 @@ const {
   affordabilityScore,
   computePlanAllowance,
   extractCrossChecks,
+  extractDeggoDiagnostics,
+  carryPreviousScore,
   isFreeModel,
   deggoLookup,
   parseRetention,
@@ -350,5 +352,73 @@ describe('stale privacy notes', () => {
       'a: training caveat but API training=false'
     ]);
     assert.deepEqual(findStalePrivacyNotes([], {}), []);
+  });
+});
+
+describe('deggo diagnostics & previousScore carry-forward', () => {
+  it('extracts missing current benchmarks and reliability when unrated', () => {
+    const diag = extractDeggoDiagnostics({
+      qualityValue: null,
+      correct: 0.48,
+      incorrect: 0.02,
+      aaV5: {
+        intelligenceIndexVersion: '5.0.2',
+        rows: [
+          { key: 'gdp-pdf', label: 'GDP.pdf', group: 'current', value: null },
+          { key: 'aa-briefcase', label: 'AA-Briefcase', group: 'current', value: 1200 },
+          { key: 'tb-hard', label: 'Terminal-Bench Hard', group: 'historical', value: null }
+        ]
+      }
+    });
+    assert.deepEqual(diag, {
+      aaIndexVersion: '5.0.2',
+      missingBenchmarks: ['GDP.pdf'],
+      missingReliability: false
+    });
+  });
+
+  it('clears missing diagnostics when rated', () => {
+    const diag = extractDeggoDiagnostics({
+      qualityValue: 50.4,
+      aaV5: { intelligenceIndexVersion: '5.0.2', rows: [{ key: 'gdp-pdf', label: 'GDP.pdf', group: 'current', value: null }] }
+    });
+    assert.deepEqual(diag, {
+      aaIndexVersion: '5.0.2',
+      missingBenchmarks: null,
+      missingReliability: false
+    });
+  });
+
+  it('carries forward previous quality only for same canonicalId and slug', () => {
+    const prevSnapshot = { scoring: { qualityVersion: 'v7', deggoUpdatedAt: '2026-12-18T13:28:00Z' } };
+    const prevRow = {
+      id: 'gemini-4-argon',
+      canonicalId: 'google/gemini-4-argon',
+      deggo: { slug: 'gemini-4-argon', quality: 61.8, aaIndexVersion: '5.0' }
+    };
+    const model = { id: 'gemini-4-argon', canonical_id: 'google/gemini-4-argon' };
+    const unratedMatch = { entry: { slug: 'gemini-4-argon', qualityValue: null } };
+
+    const carried = carryPreviousScore(prevRow, prevSnapshot, model, unratedMatch);
+    assert.deepEqual(carried, {
+      quality: 61.8,
+      aaIndexVersion: '5.0',
+      qualityVersion: 'v7',
+      observedAt: '2026-12-18T13:28:00Z'
+    });
+
+    // Preserves already-carried previousScore on subsequent runs
+    const prevUnrated = {
+      id: 'gemini-4-argon',
+      canonicalId: 'google/gemini-4-argon',
+      deggo: { slug: 'gemini-4-argon', quality: null, previousScore: carried }
+    };
+    assert.deepEqual(carryPreviousScore(prevUnrated, prevSnapshot, model, unratedMatch), carried);
+
+    // Clears when newly rated
+    assert.equal(carryPreviousScore(prevRow, prevSnapshot, model, { entry: { slug: 'gemini-4-argon', qualityValue: 60.1 } }), null);
+
+    // Rejects when canonicalId changed (new release)
+    assert.equal(carryPreviousScore(prevRow, prevSnapshot, { id: 'gemini-4-argon', canonical_id: 'google/gemini-4-argon-v2' }, unratedMatch), null);
   });
 });

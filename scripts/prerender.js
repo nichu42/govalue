@@ -102,8 +102,32 @@ function formatTimestamp(value) {
   return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
 }
 
+function unratedTitle(row, kind) {
+  const dg = row.deggo;
+  if (kind === 'value' && dg && dg.quality !== null && row.goCostPerTask === null) {
+    return 'No task cost published — deggo rates Quality, but does not publish a benchmark task cost yet.';
+  }
+  if (!dg) return 'Not yet listed on deggo — no matching benchmark entry exists for this release yet.';
+  const aaVer = dg.aaIndexVersion ? 'AA v' + dg.aaIndexVersion : 'the current AA index';
+  const prev = dg.previousScore && typeof dg.previousScore.quality === 'number' ? dg.previousScore : null;
+  const heading = prev
+    ? `Temporarily unrated${dg.aaIndexVersion ? ' (AA v' + dg.aaIndexVersion + ')' : ''}`
+    : 'Awaiting deggo benchmark score';
+  const missing = Array.isArray(dg.missingBenchmarks) ? dg.missingBenchmarks : [];
+  const rel = dg.missingReliability ? ' and factual reliability data' : '';
+  const detail = missing.length
+    ? `Matched to ${dg.slug}, awaiting ${missing.length <= 3 ? missing.join(', ') : missing.length + ' required benchmarks'}${rel} for ${aaVer}.`
+    : dg.missingReliability
+      ? `Matched to ${dg.slug}, awaiting factual reliability data on deggo.`
+      : `Matched to ${dg.slug}, awaiting a published deggo quality score.`;
+  const cached = prev
+    ? `Previous score: ${prev.quality.toFixed(1)} (${prev.aaIndexVersion ? 'AA v' + prev.aaIndexVersion : 'prior index'}) — excluded from current ranking.`
+    : null;
+  return [heading, detail, cached].filter(Boolean).join(' · ');
+}
+
 function qualityTitle(row) {
-  if (!row.deggo || row.deggo.quality === null) return 'No deggo quality score for this model';
+  if (!row.deggo || row.deggo.quality === null) return unratedTitle(row, 'quality');
   const parts = ['deggo Quality', row.deggo.quality.toFixed(1)];
   if (row.deggo.variant) parts.push('variant: ' + row.deggo.variant);
   parts.push('anchor: ' + row.deggo.slug);
@@ -224,7 +248,7 @@ function retentionCell(row) {
 function valueTitle(row) {
   const a = row.allowance && row.allowance[PLAN];
   const val = planValue(row, PLAN);
-  if (val === null || !a) return 'No value score for this model';
+  if (val === null || !a) return unratedTitle(row, 'value');
   const eff = a.effectiveCostPerTask !== null ? formatCostPerTask(a.effectiveCostPerTask) + '/task on Go' : '';
   const list = row.goCostPerTask !== null ? formatCostPerTask(row.goCostPerTask) + ' list' : '';
   const disc = a.discount ? `${Number(a.discount.toFixed(1))}× discount` : '';
@@ -234,11 +258,11 @@ function valueTitle(row) {
 function rowHtml(row, valueRank, maxValue, maxQuality, maxTokens) {
   const rank = valueRank.get(row.id);
   const val = planValue(row, PLAN);
-  const value = val === null ? '<span class="num num-null">—</span>' : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
+  const value = val === null ? `<span class="num num-null is-unrated-tip" title="${escapeHtml(unratedTitle(row, 'value'))}">—</span>` : `<span class="value-num" title="${escapeHtml(valueTitle(row))}">${val.toFixed(1)}</span>`;
   const valueBar = val === null ? '' : `<span class="value-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((val / maxValue) * 100)))}%"></i></span>`;
   const quality = row.deggo && row.deggo.quality !== null
     ? `<div class="quality-cell">\n          <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>\n          <span class="quality-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.deggo.quality / maxQuality) * 100)))}%"></i></span>\n        </div>`
-    : '<span class="num num-null" title="No deggo quality score">—</span>';
+    : `<span class="num num-null is-unrated-tip" title="${escapeHtml(unratedTitle(row, 'quality'))}">—</span>`;
   return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">\n      <td class="col-rank">${rank || '—'}</td>\n      <td class="col-model">\n        <div class="model-cell">\n          <span class="model-name">${escapeHtml(row.name)}${chips(row)}</span>\n          <span class="model-sub">${escapeHtml(row.creator)} · ${formatContext(row.context)} context</span>\n        </div>\n      </td>\n      <td class="col-region">${regionChip(row)}</td>\n      <td class="col-value col-bar"><div class="value-cell">${value}${valueBar}</div></td>\n      <td class="col-num col-bar">${quality}</td>\n      <td class="col-allowance col-bar">${allowanceCell(row, maxTokens)}</td>\n      <td class="col-allowance col-monthly">${monthlyCell(row)}</td>\n      <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>\n      <td class="col-flag">${trainCell(row)}</td>\n      <td class="col-flag">${retentionCell(row)}</td>\n    </tr>`;
 }
 
@@ -257,7 +281,7 @@ function freeUsageCell(row) {
 function freeRowHtml(row, maxQuality) {
   const quality = row.deggo && row.deggo.quality !== null
     ? `<div class="quality-cell">\n          <span class="quality-num" title="${escapeHtml(qualityTitle(row))}">${row.deggo.quality.toFixed(1)}</span>\n          <span class="quality-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, Math.round((row.deggo.quality / maxQuality) * 100)))}%"></i></span>\n        </div>`
-    : '<span class="num num-null" title="No deggo quality score">—</span>';
+    : `<span class="num num-null is-unrated-tip" title="${escapeHtml(unratedTitle(row, 'quality'))}">—</span>`;
   return `<tr class="row" data-id="${escapeHtml(row.id)}" tabindex="0">\n      <td class="col-model">\n        <div class="model-cell">\n          <span class="model-name">${escapeHtml(row.name)}${chips(row)}</span>\n          <span class="model-sub">${escapeHtml(row.creator)} · ${formatContext(row.context)} context</span>\n        </div>\n      </td>\n      <td class="col-region">${regionChip(row)}</td>\n      <td class="col-num col-bar">${quality}</td>\n      <td class="col-allowance">${freeUsageCell(row)}</td>\n      <td class="col-num col-context"><span class="num num-dim">${formatContext(row.context)}</span></td>\n      <td class="col-flag">${trainCell(row)}</td>\n      <td class="col-flag">${retentionCell(row)}</td>\n    </tr>`;
 }
 
