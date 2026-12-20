@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "id": "c20261220083006",
+      "date": "2026-12-20T08:30:06.865Z",
+      "events": [
+        {
+          "type": "added",
+          "id": "glm-5.3-fast",
+          "name": "GLM-5.3 Fast",
+          "text": "GLM-5.3 Fast by Z.ai joined Go"
+        },
+        {
+          "type": "added",
+          "id": "kimi-k3.1-pro-fast",
+          "name": "Kimi K3.1 Pro Fast",
+          "text": "Kimi K3.1 Pro Fast by Moonshot AI joined Go"
+        }
+      ]
+    },
+    {
       "id": "c20261218172915",
       "date": "2026-12-18T17:29:15.015Z",
       "events": [
@@ -650,5 +668,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-20T07:29:51.653Z"
+  "updatedAt": "2026-12-20T08:30:06.865Z"
 }

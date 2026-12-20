@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-20T07:29:51.653Z</updated>
+  <updated>2026-12-20T08:30:06.865Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>2 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261220083006" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261220083006</id>
+      <updated>2026-12-20T08:30:06.865Z</updated>
+      <content type="html">&lt;p&gt;2 changes detected 20 Dec 2026, 08:30 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;GLM-5.3 Fast by Z.ai joined Go&lt;/li&gt;&lt;li&gt;Kimi K3.1 Pro Fast by Moonshot AI joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Jev 1.16 by Typesafe joined Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261218172915" />

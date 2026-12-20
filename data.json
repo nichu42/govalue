@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T07:29:51.653Z",
-  "catalogHash": "ae647b50ba54a4907fbcf9ea90950a887b4b00e90a384e6722d21d5547c859b8",
+  "updatedAt": "2026-12-20T08:30:06.865Z",
+  "catalogHash": "656a35b2dd9c3e3c7824dbf58ad26add5a15d1d70cab02b4ef52f6a62a826efd",
   "sources": {
     "catalog": true,
     "deggo": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-20T07:26:00.996Z"
+    "deggoUpdatedAt": "2026-12-20T08:25:11.197Z"
   },
   "plans": [
     {
@@ -54,10 +54,10 @@
     "weeklyShare": 0.5
   },
   "counts": {
-    "models": 38,
-    "chat": 30,
-    "rated": 22,
-    "ratedChat": 20,
+    "models": 40,
+    "chat": 32,
+    "rated": 24,
+    "ratedChat": 22,
     "free": 3,
     "freeChat": 3,
     "unlimited": 3,
@@ -1482,6 +1482,132 @@
       "goCostPerTask": 5.009265,
       "blended": 0.3698,
       "affordability": 0.8231,
+      "api": {
+        "protocol": "chat-completions",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
+      }
+    },
+    {
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "creator": "Z.ai",
+      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
+      "family": "glm",
+      "canonicalId": "zhipuai/glm-5.3",
+      "type": "chat",
+      "openWeights": true,
+      "new": true,
+      "free": false,
+      "releaseDate": "2026-12-20",
+      "lastUpdated": "2026-12-20",
+      "knowledge": null,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": true,
+        "reasoning": true,
+        "effort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "structuredOutput": true,
+        "temperature": true
+      },
+      "pricing": {
+        "input": 2.8,
+        "output": 8.8,
+        "cacheRead": 0.52,
+        "cacheWrite": null,
+        "cacheWriteTiers": null
+      },
+      "multipliers": null,
+      "allowance": {
+        "go": {
+          "monthly": 20,
+          "discount": 2,
+          "estTokens5h": 5408329,
+          "estTokensMonth": 27041645,
+          "effectiveCostPerTask": 5.009265,
+          "affordability": 0.5793,
+          "value": 24.5,
+          "unlimited": false
+        },
+        "go-plus": {
+          "monthly": 80,
+          "discount": 2,
+          "estTokens5h": 21633315,
+          "estTokensMonth": 108166575,
+          "effectiveCostPerTask": 5.009265,
+          "affordability": 0.5793,
+          "value": 24.5,
+          "unlimited": false
+        },
+        "go-teams": {
+          "monthly": 25,
+          "discount": 1.25,
+          "estTokens5h": 6760411,
+          "estTokensMonth": 33802055,
+          "effectiveCostPerTask": 8.014823,
+          "affordability": 0.5506,
+          "value": 23.3,
+          "unlimited": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": true,
+        "retentionDays": 0,
+        "retentionLabel": "ZDR",
+        "retentionRaw": "0 days",
+        "limitedRegions": false,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": {
+        "slug": "glm-5-3",
+        "variant": "Max",
+        "quality": 42.3,
+        "value": 30,
+        "blended": 0.9019999999999999,
+        "costPerTask": 5.009265,
+        "priceScale": 2,
+        "matchedBy": "canonical-sibling",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
+        "crossChecks": {
+          "deepSwe": {
+            "passAt1": 69,
+            "meanCostUsd": 3.993,
+            "meanAgentSteps": 124,
+            "version": "v1.1",
+            "harness": "mini-swe-agent",
+            "sourceUrl": "https://deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json"
+          }
+        }
+      },
+      "value": 24.5,
+      "goCostPerTask": 10.018529,
+      "blended": 0.7396,
+      "affordability": 0.5793,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
@@ -3100,6 +3226,145 @@
       "goCostPerTask": 4.593638,
       "blended": 0.406,
       "affordability": 0.7227,
+      "api": {
+        "protocol": "chat-completions",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1"
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro-fast",
+      "name": "Kimi K3.1 Pro Fast",
+      "creator": "Moonshot AI",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
+      "canonicalId": "moonshotai/kimi-k3.1-pro",
+      "type": "chat",
+      "openWeights": true,
+      "new": true,
+      "free": false,
+      "releaseDate": "2026-12-20",
+      "lastUpdated": "2026-12-20",
+      "knowledge": null,
+      "context": 1048576,
+      "maxOutput": 1048576,
+      "modalities": {
+        "input": [
+          "text",
+          "image/jpeg",
+          "image/png",
+          "image/gif",
+          "image/webp",
+          "image/bmp",
+          "image/heic",
+          "image/heif",
+          "video/mp4",
+          "video/mpeg",
+          "video/mov",
+          "video/avi",
+          "video/x-flv",
+          "video/mpg",
+          "video/webm",
+          "video/wmv",
+          "video/3gpp"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "tools": true,
+        "reasoning": true,
+        "effort": [
+          "low",
+          "high",
+          "max"
+        ],
+        "structuredOutput": true,
+        "temperature": false
+      },
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.4,
+        "cacheWrite": 4,
+        "cacheWriteTiers": null
+      },
+      "multipliers": null,
+      "allowance": {
+        "go": {
+          "monthly": 20,
+          "discount": 2,
+          "estTokens5h": 4926108,
+          "estTokensMonth": 24630540,
+          "effectiveCostPerTask": 4.593638,
+          "affordability": 0.5849,
+          "value": 31.6,
+          "unlimited": false
+        },
+        "go-plus": {
+          "monthly": 80,
+          "discount": 2,
+          "estTokens5h": 19704433,
+          "estTokensMonth": 98522165,
+          "effectiveCostPerTask": 4.593638,
+          "affordability": 0.5849,
+          "value": 31.6,
+          "unlimited": false
+        },
+        "go-teams": {
+          "monthly": 25,
+          "discount": 1.25,
+          "estTokens5h": 6157635,
+          "estTokensMonth": 30788175,
+          "effectiveCostPerTask": 7.349821,
+          "affordability": 0.5557,
+          "value": 30,
+          "unlimited": false
+        }
+      },
+      "privacy": {
+        "training": false,
+        "zdr": true,
+        "retentionDays": 0,
+        "retentionLabel": "ZDR",
+        "retentionRaw": "0 days",
+        "limitedRegions": false,
+        "notes": null
+      },
+      "region": {
+        "code": "US/EU",
+        "label": "Europe & United States",
+        "flags": "🇺🇸🇪🇺",
+        "globalRequired": false,
+        "derived": true,
+        "title": "Available with the default Europe & United States regions. Derived from OpenCode's Regions setting; it does not guarantee where data is processed or stored.",
+        "source": "https://opencode.ai/console/go"
+      },
+      "deggo": {
+        "slug": "kimi-k3-1-pro",
+        "variant": null,
+        "quality": 54,
+        "value": 35.9,
+        "blended": 1.54,
+        "costPerTask": 4.593638,
+        "priceScale": 2,
+        "matchedBy": "canonical",
+        "aaIndexVersion": "5.0.2",
+        "missingBenchmarks": null,
+        "missingReliability": false,
+        "previousScore": null,
+        "crossChecks": {
+          "epochEci": {
+            "score": 161.1,
+            "percentile": 93,
+            "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
+          }
+        }
+      },
+      "value": 31.6,
+      "goCostPerTask": 9.187277,
+      "blended": 0.812,
+      "affordability": 0.5849,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
