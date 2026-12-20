@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "c20261220163440",
+      "date": "2026-12-20T16:34:40.995Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "minimax-m3.1-flash",
+          "name": "MiniMax M3.1 Flash",
+          "text": "Privacy (MiniMax M3.1 Flash): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "minimax-m4",
+          "name": "MiniMax M4",
+          "text": "Privacy (MiniMax M4): zero data retention (ZDR)"
+        },
+        {
+          "type": "privacy",
+          "id": "minimax-m3",
+          "name": "MiniMax-M3",
+          "text": "Privacy (MiniMax-M3): zero data retention (ZDR)"
+        },
+        {
+          "type": "conflict",
+          "id": "minimax-m3.1-flash",
+          "name": "MiniMax M3.1 Flash",
+          "text": "Contradiction (MiniMax M3.1 Flash): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "minimax-m4",
+          "name": "MiniMax M4",
+          "text": "Contradiction (MiniMax M4): retention contradiction resolved — API and docs agree again"
+        },
+        {
+          "type": "conflict",
+          "id": "minimax-m3",
+          "name": "MiniMax-M3",
+          "text": "Contradiction (MiniMax-M3): retention contradiction resolved — API and docs agree again"
+        }
+      ]
+    },
+    {
       "id": "c20261220083006",
       "date": "2026-12-20T08:30:06.865Z",
       "events": [
@@ -668,5 +710,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-20T15:29:26.174Z"
+  "updatedAt": "2026-12-20T16:34:40.995Z"
 }

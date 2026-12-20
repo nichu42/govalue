@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-20T15:29:26.174Z</updated>
+  <updated>2026-12-20T16:34:40.995Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>6 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261220163440" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261220163440</id>
+      <updated>2026-12-20T16:34:40.995Z</updated>
+      <content type="html">&lt;p&gt;6 changes detected 20 Dec 2026, 16:34 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (MiniMax M3.1 Flash): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (MiniMax M4): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Privacy (MiniMax-M3): zero data retention (ZDR)&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax M3.1 Flash): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax M4): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;li&gt;Contradiction (MiniMax-M3): retention contradiction resolved — API and docs agree again&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>2 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261220083006" />
