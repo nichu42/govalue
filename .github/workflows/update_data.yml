@@ -136,7 +136,7 @@ jobs:
 
       - name: Commit snapshot (App bypass or PR fallback)
         if: github.event_name != 'pull_request'
-        uses: nichu42/shared-workflows/actions/auto-commit@v2
+        uses: nichu42/shared-workflows/actions/auto-commit@v3
         with:
           paths: data.js data.json methodology.html changelog.json changelog.html feed.xml index.html sitemap.xml
           commit-message: Auto-update Go model data
