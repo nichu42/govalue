@@ -77,13 +77,13 @@ realTaskCost  = goTaskCost × (planPrice / monthlyLimit)               # what on
 affordability = 1 / (1 + log10(1 + realTaskCost × 8) × 0.45)          # gentle curve so ultra-cheap weak models don&#39;t dominate
 Go Value      = Quality × affordability                               # 0–100, updated for Go / Go Plus / Go Teams</code></pre>
 <ul><li><strong>Price ratio check:</strong> <code>goListPrice / deggoListPrice</code> compares both list prices using the same 7:2:1 mix (<code>0.7·cacheRead + 0.2·input + 0.1·output</code>). For almost every model this is <code>1.00</code>; it only adjusts when OpenCode’s list price itself is lower than standard market pricing.</li><li><strong>Why the gentle cost curve (<code>8</code> and <code>0.45</code>):</strong> Simply dividing <code>Quality ÷ cost</code> makes the cheapest weak model win every time. These are the same log-damping constants used by deggo and EuroInference: they reward lower cost smoothly without letting a weak model beat a genuinely strong one just by being cheap.</li></ul>
-<p>Worked example — <strong>Step 5</strong> on <strong>Go ($10/mo)</strong> (deggo quality <code>51.3</code>, deggo task cost <code>$1.929</code>, monthly limit <code>$60</code> = <code>6×</code> Go discount):</p>
-<pre><code>realTaskCost     = $1.929 × ($10 / $60)               = $0.322 / task
-affordability    = 1 / (1 + log10(1 + 0.322×8) × 0.45) = 0.801
-Go Value (Go)    = 51.3 × 0.801                        = 41.0</code></pre>
+<p>Worked example — <strong>Step 5</strong> on <strong>Go ($10/mo)</strong> (deggo quality <code>51.3</code>, deggo task cost <code>$1.929</code>, monthly limit <code>$15</code> = <code>1.5×</code> Go discount):</p>
+<pre><code>realTaskCost     = $1.929 × ($10 / $15)               = $1.286 / task
+affordability    = 1 / (1 + log10(1 + 1.286×8) × 0.45) = 0.679
+Go Value (Go)    = 51.3 × 0.679                        = 34.8</code></pre>
 <p>And its 5-hour coding-agent token estimate (input <code>$1.00</code>, output <code>$2.70</code>, cache read <code>$0.10</code>, cache write <code>$1.00</code> per 1M tokens):</p>
 <pre><code>codingTokenPrice = 0.93×R + 0.05×W + 0.01×I + 0.01×O = $0.1800 / 1M tokens
-Est. tokens / 5h = ($60 × 20%) ÷ $0.1800       ≈ 66.7M tokens</code></pre>
+Est. tokens / 5h = ($15 × 20%) ÷ $0.1800       ≈ 16.7M tokens</code></pre>
 <h3>Honest rules &amp; caveats</h3>
 <ul><li><strong>Free promos are not ranked.</strong> Models with an explicit <code>$0</code> list price sit in <strong>Free (limited time)</strong>. Free promos can disappear without notice and often require training opt-in, so comparing <code>$0</code> against paid models would distort the ranking.</li><li><strong>VAT and peak-hour multipliers are excluded.</strong> If a model has time-of-day surcharges, they are flagged in its <strong>Pricing</strong> card tab, not folded into Go Value.</li><li><strong>What &quot;cost per task&quot; measures:</strong> deggo’s task cost is the average spend across its full benchmark suite (coding, terminal work, reasoning, knowledge work and science) — not exclusively long OpenCode editing sessions — and it measures cost per *attempted* task rather than per *solved* task. That is why the Pareto chart below puts Quality and Cost right next to each other.</li><li><strong>deggo Value</strong> (deggo’s own token-price score, without plan discounts) is shown inside each model’s <strong>Score</strong> card for reference only.</li></ul>
 <h2 id="how-to-read-the-pareto-frontier-chart">How to read the Pareto frontier chart</h2>
