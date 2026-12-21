@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:31:25.988Z",
+  "updatedAt": "2026-12-21T19:29:04.630Z",
   "catalogHash": "2b4cd5058064e160fc1bd3f400e09d50ae4af005c758eb7e12bcf796c038f657",
   "sources": {
     "catalog": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-21T18:26:27.784Z"
+    "deggoUpdatedAt": "2026-12-21T19:24:58.533Z"
   },
   "plans": [
     {
@@ -167,9 +167,9 @@
         "slug": "reflection-beam",
         "variant": null,
         "quality": 33.3,
-        "value": 27.7,
-        "blended": 0.22800000000000004,
-        "costPerTask": 0.406131,
+        "value": 27.9,
+        "blended": 0.20800000000000002,
+        "costPerTask": 0.501298,
         "priceScale": 0,
         "matchedBy": "anchor",
         "aaIndexVersion": "5.0.2",
