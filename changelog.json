@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261222152914",
+      "date": "2026-12-22T15:29:14.446Z",
+      "events": [
+        {
+          "type": "added",
+          "id": "kimi-k3.2-flash",
+          "name": "Kimi K3.2 Flash",
+          "text": "Kimi K3.2 Flash by Moonshot AI joined Go"
+        }
+      ]
+    },
+    {
       "id": "c20261222083145",
       "date": "2026-12-22T08:31:45.706Z",
       "events": [
@@ -734,5 +746,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-22T13:49:29.418Z"
+  "updatedAt": "2026-12-22T15:29:14.446Z"
 }

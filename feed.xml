@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-22T13:49:29.418Z</updated>
+  <updated>2026-12-22T15:29:14.446Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Kimi K3.2 Flash by Moonshot AI joined Go</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261222152914" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261222152914</id>
+      <updated>2026-12-22T15:29:14.446Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 22 Dec 2026, 15:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Kimi K3.2 Flash by Moonshot AI joined Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Privacy (Grok 4.7): limited regions apply</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261222083145" />
