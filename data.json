@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:29:06.474Z",
+  "updatedAt": "2026-12-22T02:31:39.264Z",
   "catalogHash": "2b4cd5058064e160fc1bd3f400e09d50ae4af005c758eb7e12bcf796c038f657",
   "sources": {
     "catalog": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-22T01:26:00.466Z"
+    "deggoUpdatedAt": "2026-12-22T02:31:25.090Z"
   },
   "plans": [
     {
@@ -3342,7 +3342,7 @@
       },
       "deggo": {
         "slug": "kimi-k3-1-pro",
-        "variant": null,
+        "variant": "Max",
         "quality": 54,
         "value": 35.9,
         "blended": 1.54,
