@@ -8,10 +8,18 @@
 // GITHUB_OUTPUT so the workflow can dispatch the full four-source build only
 // when data moved. The docs retention table has no version endpoint and stays
 // on the twice-daily full refresh.
+//
+// Deggo side compares the substantive fingerprint (scoring.deggoHash), not
+// the `updatedAt` timestamp: deggo republishes hourly and bumps `updatedAt`
+// even when every score is identical, which used to dispatch a full build
+// that produced a timestamp-only snapshot. Snapshots predating deggoHash
+// fall back to the timestamp comparison once, until the next full refresh
+// writes the hash.
 
 const fs = require('fs');
 const path = require('path');
 const { fetchCatalog, fetchWithRetry } = require('./catalog');
+const { fingerprintDeggo } = require('./deggo_fingerprint');
 
 const DATA_JSON = path.join(__dirname, '..', 'data.json');
 const DEGGO_URL = 'https://models.deggo.fyi/api/models';
@@ -34,17 +42,27 @@ async function main() {
   const snapshot = committed();
   const previousHash = snapshot ? snapshot.catalogHash || null : null;
   const previousDeggo = snapshot && snapshot.scoring ? snapshot.scoring.deggoUpdatedAt || null : null;
+  const previousDeggoHash = snapshot && snapshot.scoring ? snapshot.scoring.deggoHash || null : null;
 
   const catalog = await fetchCatalog();
   const catalogChanged = previousHash !== catalog.hash;
 
   let deggoUpdatedAt = null;
+  let deggoHash = null;
   let deggoChanged = false;
   try {
     const json = await fetchWithRetry(DEGGO_URL, { as: 'json' });
     deggoUpdatedAt = json.updatedAt || (json.scoring && json.scoring.updatedAt) || null;
-    deggoChanged = Boolean(previousDeggo) && Boolean(deggoUpdatedAt) && previousDeggo !== deggoUpdatedAt;
-    if (!previousDeggo && deggoUpdatedAt) deggoChanged = false; // first run, catalog decides
+    deggoHash = fingerprintDeggo(json);
+    if (previousDeggoHash && deggoHash) {
+      deggoChanged = deggoHash !== previousDeggoHash;
+    } else if (!previousDeggoHash) {
+      // Legacy snapshot without a stored fingerprint: timestamp comparison
+      // once; the dispatched refresh writes deggoHash for future checks.
+      deggoChanged = Boolean(previousDeggo) && Boolean(deggoUpdatedAt) && previousDeggo !== deggoUpdatedAt;
+    }
+    // Fingerprint momentarily unavailable with no legacy timestamp to compare:
+    // deggoChanged stays false and the twice-daily refresh decides.
   } catch (err) {
     console.warn(`deggo check skipped: ${err.message}`);
   }
@@ -53,6 +71,7 @@ async function main() {
 
   console.log(`Catalog fingerprint: ${catalog.hash}`);
   console.log(`Committed fingerprint: ${previousHash || 'none (full refresh needed)'}`);
+  console.log(`deggo fingerprint: ${deggoHash || 'unknown'} (committed: ${previousDeggoHash || 'none'})`);
   console.log(`deggo updatedAt: ${deggoUpdatedAt || 'unknown'} (committed: ${previousDeggo || 'none'})`);
   console.log(changed ? 'RESULT: changed' : 'RESULT: unchanged');
 

@@ -27,6 +27,7 @@ const {
   stripTags
 } = require('./update_data');
 const { fingerprintCatalog } = require('./catalog');
+const { fingerprintDeggo } = require('./deggo_fingerprint');
 
 describe('codingBlendedPrice', () => {
   it('weights cacheRead/cacheWrite/input/output at 93/5/1/1', () => {
@@ -321,6 +322,36 @@ describe('catalog fingerprint', () => {
   });
   it('moves on real value changes', () => {
     assert.notEqual(fingerprintCatalog([a]), fingerprintCatalog([{ ...a, cost: { input: 3 } }]));
+  });
+});
+
+describe('deggo fingerprint', () => {
+  const base = {
+    updatedAt: '2026-12-22T00:42:30.465Z',
+    scoring: { qualityVersion: 'v7', valueVersion: 'v3' },
+    models: [
+      { slug: 'b-model', qualityValue: 40, costPerTask: 0.5, lastSeenAt: '2026-12-22T00:41:00Z' },
+      { slug: 'a-model', qualityValue: 50, costPerTask: 0.4, lastSeenAt: '2026-12-22T00:41:00Z' }
+    ]
+  };
+  it('ignores updatedAt/lastSeenAt republish timestamps and ordering', () => {
+    const republished = {
+      ...base,
+      updatedAt: '2026-12-22T01:26:00.466Z',
+      epochObservedAt: '2026-12-22T01:25:00Z',
+      models: [...base.models].reverse().map(m => ({ ...m, lastSeenAt: '2026-12-22T01:25:00Z' }))
+    };
+    assert.equal(fingerprintDeggo(republished), fingerprintDeggo(base));
+  });
+  it('moves on score, cost, and scoring-version changes', () => {
+    const scored = { ...base, models: base.models.map(m => (m.slug === 'a-model' ? { ...m, qualityValue: 51 } : m)) };
+    assert.notEqual(fingerprintDeggo(scored), fingerprintDeggo(base));
+    const rescored = { ...base, scoring: { ...base.scoring, qualityVersion: 'v8' } };
+    assert.notEqual(fingerprintDeggo(rescored), fingerprintDeggo(base));
+  });
+  it('returns null without a models array', () => {
+    assert.equal(fingerprintDeggo(null), null);
+    assert.equal(fingerprintDeggo({ scoring: {} }), null);
   });
 });
 
