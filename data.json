@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:29:13.236Z",
+  "updatedAt": "2026-12-22T17:29:21.797Z",
   "catalogHash": "2dcf1246c189c01790d764a31db253f7334dab9d3388328327183bb025ab2403",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-22T16:28:23.312Z",
-    "deggoHash": "bce90fa930b1113cd105f68bb92974d0a9fc0a4c7f03498cf5081af8e8753a6d"
+    "deggoUpdatedAt": "2026-12-22T17:25:11.015Z",
+    "deggoHash": "9a5dffd46ba4112e17e2993d75ced6851c7ac2b0ba1c26a099a035cda472e30c"
   },
   "plans": [
     {
@@ -57,8 +57,8 @@
   "counts": {
     "models": 41,
     "chat": 33,
-    "rated": 24,
-    "ratedChat": 22,
+    "rated": 25,
+    "ratedChat": 23,
     "free": 3,
     "freeChat": 3,
     "unlimited": 3,
@@ -3436,9 +3436,9 @@
           "discount": 1.5,
           "estTokens5h": 84317032,
           "estTokensMonth": 421585160,
-          "effectiveCostPerTask": null,
-          "affordability": null,
-          "value": null,
+          "effectiveCostPerTask": 1.028309,
+          "affordability": 0.6972,
+          "value": 35.2,
           "unlimited": false
         },
         "go-plus": {
@@ -3446,9 +3446,9 @@
           "discount": 1.5,
           "estTokens5h": 337268128,
           "estTokensMonth": 1686340640,
-          "effectiveCostPerTask": null,
-          "affordability": null,
-          "value": null,
+          "effectiveCostPerTask": 1.028309,
+          "affordability": 0.6972,
+          "value": 35.2,
           "unlimited": false
         },
         "go-teams": {
@@ -3456,9 +3456,9 @@
           "discount": 1,
           "estTokens5h": 112422709,
           "estTokensMonth": 562113545,
-          "effectiveCostPerTask": null,
-          "affordability": null,
-          "value": null,
+          "effectiveCostPerTask": 1.542464,
+          "affordability": 0.6639,
+          "value": 33.5,
           "unlimited": false
         }
       },
@@ -3484,10 +3484,10 @@
         "slug": "aa-9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
         "variant": null,
         "quality": 50.4,
-        "value": null,
-        "blended": null,
-        "costPerTask": null,
-        "priceScale": null,
+        "value": 42.9,
+        "blended": 0.1842,
+        "costPerTask": 1.542464,
+        "priceScale": 1,
         "matchedBy": "canonical",
         "aaIndexVersion": "5.0.2",
         "missingBenchmarks": null,
@@ -3495,10 +3495,10 @@
         "previousScore": null,
         "crossChecks": null
       },
-      "value": null,
-      "goCostPerTask": null,
+      "value": 35.2,
+      "goCostPerTask": 1.542464,
       "blended": 0.03558,
-      "affordability": null,
+      "affordability": 0.6972,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
