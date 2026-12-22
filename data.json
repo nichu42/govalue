@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T07:29:25.629Z",
-  "catalogHash": "2b4cd5058064e160fc1bd3f400e09d50ae4af005c758eb7e12bcf796c038f657",
+  "updatedAt": "2026-12-22T08:31:45.706Z",
+  "catalogHash": "db3ceb30100bb33e5ecaebd37e48ab566ca5159c1c936041591a3c98dc316d17",
   "sources": {
     "catalog": true,
     "deggo": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-22T07:29:09.421Z"
+    "deggoUpdatedAt": "2026-12-22T08:28:04.521Z"
   },
   "plans": [
     {
@@ -2367,7 +2367,7 @@
         "retentionDays": 30,
         "retentionLabel": "30 days",
         "retentionRaw": "30 days",
-        "limitedRegions": false,
+        "limitedRegions": true,
         "notes": {
           "retention": "ZDR disables API features that depend on stored data, including the stateful Responses API, Files and Collections, and the Batch API.",
           "source": "https://opencode.ai/docs/console/go/#privacy"

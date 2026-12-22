@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-22T07:29:25.629Z</updated>
+  <updated>2026-12-22T08:31:45.706Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Privacy (Grok 4.7): limited regions apply</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261222083145" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261222083145</id>
+      <updated>2026-12-22T08:31:45.706Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 22 Dec 2026, 08:31 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (Grok 4.7): limited regions apply&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Monthly allowance (Step 5): Go $60 → $15; Go Plus $180 → $60; Go Teams $65 → $20</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261221162935" />
