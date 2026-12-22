@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { CATALOG_URL, fetchWithRetry, fetchCatalog } = require('./catalog');
+const { fingerprintDeggo } = require('./deggo_fingerprint');
 const { updateChangelog } = require('./changelog');
 
 const ROOT = path.join(__dirname, '..');
@@ -502,11 +503,13 @@ async function main() {
   let deggoModels = [];
   let scoring = null;
   let deggoUpdatedAt = null;
+  let deggoHash = null;
   try {
     const json = await fetchWithRetry(DEGGO_URL, { as: 'json' });
     deggoModels = Array.isArray(json.models) ? json.models : [];
     scoring = json.scoring || null;
     deggoUpdatedAt = json.updatedAt || null;
+    deggoHash = fingerprintDeggo(json);
     status.deggo = true;
   } catch (err) {
     console.warn(`deggo unavailable: ${err.message}`);
@@ -758,9 +761,10 @@ async function main() {
       ? {
           qualityVersion: scoring.qualityVersion || null,
           valueVersion: scoring.valueVersion || null,
-          deggoUpdatedAt
+          deggoUpdatedAt,
+          deggoHash
         }
-      : { qualityVersion: null, valueVersion: null, deggoUpdatedAt },
+      : { qualityVersion: null, valueVersion: null, deggoUpdatedAt, deggoHash },
     plans: plansConfig.plans,
     rules: plansConfig.rules,
     counts: {

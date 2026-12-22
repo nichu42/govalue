@@ -54,6 +54,7 @@ jobs:
           node --check scripts/changelog.js
           node --check scripts/changelog.test.js
           node --check scripts/catalog.js
+          node --check scripts/deggo_fingerprint.js
           node --check scripts/check_updates.js
           node --check scripts/check_invariants.js
           node --check scripts/check_freshness.js
