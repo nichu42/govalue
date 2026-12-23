@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:29:20.974Z",
+  "updatedAt": "2026-12-23T10:29:09.066Z",
   "catalogHash": "2dcf1246c189c01790d764a31db253f7334dab9d3388328327183bb025ab2403",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-23T09:25:35.609Z",
-    "deggoHash": "75dd2bd0e6b5f1450ce810d5d2eca6991fc3f2918595d03c5479f54082ae496c"
+    "deggoUpdatedAt": "2026-12-23T10:26:00.569Z",
+    "deggoHash": "12327607bc95cd63d457fdd67a04041201d2a50a47c8db5c9a8ee5a2aa5a6ccd"
   },
   "plans": [
     {
@@ -312,7 +312,7 @@
           },
           "epochEci": {
             "score": 160.1,
-            "percentile": 90,
+            "percentile": 89,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -499,7 +499,7 @@
           },
           "epochEci": {
             "score": 155.7,
-            "percentile": 81,
+            "percentile": 80,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -2137,8 +2137,8 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 156.8,
-            "percentile": 84,
+            "score": 156.9,
+            "percentile": 83,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -2268,8 +2268,8 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 156.8,
-            "percentile": 84,
+            "score": 156.9,
+            "percentile": 83,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -2404,7 +2404,7 @@
           },
           "epochEci": {
             "score": 156.2,
-            "percentile": 82,
+            "percentile": 81,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -3218,7 +3218,7 @@
         "crossChecks": {
           "epochEci": {
             "score": 161.1,
-            "percentile": 93,
+            "percentile": 92,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -3357,7 +3357,7 @@
         "crossChecks": {
           "epochEci": {
             "score": 161.1,
-            "percentile": 93,
+            "percentile": 92,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -4383,8 +4383,8 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 160.2,
-            "percentile": 91,
+            "score": 160.3,
+            "percentile": 90,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
@@ -5027,7 +5027,7 @@
         "crossChecks": {
           "epochEci": {
             "score": 159.6,
-            "percentile": 90,
+            "percentile": 89,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
         }
