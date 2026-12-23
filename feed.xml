@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-23T22:29:15.797Z</updated>
+  <updated>2026-12-23T23:29:33.840Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>2 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261223232933" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261223232933</id>
+      <updated>2026-12-23T23:29:33.840Z</updated>
+      <content type="html">&lt;p&gt;2 changes detected 23 Dec 2026, 23:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;SubQ Savant 1.5 by Subq Savant joined Go&lt;/li&gt;&lt;li&gt;“SubQ Savant 1.4 Free” renamed to “SubQ Savant 1.4”&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Kimi K3.2 Flash by Moonshot AI joined Go</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261222152914" />
