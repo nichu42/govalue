@@ -77,10 +77,10 @@ realTaskCost  = goTaskCost × (planPrice / monthlyLimit)               # what on
 affordability = 1 / (1 + log10(1 + realTaskCost × 8) × 0.45)          # gentle curve so ultra-cheap weak models don&#39;t dominate
 Go Value      = Quality × affordability                               # 0–100, updated for Go / Go Plus / Go Teams</code></pre>
 <ul><li><strong>Price ratio check:</strong> <code>goListPrice / deggoListPrice</code> compares both list prices using the same 7:2:1 mix (<code>0.7·cacheRead + 0.2·input + 0.1·output</code>). For almost every model this is <code>1.00</code>; it only adjusts when OpenCode’s list price itself is lower than standard market pricing.</li><li><strong>Why the gentle cost curve (<code>8</code> and <code>0.45</code>):</strong> Simply dividing <code>Quality ÷ cost</code> makes the cheapest weak model win every time. These are the same log-damping constants used by deggo and EuroInference: they reward lower cost smoothly without letting a weak model beat a genuinely strong one just by being cheap.</li></ul>
-<p>Worked example — <strong>Step 5</strong> on <strong>Go ($10/mo)</strong> (deggo quality <code>51.3</code>, deggo task cost <code>$1.929</code>, monthly limit <code>$15</code> = <code>1.5×</code> Go discount):</p>
-<pre><code>realTaskCost     = $1.929 × ($10 / $15)               = $1.286 / task
-affordability    = 1 / (1 + log10(1 + 1.286×8) × 0.45) = 0.679
-Go Value (Go)    = 51.3 × 0.679                        = 34.8</code></pre>
+<p>Worked example — <strong>Step 5</strong> on <strong>Go ($10/mo)</strong> (deggo quality <code>51.3</code>, deggo task cost <code>$1.897</code>, monthly limit <code>$15</code> = <code>1.5×</code> Go discount):</p>
+<pre><code>realTaskCost     = $1.897 × ($10 / $15)               = $1.265 / task
+affordability    = 1 / (1 + log10(1 + 1.265×8) × 0.45) = 0.680
+Go Value (Go)    = 51.3 × 0.680                        = 34.9</code></pre>
 <p>And its 5-hour coding-agent token estimate (input <code>$1.00</code>, output <code>$2.70</code>, cache read <code>$0.10</code>, cache write <code>$1.00</code> per 1M tokens):</p>
 <pre><code>codingTokenPrice = 0.93×R + 0.05×W + 0.01×I + 0.01×O = $0.1800 / 1M tokens
 Est. tokens / 5h = ($15 × 20%) ÷ $0.1800       ≈ 16.7M tokens</code></pre>
