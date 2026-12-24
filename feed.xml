@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-24T02:31:08.303Z</updated>
+  <updated>2026-12-24T04:30:22.359Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>“Hy4 flash” renamed to “Hy4.1 flash”</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261224043022" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261224043022</id>
+      <updated>2026-12-24T04:30:22.359Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 24 Dec 2026, 04:30 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;“Hy4 flash” renamed to “Hy4.1 flash”&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>2 Go model changes</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261223232933" />

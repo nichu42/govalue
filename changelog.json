@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261224043022",
+      "date": "2026-12-24T04:30:22.359Z",
+      "events": [
+        {
+          "type": "renamed",
+          "id": "hy4-flash",
+          "name": "Hy4.1 flash",
+          "text": "“Hy4 flash” renamed to “Hy4.1 flash”"
+        }
+      ]
+    },
+    {
       "id": "c20261223232933",
       "date": "2026-12-23T23:29:33.840Z",
       "events": [
@@ -764,5 +776,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-24T02:31:08.303Z"
+  "updatedAt": "2026-12-24T04:30:22.359Z"
 }
