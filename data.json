@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T22:29:29.715Z",
+  "updatedAt": "2026-12-25T23:29:18.930Z",
   "catalogHash": "8a3f1f4e118d2abc39017401e62e312cd13680781ae6ef46bf16648872409836",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-25T22:27:24.122Z",
-    "deggoHash": "cae714af74d210fdd414a3f1091a97f310f2d71d8718b4a0bb1e78c01d2f9cf1"
+    "deggoUpdatedAt": "2026-12-25T23:27:22.895Z",
+    "deggoHash": "a16f3ef4e069ea8f5d2ca7b3f37256143456994a9f78bd6fa0d70280be1ec8ed"
   },
   "plans": [
     {
