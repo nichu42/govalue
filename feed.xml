@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-27T18:29:05.658Z</updated>
+  <updated>2026-12-27T22:29:17.548Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>Privacy (GPT-6 Luna): limited regions apply</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261227222917" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261227222917</id>
+      <updated>2026-12-27T22:29:17.548Z</updated>
+      <content type="html">&lt;p&gt;1 change detected 27 Dec 2026, 22:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Privacy (GPT-6 Luna): limited regions apply&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>“Hy4 flash” renamed to “Hy4.1 flash”</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261224043022" />

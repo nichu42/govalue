@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261227222917",
+      "date": "2026-12-27T22:29:17.548Z",
+      "events": [
+        {
+          "type": "privacy",
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "text": "Privacy (GPT-6 Luna): limited regions apply"
+        }
+      ]
+    },
+    {
       "id": "c20261224043022",
       "date": "2026-12-24T04:30:22.359Z",
       "events": [
@@ -776,5 +788,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-27T18:29:05.658Z"
+  "updatedAt": "2026-12-27T22:29:17.548Z"
 }
