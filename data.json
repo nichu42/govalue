@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:29:16.230Z",
+  "updatedAt": "2026-12-28T22:29:40.760Z",
   "catalogHash": "b002f8bc4cb392e0d4569ed58f0ba91301a117dc8eb03a95bebaa6dc26f587ce",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-28T21:27:10.696Z",
-    "deggoHash": "79d15c7695681f6bbee2910d1f4b0663345992ac48c31cb436d8a86a5e163da2"
+    "deggoUpdatedAt": "2026-12-28T22:26:00.615Z",
+    "deggoHash": "8361e3785fda02bbbf47a1b1d8870c33390a89a09f91d5e3ad0ac297a7fdf786"
   },
   "plans": [
     {
@@ -311,7 +311,7 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 160.1,
+            "score": 160,
             "percentile": 89,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
@@ -2137,7 +2137,7 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 156.9,
+            "score": 156.8,
             "percentile": 83,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
@@ -2268,7 +2268,7 @@
             "sourceUrl": "https://cursor.com/cursorbench"
           },
           "epochEci": {
-            "score": 156.9,
+            "score": 156.8,
             "percentile": 83,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
@@ -3217,7 +3217,7 @@
         "previousScore": null,
         "crossChecks": {
           "epochEci": {
-            "score": 161.1,
+            "score": 161,
             "percentile": 92,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
@@ -3356,7 +3356,7 @@
         "previousScore": null,
         "crossChecks": {
           "epochEci": {
-            "score": 161.1,
+            "score": 161,
             "percentile": 92,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
@@ -5026,7 +5026,7 @@
         "previousScore": null,
         "crossChecks": {
           "epochEci": {
-            "score": 159.6,
+            "score": 159.5,
             "percentile": 89,
             "sourceUrl": "https://epoch.ai/data/eci_scores.csv"
           }
