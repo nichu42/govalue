@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:29:22.056Z",
+  "updatedAt": "2026-12-28T21:29:16.230Z",
   "catalogHash": "b002f8bc4cb392e0d4569ed58f0ba91301a117dc8eb03a95bebaa6dc26f587ce",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-28T20:26:00.498Z",
-    "deggoHash": "3f83cc7a2f94d82c420a43cc115bb543962084d77561106b1b6d6cee9ba89f7f"
+    "deggoUpdatedAt": "2026-12-28T21:27:10.696Z",
+    "deggoHash": "79d15c7695681f6bbee2910d1f4b0663345992ac48c31cb436d8a86a5e163da2"
   },
   "plans": [
     {
@@ -168,9 +168,9 @@
         "slug": "reflection-beam",
         "variant": null,
         "quality": 33.3,
-        "value": 27.9,
-        "blended": 0.20800000000000002,
-        "costPerTask": 0.385104,
+        "value": 28,
+        "blended": 0.20400000000000001,
+        "costPerTask": 0.38341,
         "priceScale": 0,
         "matchedBy": "anchor",
         "aaIndexVersion": "5.0.2",
