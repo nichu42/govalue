@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "id": "c20261228202922",
+      "date": "2026-12-28T20:29:22.056Z",
+      "events": [
+        {
+          "type": "monthly",
+          "id": "subq-savant-1.4",
+          "name": "SubQ Savant 1.4",
+          "text": "Monthly allowance (SubQ Savant 1.4): Go $30 → $60; Go Plus $120 → $240; Go Teams $35 → $65"
+        },
+        {
+          "type": "monthly",
+          "id": "subq-savant-1.5",
+          "name": "SubQ Savant 1.5",
+          "text": "Monthly allowance (SubQ Savant 1.5): Go $30 → $60; Go Plus $120 → $240; Go Teams $35 → $65"
+        }
+      ]
+    },
+    {
       "id": "c20261227222917",
       "date": "2026-12-27T22:29:17.548Z",
       "events": [
@@ -788,5 +806,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-28T19:29:14.079Z"
+  "updatedAt": "2026-12-28T20:29:22.056Z"
 }

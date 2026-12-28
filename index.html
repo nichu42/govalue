@@ -57,7 +57,7 @@
 
   <main>
     <p class="page-meta" id="board-meta"><!-- PRERENDER-START:board-meta -->
-    <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, monthly limits and retention docs pulled at this time">OpenCode</a> info 28 Dec 2026, 19:29 UTC · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> 28 Dec 2026, 19:27 UTC</span>
+    <a href="https://opencode.ai/console/go" target="_blank" rel="noopener noreferrer" title="OpenCode catalog, prices, monthly limits and retention docs pulled at this time">OpenCode</a> info 28 Dec 2026, 20:29 UTC · <span title="deggo's own last score update"><a href="https://models.deggo.fyi/" target="_blank" rel="noopener noreferrer">deggo quality</a> 28 Dec 2026, 20:26 UTC</span>
 <!-- PRERENDER-END:board-meta --></p>
     <div class="banner" id="status-banner" hidden></div>
 
@@ -224,8 +224,33 @@
       <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
       <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
     </tr>
-    <tr class="row" data-id="gpt-5.6-luna" tabindex="0">
+    <tr class="row" data-id="subq-savant-1.5" tabindex="0">
       <td class="col-rank">4</td>
+      <td class="col-model">
+        <div class="model-cell">
+          <span class="model-name">SubQ Savant 1.5<span class="tag tag-new" title="Released in the last 30 days">New</span><span class="tag tag-region" title="Availability is limited by region">Region</span></span>
+          <span class="model-sub">Subq Savant · 4.2M context</span>
+        </div>
+      </td>
+      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
+      <td class="col-value col-bar"><div class="value-cell"><span class="value-num" title="Go Value 38.1 · $0.15/task on Go · ($0.92 list, 6× discount)">38.1</span><span class="value-bar" aria-hidden="true"><i style="width:86%"></i></span></div></td>
+      <td class="col-num col-bar"><div class="quality-cell">
+          <span class="quality-num" title="deggo Quality · 44.1 · anchor: aa-73d020ae-d00f-4285-b185-d163d464b33c">44.1</span>
+          <span class="quality-bar" aria-hidden="true"><i style="width:82%"></i></span>
+        </div></td>
+      <td class="col-allowance col-bar"><div class="allow-cell">
+      <span class="allow-num" title="Go: ~591M coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">591M</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:29%"></i></span>
+    </div></td>
+      <td class="col-allowance col-monthly"><div class="allow-cell">
+      <span class="num" title="USD of included list-price usage per month (6× Go discount vs list price)">$60</span>
+    </div></td>
+      <td class="col-num col-context"><span class="num num-dim">4.2M</span></td>
+      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
+      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
+    </tr>
+    <tr class="row" data-id="gpt-5.6-luna" tabindex="0">
+      <td class="col-rank">5</td>
       <td class="col-model">
         <div class="model-cell">
           <span class="model-name">GPT-5.6 Luna</span>
@@ -250,7 +275,7 @@
       <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
     </tr>
     <tr class="row" data-id="hy4" tabindex="0">
-      <td class="col-rank">5</td>
+      <td class="col-rank">6</td>
       <td class="col-model">
         <div class="model-cell">
           <span class="model-name">Hy4<span class="tag tag-open" title="Open weights (license not implied)">OW</span></span>
@@ -273,31 +298,6 @@
       <td class="col-num col-context"><span class="num num-dim">1M</span></td>
       <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
       <td class="col-flag"><span class="flag flag-ok" title="Zero data retention: requests are not stored or used for training">ZDR</span></td>
-    </tr>
-    <tr class="row" data-id="subq-savant-1.5" tabindex="0">
-      <td class="col-rank">6</td>
-      <td class="col-model">
-        <div class="model-cell">
-          <span class="model-name">SubQ Savant 1.5<span class="tag tag-new" title="Released in the last 30 days">New</span><span class="tag tag-region" title="Availability is limited by region">Region</span></span>
-          <span class="model-sub">Subq Savant · 4.2M context</span>
-        </div>
-      </td>
-      <td class="col-region"><span class="tag tag-regionflag" role="img" aria-label="Europe &amp; United States allowed regions" title="Available with the default Europe &amp; United States regions. Derived from OpenCode&#39;s Regions setting; it does not guarantee where data is processed or stored.">🇺🇸🇪🇺</span></td>
-      <td class="col-value col-bar"><div class="value-cell"><span class="value-num" title="Go Value 35.5 · $0.31/task on Go · ($0.92 list, 3× discount)">35.5</span><span class="value-bar" aria-hidden="true"><i style="width:80%"></i></span></div></td>
-      <td class="col-num col-bar"><div class="quality-cell">
-          <span class="quality-num" title="deggo Quality · 44.1 · anchor: aa-73d020ae-d00f-4285-b185-d163d464b33c">44.1</span>
-          <span class="quality-bar" aria-hidden="true"><i style="width:82%"></i></span>
-        </div></td>
-      <td class="col-allowance col-bar"><div class="allow-cell">
-      <span class="allow-num" title="Go: ~296M coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">296M</span>
-      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:14%"></i></span>
-    </div></td>
-      <td class="col-allowance col-monthly"><div class="allow-cell">
-      <span class="num" title="USD of included list-price usage per month (3× Go discount vs list price)">$30</span>
-    </div></td>
-      <td class="col-num col-context"><span class="num num-dim">4.2M</span></td>
-      <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
-      <td class="col-flag"><span class="flag flag-fade" style="--warn-share:100%" title="30 days">30 days</span></td>
     </tr>
     <tr class="row" data-id="kimi-k3.2-flash" tabindex="0">
       <td class="col-rank">7</td>
@@ -915,11 +915,11 @@
       <td class="col-value col-bar"><div class="value-cell"><span class="num num-null is-unrated-tip" title="Not yet listed on deggo — no matching benchmark entry exists for this release yet.">—</span></div></td>
       <td class="col-num col-bar"><span class="num num-null is-unrated-tip" title="Not yet listed on deggo — no matching benchmark entry exists for this release yet.">—</span></td>
       <td class="col-allowance col-bar"><div class="allow-cell">
-      <span class="allow-num" title="Go: ~296M coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">296M</span>
-      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:14%"></i></span>
+      <span class="allow-num" title="Go: ~591M coding-agent tokens per 5 hours (93% cache read, 5% cache write, 1% input, 1% output)">591M</span>
+      <span class="allow-bar allow-go" aria-hidden="true"><i style="width:29%"></i></span>
     </div></td>
       <td class="col-allowance col-monthly"><div class="allow-cell">
-      <span class="num" title="USD of included list-price usage per month (3× Go discount vs list price)">$30</span>
+      <span class="num" title="USD of included list-price usage per month (6× Go discount vs list price)">$60</span>
     </div></td>
       <td class="col-num col-context"><span class="num num-dim">4.2M</span></td>
       <td class="col-flag"><span class="flag flag-ok" title="OpenCode states this model does not train on requests">No</span></td>
