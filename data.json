@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T23:29:15.109Z",
+  "updatedAt": "2026-12-30T00:14:48.129Z",
   "catalogHash": "b002f8bc4cb392e0d4569ed58f0ba91301a117dc8eb03a95bebaa6dc26f587ce",
   "sources": {
     "catalog": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-29T23:28:11.331Z",
+    "deggoUpdatedAt": "2026-12-30T00:14:46.936Z",
     "deggoHash": "b90e5ad9cda65472f404f2a85f11aa4feab01714510386c7c96487548d25185c"
   },
   "plans": [
@@ -2547,7 +2547,7 @@
       "canonicalId": "tencent/hy4-flash",
       "type": "chat",
       "openWeights": true,
-      "new": true,
+      "new": false,
       "free": false,
       "releaseDate": "2026-11-30",
       "lastUpdated": "2026-11-30",
