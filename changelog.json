@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "id": "c20261230222925",
+      "date": "2026-12-30T22:29:25.317Z",
+      "events": [
+        {
+          "type": "removed",
+          "id": "glm-5.3-fast",
+          "name": "GLM-5.3 Fast",
+          "text": "GLM-5.3 Fast left Go"
+        },
+        {
+          "type": "removed",
+          "id": "kimi-k3.1-pro-fast",
+          "name": "Kimi K3.1 Pro Fast",
+          "text": "Kimi K3.1 Pro Fast left Go"
+        }
+      ]
+    },
+    {
       "id": "c20261230142959",
       "date": "2026-12-30T14:29:59.667Z",
       "events": [
@@ -818,5 +836,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-30T21:29:02.681Z"
+  "updatedAt": "2026-12-30T22:29:25.317Z"
 }

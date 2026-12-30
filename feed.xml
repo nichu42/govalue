@@ -5,8 +5,15 @@
   <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html" />
   <link rel="self" href="https://govalue.on.deploybase.dev/feed.xml" />
   <id>https://govalue.on.deploybase.dev/changelog.html</id>
-  <updated>2026-12-30T21:29:02.681Z</updated>
+  <updated>2026-12-30T22:29:25.317Z</updated>
   <author><name>GoValue</name></author>
+    <entry>
+      <title>2 Go model changes</title>
+      <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261230222925" />
+      <id>https://govalue.on.deploybase.dev/changelog.html#c20261230222925</id>
+      <updated>2026-12-30T22:29:25.317Z</updated>
+      <content type="html">&lt;p&gt;2 changes detected 30 Dec 2026, 22:29 UTC:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;GLM-5.3 Fast left Go&lt;/li&gt;&lt;li&gt;Kimi K3.1 Pro Fast left Go&lt;/li&gt;&lt;/ul&gt;</content>
+    </entry>
     <entry>
       <title>Monthly allowance (Hy4): Go $60 → $15; Go Plus $240 → $60; Go Teams $65 → $20</title>
       <link rel="alternate" href="https://govalue.on.deploybase.dev/changelog.html#c20261230142959" />
