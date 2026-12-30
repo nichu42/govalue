@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "id": "c20261230142959",
+      "date": "2026-12-30T14:29:59.667Z",
+      "events": [
+        {
+          "type": "monthly",
+          "id": "hy4",
+          "name": "Hy4",
+          "text": "Monthly allowance (Hy4): Go $60 → $15; Go Plus $240 → $60; Go Teams $65 → $20"
+        }
+      ]
+    },
+    {
       "id": "c20261228202922",
       "date": "2026-12-28T20:29:22.056Z",
       "events": [
@@ -806,5 +818,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-30T12:08:12.088Z"
+  "updatedAt": "2026-12-30T14:29:59.667Z"
 }

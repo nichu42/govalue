@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T12:08:12.088Z",
-  "catalogHash": "b002f8bc4cb392e0d4569ed58f0ba91301a117dc8eb03a95bebaa6dc26f587ce",
+  "updatedAt": "2026-12-30T14:29:59.667Z",
+  "catalogHash": "4037c9614d7e8124c4c861c35ddd4ce7cd57f2d9acbfcff3f863f0bb0a68c778",
   "sources": {
     "catalog": true,
     "deggo": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-30T12:08:07.679Z",
+    "deggoUpdatedAt": "2026-12-30T14:28:10.315Z",
     "deggoHash": "ca8b51478b2a5771947fa51eb864f83fa25c889b27ae6b8621a4a5b615c4de4c"
   },
   "plans": [
@@ -2466,33 +2466,33 @@
       "multipliers": null,
       "allowance": {
         "go": {
-          "monthly": 60,
-          "discount": 6,
-          "estTokens5h": 105161686,
-          "estTokensMonth": 525808430,
-          "effectiveCostPerTask": 0.198058,
-          "affordability": 0.8435,
-          "value": 35.8,
+          "monthly": 15,
+          "discount": 1.5,
+          "estTokens5h": 26290422,
+          "estTokensMonth": 131452110,
+          "effectiveCostPerTask": 0.792232,
+          "affordability": 0.7197,
+          "value": 30.6,
           "unlimited": false
         },
         "go-plus": {
-          "monthly": 240,
-          "discount": 6,
-          "estTokens5h": 420646744,
-          "estTokensMonth": 2103233720,
-          "effectiveCostPerTask": 0.198058,
-          "affordability": 0.8435,
-          "value": 35.8,
+          "monthly": 60,
+          "discount": 1.5,
+          "estTokens5h": 105161686,
+          "estTokensMonth": 525808430,
+          "effectiveCostPerTask": 0.792232,
+          "affordability": 0.7197,
+          "value": 30.6,
           "unlimited": false
         },
         "go-teams": {
-          "monthly": 65,
-          "discount": 3.25,
-          "estTokens5h": 113925160,
-          "estTokensMonth": 569625800,
-          "effectiveCostPerTask": 0.365645,
-          "affordability": 0.7891,
-          "value": 33.5,
+          "monthly": 20,
+          "discount": 1,
+          "estTokens5h": 35053895,
+          "estTokensMonth": 175269475,
+          "effectiveCostPerTask": 1.188348,
+          "affordability": 0.6851,
+          "value": 29.1,
           "unlimited": false
         }
       },
@@ -2529,10 +2529,10 @@
         "previousScore": null,
         "crossChecks": null
       },
-      "value": 35.8,
+      "value": 30.6,
       "goCostPerTask": 1.188348,
       "blended": 0.11411,
-      "affordability": 0.8435,
+      "affordability": 0.7197,
       "api": {
         "protocol": "chat-completions",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
