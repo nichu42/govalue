@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:29:37.710Z",
+  "updatedAt": "2026-12-31T00:14:57.957Z",
   "catalogHash": "6cbbeb27e45a595bbe8525248a68aca967e3d143c8ecdb550355bb5d4d0f716a",
   "sources": {
     "catalog": true,
@@ -21,7 +21,7 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-30T23:24:59.469Z",
+    "deggoUpdatedAt": "2026-12-31T00:11:01.237Z",
     "deggoHash": "2c4718c079ff36374ff0a3becb75c65fa460870e9f59d5e8a69bd39c8be3cab1"
   },
   "plans": [
@@ -74,7 +74,7 @@
       "canonicalId": "reflection/beam-1.0-501b-a23b",
       "type": "chat",
       "openWeights": true,
-      "new": true,
+      "new": false,
       "free": true,
       "releaseDate": "2026-12-01",
       "lastUpdated": "2026-12-01",
@@ -4791,7 +4791,7 @@
       "canonicalId": "stepfun/step-5",
       "type": "chat",
       "openWeights": false,
-      "new": true,
+      "new": false,
       "free": false,
       "releaseDate": "2026-12-01",
       "lastUpdated": "2026-12-01",
