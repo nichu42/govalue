@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:14:57.957Z",
+  "updatedAt": "2026-12-31T01:29:18.806Z",
   "catalogHash": "6cbbeb27e45a595bbe8525248a68aca967e3d143c8ecdb550355bb5d4d0f716a",
   "sources": {
     "catalog": true,
@@ -21,8 +21,8 @@
   "scoring": {
     "qualityVersion": "v7",
     "valueVersion": "v3",
-    "deggoUpdatedAt": "2026-12-31T00:11:01.237Z",
-    "deggoHash": "2c4718c079ff36374ff0a3becb75c65fa460870e9f59d5e8a69bd39c8be3cab1"
+    "deggoUpdatedAt": "2026-12-31T01:21:01.218Z",
+    "deggoHash": "f26ed4923e89242b5a7369ff07495859ddfb23f64f8e841b035776fa68a1d01d"
   },
   "plans": [
     {
@@ -2210,9 +2210,9 @@
           "discount": 1.5,
           "estTokens5h": 4651163,
           "estTokensMonth": 23255815,
-          "effectiveCostPerTask": 10.716135,
-          "affordability": 0.5341,
-          "value": 26.7,
+          "effectiveCostPerTask": 9.654424,
+          "affordability": 0.5399,
+          "value": 27,
           "unlimited": false
         },
         "go-plus": {
@@ -2220,9 +2220,9 @@
           "discount": 1.5,
           "estTokens5h": 18604651,
           "estTokensMonth": 93023255,
-          "effectiveCostPerTask": 10.716135,
-          "affordability": 0.5341,
-          "value": 26.7,
+          "effectiveCostPerTask": 9.654424,
+          "affordability": 0.5399,
+          "value": 27,
           "unlimited": false
         },
         "go-teams": {
@@ -2230,9 +2230,9 @@
           "discount": 1,
           "estTokens5h": 6201550,
           "estTokensMonth": 31007750,
-          "effectiveCostPerTask": 16.074203,
-          "affordability": 0.5126,
-          "value": 25.6,
+          "effectiveCostPerTask": 14.481636,
+          "affordability": 0.518,
+          "value": 25.9,
           "unlimited": false
         }
       },
@@ -2263,7 +2263,7 @@
         "quality": 50,
         "value": 33.7,
         "blended": 1.35,
-        "costPerTask": 16.074203,
+        "costPerTask": 14.481636,
         "priceScale": 1,
         "matchedBy": "anchor",
         "aaIndexVersion": "5.0.2",
@@ -2283,10 +2283,10 @@
           }
         }
       },
-      "value": 26.7,
-      "goCostPerTask": 16.074203,
+      "value": 27,
+      "goCostPerTask": 14.481636,
       "blended": 0.645,
-      "affordability": 0.5341,
+      "affordability": 0.5399,
       "api": {
         "protocol": "responses",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1"
